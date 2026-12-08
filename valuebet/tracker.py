@@ -156,6 +156,67 @@ def apply_scores(tracked: dict[str, dict], score_events: list[dict]) -> int:
     return n
 
 
+def apply_matched_scores(tracked: dict[str, dict], finished_scores: list) -> int:
+    """Règle les paris suivis en mode direct en appariant les scores ESPN par équipes + horaire."""
+    from datetime import timedelta
+
+    from .sources import matcher
+
+    if not finished_scores:
+        return 0
+    max_diff = timedelta(hours=6)
+    n = 0
+    for rec in tracked.values():
+        if rec.get("result") != "pending":
+            continue
+        start = parse_ts(rec.get("commence_time"))
+        if start is None:
+            continue
+        prefix = str(rec.get("sport_key", "")).split("_", 1)[0]
+        best = None
+        for sc in finished_scores:
+            if sc.sport_prefix != prefix:
+                continue
+            if abs(sc.commence_time - start) > max_diff:
+                continue
+            s_same = min(
+                matcher.team_similarity(rec["home"], sc.home, prefix),
+                matcher.team_similarity(rec["away"], sc.away, prefix),
+            )
+            s_swap = min(
+                matcher.team_similarity(rec["home"], sc.away, prefix),
+                matcher.team_similarity(rec["away"], sc.home, prefix),
+            )
+            if s_same >= s_swap and s_same >= 0.80:
+                cand = (s_same, sc, False)
+            elif s_swap > s_same and s_swap >= 0.88:
+                cand = (s_swap, sc, True)
+            else:
+                continue
+            if best is None or cand[0] > best[0]:
+                best = cand
+        if best is None:
+            continue
+        _, sc, swapped = best
+        hs, as_ = (sc.away_score, sc.home_score) if swapped else (sc.home_score, sc.away_score)
+        scores = {rec["home"]: hs, rec["away"]: as_}
+        res = settle_outcome(
+            rec["market"],
+            rec["selection"],
+            rec.get("point"),
+            rec["home"],
+            rec["away"],
+            scores,
+            three_way=rec.get("market_label") == "1N2",
+        )
+        if res is None:
+            continue
+        rec["result"] = res
+        rec["profit"] = round(_profit(res, rec["odds"]), 4)
+        n += 1
+    return n
+
+
 def sports_to_settle(tracked: dict[str, dict], now: datetime, min_hours_after: float = 3.0,
                      max_days: float = 3.0) -> set[str]:
     """Sports avec des paris en attente dont le match est (probablement) terminé et encore

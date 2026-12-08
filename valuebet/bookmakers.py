@@ -29,7 +29,9 @@ BOOKMAKERS: dict[str, Bookmaker] = {
     ),
     "winamax_fr": Bookmaker("winamax_fr", "Winamax", "https://www.winamax.fr/paris-sportifs", "target", "#e3001b"),
     "betclic_fr": Bookmaker("betclic_fr", "Betclic", "https://www.betclic.fr/", "target", "#e4002b"),
-    "unibet_fr": Bookmaker("unibet_fr", "Unibet", "https://www.unibet.fr/sport", "target", "#14805e"),
+    "unibet_fr": Bookmaker(
+        "unibet_fr", "Unibet", "https://www.unibet.fr/paris-football", "target", "#14805e", "Collecte directe SSR ou API"
+    ),
     "pmu_fr": Bookmaker("pmu_fr", "PMU Sport", "https://paris-sportifs.pmu.fr/", "target", "#0a8a3c"),
     "netbet_fr": Bookmaker(
         "netbet_fr", "NetBet", "https://www.netbet.fr/", "target", "#ff6a00", "Collecte directe SSR ou API"

@@ -3,19 +3,19 @@
 # ne vont JAMAIS dans ce fichier : définissez-les en variables d'environnement ou secrets GitHub.
 
 # Mode de collecte :
-#   "direct"       -> 100 % gratuit, sans clé API ni quota (Pinnacle Guest + Parions Sport FDJ + Betclic FR + NetBet FR)
-#   "the-odds-api" -> optionnel avec clé ODDS_API_KEY (ajoute Winamax, Unibet, PMU Sport)
+#   "direct"       -> 100 % gratuit, sans clé API ni quota (Pinnacle Guest + Parions Sport FDJ + Unibet FR + NetBet FR + Betclic FR)
+#   "the-odds-api" -> optionnel avec clé ODDS_API_KEY (ajoute Winamax, PMU Sport)
 #   "demo"         -> données synthétiques locales
 source = "direct"
 scan_interval_min = 15.0
 
 [strategy]
-# Espérance minimale (0.02 = +2 %) pour afficher une opportunité sur le site.
-min_ev = 0.02
+# Espérance minimale (0.01 = +1 %) pour détecter et suivre en paper trading une value bet réelle.
+min_ev = 0.01
 # Au-delà de 25 % d'EV : signalé comme « suspect » (cote périmée, erreur de flux, pas d'alerte).
 max_ev = 0.25
 # Plage de cotes décimales ciblées (les grosses cotes > 8 ont une variance extrême et sont très filtrées par les books).
-min_odds = 1.30
+min_odds = 1.20
 max_odds = 8.00
 # Méthode de dévig principale : "power" | "shin" | "multiplicative" | "additive"
 devig = "power"
@@ -25,12 +25,13 @@ max_ref_margin = 0.07
 max_ref_age_min = 30.0
 max_target_age_min = 30.0
 min_minutes_before_start = 2.0
-max_hours_ahead = 72.0
+# Fenêtre de 6 jours (144 h) pour couvrir les grilles week-end (Ligue 1, Premier League, Serie A, Bundesliga, Top 14, NFL).
+max_hours_ahead = 144.0
 # Bookmakers « sharp » servant à estimer la vraie probabilité (non joués en France).
 reference_books = ["pinnacle", "betfair_ex_eu"]
 reference_weights = { pinnacle = 1.0, betfair_ex_eu = 0.5 }
-# Bookmakers agréés ANJ jouables en France (collecte directe : Parions Sport FDJ, Betclic, NetBet).
-target_books = ["parionssport_fr", "betclic_fr", "netbet_fr", "winamax_fr", "unibet_fr", "pmu_fr"]
+# Bookmakers agréés ANJ jouables en France (collecte directe : Parions Sport FDJ, Unibet, NetBet, Betclic).
+target_books = ["parionssport_fr", "unibet_fr", "netbet_fr", "betclic_fr", "winamax_fr", "pmu_fr"]
 # Seuil d'EV relevé si seul un sharp secondaire (ex. Betfair sans Pinnacle) est disponible.
 secondary_ref_min_ev = 0.035
 
@@ -73,8 +74,8 @@ sports = [
 
 [alerts]
 enabled = true
-# Alertes push réservées aux meilleures opportunités (≥ +3 %, grades A et B).
-min_ev = 0.03
+# Alertes push réservées aux meilleures opportunités (≥ +2,5 %, grades A et B).
+min_ev = 0.025
 grades = ["A", "B"]
 books = []
 reping_ev_delta = 0.02

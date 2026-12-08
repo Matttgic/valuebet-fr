@@ -77,10 +77,14 @@ def build_fair_line(
 ) -> FairLine | None:
     """Construit la ligne juste à partir des bookmakers de référence disponibles et valides."""
     s = cfg.strategy
+    # Sur le football (1N2), un bookmaker référence sans « Draw » est incomplet ; sur les sports US/glace
+    # (NHL, NBA, rugby), un bookmaker cible 3 issues (temps rég.) ne doit pas invalider Pinnacle 2 issues (OT inclus).
+    is_soccer = event.sport_key.startswith("soccer")
+    ref_set = set(s.reference_books)
     has_draw = any(
         "Draw" in sel
-        for b in event.books.values()
-        if market in b.markets
+        for bkey, b in event.books.items()
+        if (is_soccer or bkey in ref_set) and market in b.markets
         for sel in mk.group_lines(b.markets[market], event).values()
     ) if market == "h2h" else False
 

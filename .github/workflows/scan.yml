@@ -2,8 +2,8 @@ name: Scan cotes & Déploiement Pages
 
 on:
   schedule:
-    # Toutes les 15 minutes (collecte directe gratuite sans clé API ni limite de quota !)
-    - cron: "*/15 * * * *"
+    # Minutes décalées (4, 19, 34, 49) pour éviter les pics de charge GitHub à :00/:15/:30/:45
+    - cron: "4,19,34,49 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -26,11 +26,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Scan paris sportifs (collecte directe gratuite Pinnacle + FDJ + Betclic + NetBet)
+      - name: Scan paris sportifs (collecte directe gratuite Pinnacle + FDJ + Unibet + NetBet + Betclic + ESPN)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -51,6 +53,7 @@ jobs:
           git add web/data/ state/ || true
           if ! git diff --cached --quiet; then
             git commit -m "chore(data): mise à jour cotes [skip ci]"
+            git pull --rebase --autostash origin main || true
             git push
           fi
 

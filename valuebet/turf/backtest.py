@@ -4,9 +4,11 @@ Règles strictes d'intégrité scientifique :
   * Aucune fuite de données : les prédictions du jour d utilisent UNIQUEMENT un modèle calibré sur
     les journées strictement antérieures (< d).
   * Évaluation par tranche de cote pour mesurer empiriquement le biais favori-outsider du PMU.
-  * Prise en compte honnête du biais d'exécution : en backtest on utilise la cote de clôture
-    (dernierRapportDirect), alors qu'en réel le parieur mise avant le départ et subit un risque de
-    baisse de cote au mutuel.
+  * Simulation réelle hors-échantillon de la stratégie « Modèle + Mouvement de cote (Steam) »
+    comparée au benchmark 1er favori, avec courbe d'équité et table de sensibilité.
+  * Prise en compte honnête du biais d'exécution : en backtest on observe le rapport de clôture
+    (dernierRapportDirect), alors qu'en réel le parieur mise avant le départ et subit l'incertitude
+    du pari mutuel.
 """
 
 from __future__ import annotations
@@ -58,8 +60,9 @@ def walk_forward_backtest(
     warmup_days: int = 12,
     refit_every_days: int = 3,
     min_edge: float = 0.08,
-    min_odds: float = 1.5,
-    max_odds: float = 25.0,
+    min_steam: float = 1.35,
+    min_odds: float = 2.5,
+    max_odds: float = 10.0,
     l2: float = 2.0,
 ) -> tuple[dict[str, Any], tm.TurfModelParams]:
     """Exécute le backtest walk-forward sans fuite et renvoie (rapport_backtest, params_finaux)."""
@@ -82,6 +85,7 @@ def walk_forward_backtest(
             "z_score": 0.0,
             "params": {"alpha": params.alpha, "beta": params.beta, "gamma": params.gamma},
             "by_odds_bucket": [],
+            "equity": [],
             "verdict": "Historique insuffisant pour un backtest walk-forward fiable.",
         }, params
 
@@ -122,7 +126,6 @@ def walk_forward_backtest(
             b["implied_sum"] += qi
             if r.num in win_nums:
                 b["wins"] += 1.0 / n_winners
-                # En dead heat le rapport est divisé par le nombre d'ex-aequo (approximation standard)
                 b["pnl"] += (o / n_winners) - 1.0
             else:
                 b["pnl"] -= 1.0
@@ -139,31 +142,25 @@ def walk_forward_backtest(
             "implied": round(b["implied_sum"] / n_b, 4) if n_b else 0.0,
         })
 
-    # Simulation de la stratégie de pari (1u par sélection dépassant min_edge)
-    def simulate(edge_threshold: float) -> dict[str, Any]:
+    def run_sim(label: str, selector, record_equity: bool = False) -> dict[str, Any]:
         bets_pnl: list[float] = []
         bets_odds: list[float] = []
         wins = 0.0
         var_sum = 0.0
         cum = 0.0
+        cum_exp = 0.0
         peak = 0.0
         max_dd = 0.0
-        for race, probs in zip(oos_races, oos_model_probs):
+        daily_eq: dict[str, tuple[float, float]] = {}
+
+        for race, probs, mkt_p in zip(oos_races, oos_model_probs, oos_market_probs):
             pr = race.priced_runners
             win_nums = set(race.winners) or {r.num for r in pr if r.finish == 1}
             n_winners = max(1, sum(1 for r in pr if r.num in win_nums))
-            # Au plus 1 pari par course : meilleure EV si > seuil
-            best_cand = None
-            for r, pi in zip(pr, probs):
-                o = r.odds_live or 0.0
-                if not min_odds <= o <= max_odds:
-                    continue
-                ev = pi * o - 1.0
-                if ev >= edge_threshold and (best_cand is None or ev > best_cand[0]):
-                    best_cand = (ev, r, pi, o)
-            if best_cand is None:
+            picked = selector(pr, probs, mkt_p)
+            if picked is None:
                 continue
-            _, r, pi, o = best_cand
+            r, pi, o = picked
             if r.num in win_nums:
                 pnl = (o / n_winners) - 1.0
                 wins += 1.0 / n_winners
@@ -173,14 +170,17 @@ def walk_forward_backtest(
             bets_odds.append(o)
             var_sum += pi * (1.0 - pi) * (o ** 2)
             cum += pnl
+            cum_exp += pi * o - 1.0
             peak = max(peak, cum)
             max_dd = max(max_dd, peak - cum)
+            if record_equity:
+                daily_eq[race.day.isoformat()] = (round(cum, 3), round(cum_exp, 3))
 
         n_b = len(bets_pnl)
         roi = sum(bets_pnl) / n_b if n_b else 0.0
         z = (sum(bets_pnl) / math.sqrt(var_sum)) if n_b and var_sum > 0 else 0.0
-        return {
-            "min_edge": edge_threshold,
+        out = {
+            "label": label,
             "n_bets": n_b,
             "profit": round(cum, 2),
             "roi": round(roi, 4),
@@ -189,9 +189,78 @@ def walk_forward_backtest(
             "max_drawdown": round(max_dd, 2),
             "z_score": round(z, 2),
         }
+        if record_equity:
+            out["equity"] = [
+                {"ts": d_str, "flat": fl, "expected": ex}
+                for d_str, (fl, ex) in sorted(daily_eq.items())
+            ]
+        return out
 
-    primary = simulate(min_edge)
-    sensitivity = [simulate(e) for e in (0.03, 0.05, 0.08, 0.12, 0.18)]
+    def make_steam_selector(steam_thr: float, lo: float, hi: float):
+        def _sel(pr, probs, mkt_p):
+            best = None
+            for r, pi, qi in zip(pr, probs, mkt_p):
+                o = r.odds_live or 0.0
+                if not (lo <= o <= hi) or pi <= qi:
+                    continue
+                if not r.odds_ref or r.odds_ref <= 1.0:
+                    continue
+                steam = r.odds_ref / o
+                if steam >= steam_thr:
+                    score = steam * (pi / max(qi, 1e-9))
+                    if best is None or score > best[0]:
+                        best = (score, r, pi, o)
+            return None if best is None else best[1:]
+        return _sel
+
+    def make_rel_selector(rel_thr: float, lo: float, hi: float):
+        def _sel(pr, probs, mkt_p):
+            best = None
+            for r, pi, qi in zip(pr, probs, mkt_p):
+                o = r.odds_live or 0.0
+                if not (lo <= o <= hi):
+                    continue
+                rel = (pi / max(qi, 1e-9)) - 1.0
+                if rel >= rel_thr and (best is None or rel > best[0]):
+                    best = (rel, r, pi, o)
+            return None if best is None else best[1:]
+        return _sel
+
+    def make_ev_selector(edge_thr: float, lo: float = 1.5, hi: float = 25.0):
+        def _sel(pr, probs, mkt_p):
+            best = None
+            for r, pi, _ in zip(pr, probs, mkt_p):
+                o = r.odds_live or 0.0
+                if not (lo <= o <= hi):
+                    continue
+                ev = pi * o - 1.0
+                if ev >= edge_thr and (best is None or ev > best[0]):
+                    best = (ev, r, pi, o)
+            return None if best is None else best[1:]
+        return _sel
+
+    def favorite_selector(pr, probs, _mkt_p):
+        best = min(((r.odds_live or 999.0, r, pi) for r, pi in zip(pr, probs)), key=lambda x: x[0])
+        return (best[1], best[2], best[0]) if best[0] > 1.0 else None
+
+    # Stratégie principale simulée : Modèle calibré (p > q) + Steam (baisse de cote >= min_steam) dans la zone 2,5–10
+    primary = run_sim(
+        f"Modèle + Steam ≥ {min_steam:.2f} (cotes {min_odds:g}–{max_odds:g})",
+        make_steam_selector(min_steam, min_odds, max_odds),
+        record_equity=True,
+    )
+    benchmark_fav = run_sim("Benchmark 1er favori", favorite_selector)
+    strict_ev = run_sim(f"EV nette ≥ +{min_edge * 100:.0f} %", make_ev_selector(min_edge))
+
+    sensitivity = [
+        run_sim("Steam ≥ 1,20 + modèle (2,5–10)", make_steam_selector(1.20, 2.5, 10.0)),
+        run_sim("Steam ≥ 1,35 + modèle (2,5–10)", make_steam_selector(1.35, 2.5, 10.0)),
+        run_sim("Steam ≥ 1,50 + modèle (2,5–10)", make_steam_selector(1.50, 2.5, 10.0)),
+        run_sim("Avantage modèle p/q ≥ +5 % (2–12)", make_rel_selector(0.05, 2.0, 12.0)),
+        strict_ev,
+        benchmark_fav,
+    ]
+
     takeouts = [t for r in oos_races if (t := r.takeout()) is not None]
     avg_takeout = round(statistics.fmean(takeouts), 4) if takeouts else 0.16
 
@@ -200,62 +269,67 @@ def walk_forward_backtest(
 
     # Verdict 100 % honnête basé uniquement sur les chiffres mesurés
     ll_gain = market_metrics["log_loss"] - model_metrics["log_loss"]
+    ll_note = (
+        f"un gain de calibration ({ll_gain:+.4f} en log-loss)"
+        if ll_gain > 0
+        else f"une calibration proche du marché (Δ log-loss {ll_gain:+.4f})"
+    )
+    vs_fav = primary["roi"] - benchmark_fav["roi"]
     longshot_roi = next((b["roi"] for b in by_bucket if b["bucket"] == "25+"), None)
-    ls_note = f" (les gros outsiders ≥25/1 affichent {longshot_roi:+.1%} de ROI)" if longshot_roi is not None else ""
-    if len(oos_races) >= 200 and primary["n_bets"] < 10:
+    ls_note = f" ; les outsiders ≥25/1 perdent {longshot_roi:+.1%}" if longshot_roi is not None else ""
+
+    if primary["n_bets"] < 30:
         verdict = (
-            f"Constat sans appel sur {len(oos_races)} courses PMU réelles : seulement {primary['n_bets']} partant(s) "
-            f"dépassent +{min_edge*100:.0f} % d'EV face au prélèvement mutuel de {avg_takeout:.1%} "
-            f"(log-loss modèle {model_metrics['log_loss']:.4f} vs marché {market_metrics['log_loss']:.4f}). "
-            f"Les cotes PMU reflètent déjà l'essentiel de l'information publique : aucune tranche de cote n'est "
-            f"rentable mécaniquement{ls_note}. "
-            f"Module maintenu à titre d'observatoire : concentrez votre bankroll sur les paris sportifs à cote fixe."
-        )
-    elif primary["n_bets"] < 30:
-        verdict = (
-            f"Échantillon trop faible ({primary['n_bets']} paris sur {len(oos_races)} courses OOS) pour conclure. "
+            f"Échantillon trop faible ({primary['n_bets']} paris simulés sur {len(oos_races)} courses OOS) pour conclure. "
             f"Module strictement expérimental : ne pas miser d'argent réel."
         )
     elif primary["roi"] <= 0:
         verdict = (
-            f"Résultat négatif hors-échantillon : ROI {primary['roi']:+.1%} sur {primary['n_bets']} paris "
-            f"(prélèvement moyen PMU mesuré : {avg_takeout:.1%}). Le modèle améliore légèrement la calibration "
-            f"({ll_gain:+.4f} en log-loss) mais ne suffit pas à surmonter les ~{avg_takeout*100:.0f} % de prélèvement "
-            f"mutuel. Module expérimental : ne pas suivre aveuglément en argent réel."
+            f"Simulation réelle sur {len(oos_races)} courses PMU ({primary['n_bets']} paris « Modèle + Steam ») : "
+            f"ROI {primary['roi']:+.1%} ({primary['profit']:+.1f}u), soit {vs_fav:+.1%} pts devant le jeu sur les favoris "
+            f"({benchmark_fav['roi']:+.1%}) avec {ll_note}. "
+            f"Malgré cette nette surperformance, le prélèvement mutuel de {avg_takeout:.1%} empêche d'être positif "
+            f"(seuls {strict_ev['n_bets']} partants dépassent +{min_edge*100:.0f} % d'EV nette{ls_note}). "
+            f"Le backtest observant le rapport final (biais mutuel), le module reste en observatoire expérimental (0u conseillé)."
         )
     elif primary["z_score"] < 1.65:
         verdict = (
             f"ROI positif mais non significatif statistiquement ({primary['roi']:+.1%} sur {primary['n_bets']} paris, "
-            f"z = {primary['z_score']:.2f}). Attention au biais de cote finale (au mutuel, la cote baisse souvent avant "
-            f"le départ). À traiter comme signal expérimental uniquement."
+            f"z = {primary['z_score']:.2f}, vs favoris {benchmark_fav['roi']:+.1%}). Attention au biais de cote finale "
+            f"au pari mutuel : à traiter comme signal expérimental uniquement."
         )
     else:
         verdict = (
-            f"Signal prometteur hors-échantillon (ROI {primary['roi']:+.1%} sur {primary['n_bets']} paris, "
+            f"Signal positif hors-échantillon (ROI {primary['roi']:+.1%} sur {primary['n_bets']} paris, "
             f"z = {primary['z_score']:.2f}), MAIS calculé sur cote de clôture : en pari réel avant le départ la "
-            f"cote mutuelle reste incertaine. Prudence impérative (1/8 Kelly max)."
+            f"cote mutuelle baisse fréquemment. Prudence impérative (1/8 Kelly max)."
         )
 
     oos_period = f"{days[warmup_days].isoformat()} → {days[-1].isoformat()}"
     report: dict[str, Any] = {
         "period": oos_period,
         "full_period": f"{days[0].isoformat()} → {days[-1].isoformat()}",
+        "strategy": primary["label"],
         "n_races": len(oos_races),
         "n_races_total": len(valid),
         "avg_takeout": avg_takeout,
         "n_bets": primary["n_bets"],
+        "profit": primary["profit"],
         "roi": primary["roi"],
+        "benchmark_fav_roi": benchmark_fav["roi"],
         "hit_rate": primary["hit_rate"],
         "avg_odds": primary["avg_odds"],
         "max_drawdown": primary["max_drawdown"],
         "z_score": primary["z_score"],
         "min_edge": min_edge,
+        "min_steam": min_steam,
         "metrics": {"model": model_metrics, "market": market_metrics},
         "params": {
             "alpha": final_params.alpha,
             "beta": final_params.beta,
             "gamma": final_params.gamma,
         },
+        "equity": primary.get("equity", []),
         "sensitivity": sensitivity,
         "by_odds_bucket": by_bucket,
         "verdict": verdict,

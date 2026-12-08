@@ -167,6 +167,9 @@ def parse_sqlite_bytes(db_bytes: bytes, now: datetime | None = None) -> list[Raw
             h_txt = (hcap or "").lower()
             if any(x in h_txt for x in ("mt", "mi-temps", "période", "quart", "set", "équipe")):
                 continue
+            # En hockey/basketball, Pinnacle inclut les prolongations : ne jamais comparer un total « Temps Réglementaire »
+            if sg in ("icehockey", "basketball") and "temps réglementaire" in h_txt:
+                continue
             ocs = []
             for blib, _, cote in btns:
                 m = TOTAL_LINE_RE.match(blib.strip())

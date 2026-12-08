@@ -225,7 +225,212 @@ def test_matcher_aliases_tennis_and_strict_guards() -> None:
     rep = runner.run_direct(cfg, now=NOW, send_alerts=False, events_override=merged)
     assert rep.source == "direct"
     assert rep.opportunities == 1
+    assert rep.newly_tracked == 1
     out = json.loads((Path(cfg.paths.web_data_dir) / "opportunities.json").read_text(encoding="utf-8"))
     assert out["source"] == "direct"
     assert out["opportunities"][0]["bookmaker"] == "betclic_fr"
     assert out["opportunities"][0]["ev"] > 0.05
+
+
+def test_unibet_ssr_parser_timers_and_403_stop() -> None:
+    from valuebet.sources import unibet_direct
+
+    # Horaires Paris -> UTC (CET = UTC+1 en décembre)
+    t_today = unibet_direct.parse_french_timer("Aujourd'hui à 21h00", NOW)
+    assert t_today == datetime(2026, 12, 8, 20, 0, tzinfo=timezone.utc)
+    t_tomorrow = unibet_direct.parse_french_timer("Demain à 02h15", NOW)
+    assert t_tomorrow == datetime(2026, 12, 9, 1, 15, tzinfo=timezone.utc)
+    t_next_yr = unibet_direct.parse_french_timer("Le 02/01 à 15h00", NOW)
+    assert t_next_yr == datetime(2027, 1, 2, 14, 0, tzinfo=timezone.utc)
+
+    html = """
+    <psel-event-live><span class="psel-opponent__name">LiveA</span><span class="psel-opponent__name">LiveB</span></psel-event-live>
+    <psel-event-main class="psel-event">
+      <p class="psel-event-info__competition">Premier League</p>
+      <time class="psel-timer">Le 12/12 à 16h00</time>
+      <span class="psel-opponent__name">Fulham</span>
+      <span class="psel-opponent__name">Brentford</span>
+      <span class="psel-outcome__label">Fulham</span><span class="psel-outcome__data">2,80</span>
+      <span class="psel-outcome__label">N</span><span class="psel-outcome__data">3,30</span>
+      <span class="psel-outcome__label">Brentford</span><span class="psel-outcome__data">2,10</span>
+    </psel-event-main>
+    <psel-event-main class="psel-event">
+      <p class="psel-event-info__competition">Ligue 1</p>
+      <time class="psel-timer">Le 12/12 à 21h00</time>
+      <p class="psel-bet-option">Vainqueur</p>
+      <span class="psel-opponent__name">Ligue 1 2026/27</span>
+    </psel-event-main>
+    """
+    evs = unibet_direct.parse_html(html, "soccer", now=NOW)
+    assert len(evs) == 1
+    assert evs[0].book_key == "unibet_fr"
+    assert evs[0].home == "Fulham" and evs[0].away == "Brentford"
+    assert evs[0].commence_time == datetime(2026, 12, 12, 15, 0, tzinfo=timezone.utc)
+    assert [o.price for o in evs[0].markets["h2h"].outcomes] == [2.80, 3.30, 2.10]
+
+    calls = 0
+
+    def blocked(url: str, timeout: float):
+        nonlocal calls
+        calls += 1
+        return 403, b"Forbidden"
+
+    out, errs = unibet_direct.fetch([("a", "soccer"), ("b", "soccer")], delay_s=0.0, transport=blocked, sleep=lambda _: None)
+    assert out == [] and calls == 1 and any("403" in e for e in errs)
+
+
+def test_netbet_odds_display_totals_spreads_and_nul_guard() -> None:
+    # Teste le cas Nuxt minifié (`odd:j` + `oddsDisplay:"2.00"`) + totals + handicap 2 choix
+    nb_html = (
+        '{id:12534511,label:"Orlen Wisla Plock \\u002F Füchse Berlin",start:"2026-12-10T18:45:00.000+01:00",'
+        'choices:{question:{label:"Qui va gagner le match ?"},choices:['
+        '{id:1,odd:1.98,actor:{label:"Orlen Wisla Plock"},oddsDisplay:"1.98"},'
+        '{id:2,odd:7.25,actor:{label:"Nul"},oddsDisplay:"7.25"},'
+        '{id:3,odd:j,actor:{label:"Füchse Berlin"},oddsDisplay:"2.00"}]},'
+        'bets:[{question:{label:"Plus ou moins de buts ?"},choices:['
+        '{id:4,odd:1.85,actor:{label:"Plus de 2.5"},oddsDisplay:"1.85"},'
+        '{id:5,odd:1.90,actor:{label:"Moins de 2.5"},oddsDisplay:"1.90"}]},'
+        '{question:{label:"Handicap 2 choix - Qui va gagner le match ?"},choices:['
+        '{id:6,odd:1.51,actor:{label:"(+0.5) Orlen Wisla Plock"},oddsDisplay:"1.51"},'
+        '{id:7,odd:2.05,actor:{label:"(-0.5) Füchse Berlin"},oddsDisplay:"2.05"}]}]}'
+    )
+    evs = netbet_direct.parse_html(nb_html, "handball", now=NOW)
+    assert len(evs) == 1
+    ev = evs[0]
+    assert set(ev.markets) == {"h2h", "totals", "spreads"}
+    # Les 3 issues doivent être présentes avec Füchse Berlin = 2.00 (jamais Nul 7.25 sur Füchse Berlin !)
+    h2h_map = {o.name: o.price for o in ev.markets["h2h"].outcomes}
+    assert h2h_map == {"Orlen Wisla Plock": 1.98, "Draw": 7.25, "Füchse Berlin": 2.00}
+    assert {(o.name, o.point): o.price for o in ev.markets["totals"].outcomes} == {
+        ("Over", 2.5): 1.85,
+        ("Under", 2.5): 1.90,
+    }
+    assert {(o.name, o.point): o.price for o in ev.markets["spreads"].outcomes} == {
+        ("Orlen Wisla Plock", 0.5): 1.51,
+        ("Füchse Berlin", -0.5): 2.05,
+    }
+
+
+def test_espn_scoreboard_parsing_and_fuzzy_settlement() -> None:
+    from valuebet import tracker as tr
+    from valuebet.sources import espn_scores
+
+    payload = {
+        "events": [
+            {
+                "date": "2026-12-08T00:00Z",
+                "competitions": [
+                    {
+                        "status": {"type": {"completed": True}},
+                        "competitors": [
+                            {"homeAway": "home", "team": {"displayName": "Atlanta Hawks"}, "score": "114"},
+                            {"homeAway": "away", "team": {"displayName": "Boston Celtics"}, "score": "109"},
+                        ],
+                    }
+                ],
+            },
+            {
+                "date": "2026-12-08T18:00Z",
+                "competitions": [
+                    {
+                        "status": {"type": {"completed": False}},
+                        "competitors": [
+                            {"homeAway": "home", "team": {"displayName": "Team A"}, "score": "1"},
+                            {"homeAway": "away", "team": {"displayName": "Team B"}, "score": "0"},
+                        ],
+                    }
+                ],
+            },
+        ]
+    }
+    finished = espn_scores.parse_scoreboard(payload, "basketball")
+    assert len(finished) == 1
+    assert finished[0].home == "Atlanta Hawks" and finished[0].home_score == 114.0
+
+    tracked = {
+        "b1": {
+            "id": "b1",
+            "sport_key": "basketball_nba",
+            "home": "ATL Hawks",
+            "away": "BOS Celtics",
+            "commence_time": "2026-12-08T00:10:00Z",
+            "market": "h2h",
+            "market_label": "Vainqueur",
+            "selection": "ATL Hawks",
+            "point": None,
+            "odds": 2.50,
+            "result": "pending",
+            "profit": None,
+        },
+        "b2": {
+            "id": "b2",
+            "sport_key": "basketball_nba",
+            "home": "ATL Hawks",
+            "away": "BOS Celtics",
+            "commence_time": "2026-12-08T00:10:00Z",
+            "market": "totals",
+            "market_label": "Plus/Moins 225.5",
+            "selection": "Over",
+            "point": 225.5,
+            "odds": 1.95,
+            "result": "pending",
+            "profit": None,
+        },
+    }
+    settled = tr.apply_matched_scores(tracked, finished)
+    assert settled == 2
+    assert tracked["b1"]["result"] == "won" and tracked["b1"]["profit"] == pytest.approx(1.5)
+    assert tracked["b2"]["result"] == "lost" and tracked["b2"]["profit"] == -1.0
+
+
+def test_engine_nhl_3way_target_does_not_poison_pinnacle_2way() -> None:
+    from valuebet import engine
+
+    start = NOW + timedelta(hours=4)
+    ev = Event(
+        "pin_nhl_1",
+        "icehockey_nhl",
+        "NHL",
+        start,
+        "Carolina Hurricanes",
+        "New York Rangers",
+        {
+            "pinnacle": BookOdds(
+                "pinnacle",
+                "Pinnacle",
+                NOW,
+                {"h2h": BookMarket("h2h", [Outcome("Carolina Hurricanes", 1.55), Outcome("New York Rangers", 2.60)], NOW)},
+            ),
+            # Unibet propose 1N2 temps rég. (3 issues) sur le même match
+            "unibet_fr": BookOdds(
+                "unibet_fr",
+                "Unibet",
+                NOW,
+                {
+                    "h2h": BookMarket(
+                        "h2h",
+                        [
+                            Outcome("Carolina Hurricanes", 1.80),
+                            Outcome("Draw", 4.30),
+                            Outcome("New York Rangers", 3.50),
+                        ],
+                        NOW,
+                    )
+                },
+            ),
+            # NetBet propose OT inclus (2 issues) avec une vraie value bet sur NY Rangers
+            "netbet_fr": BookOdds(
+                "netbet_fr",
+                "NetBet",
+                NOW,
+                {"h2h": BookMarket("h2h", [Outcome("Carolina Hurricanes", 1.48), Outcome("New York Rangers", 2.85)], NOW)},
+            ),
+        },
+    )
+    cfg = cfg_mod.Config()
+    res = engine.scan_events([ev], cfg, NOW)
+    assert len(res.opportunities) == 1
+    assert res.opportunities[0].bookmaker == "netbet_fr"
+    assert res.opportunities[0].selection == "New York Rangers"
+    assert res.opportunities[0].ev > 0.04
+

@@ -104,9 +104,9 @@ def _process(events: list[Event], cfg: Config, state: State, now: datetime, repo
     for k in [k for k, v in state.first_seen.items() if (parse_ts(v) or now) < now - timedelta(days=7)]:
         del state.first_seen[k]
 
-    # Suivi automatique (paper trading + CLV) des opportunités « alertables »
+    # Suivi automatique (paper trading + CLV) de toutes les opportunités valides (non suspectes, non périmées)
     for o in res.opportunities:
-        if al.should_alert(o, cfg, now) and tr.track(state.tracked, o, line_of(o), now):
+        if not o.suspect and "stale_target" not in o.flags and tr.track(state.tracked, o, line_of(o), now):
             report.newly_tracked += 1
     tr.update_closing(state.tracked, res.fair_lines, cfg.strategy.devig, now)
 
@@ -187,14 +187,31 @@ def _finish(cfg: Config, state: State, res: ScanResult, merged: list[dict], repo
 
 def run_direct(cfg: Config, now: datetime | None = None, send_alerts: bool = True,
                poster: al.Poster | None = None, events_override: list[Event] | None = None) -> RunReport:
-    """Cycle complet 100 % gratuit, sans clé API ni quota (Pinnacle + Parions Sport FDJ + Betclic + NetBet)."""
-    from .sources import direct
+    """Cycle complet 100 % gratuit, sans clé API ni quota (Pinnacle + FDJ + Unibet + NetBet + Betclic + ESPN scores)."""
+    from .sources import direct, espn_scores
 
     now = now or utcnow()
     state = State(cfg.paths.state_dir)
     _strip_demo_state(state)
     report = RunReport(source="direct")
 
+    # 1. Règlement automatique gratuit des paris suivis terminés via l'API publique ESPN (au plus toutes les 2 h)
+    if events_override is None and any(r.get("result") == "pending" for r in state.tracked.values()):
+        last_espn = parse_ts(state.scheduler.get("last_espn_settle"))
+        if last_espn is None or now - last_espn >= timedelta(hours=2):
+            try:
+                finished, espn_errs = espn_scores.fetch_scores_for_pending(
+                    state.tracked, now=now, timeout=min(cfg.api.timeout_s, 12.0)
+                )
+                if finished:
+                    report.settled += tr.apply_matched_scores(state.tracked, finished)
+                state.scheduler["last_espn_settle"] = iso(now)
+                if espn_errs:
+                    log.debug("ESPN scores erreurs mineures : %s", "; ".join(espn_errs[:3]))
+            except Exception as exc:
+                log.warning("ESPN scores indisponible : %s", exc)
+
+    # 2. Collecte directe en parallèle des cotes Pinnacle + bookmakers ANJ
     if events_override is not None:
         events = events_override
     else:

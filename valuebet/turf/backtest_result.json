@@ -1,16 +1,20 @@
 {
   "period": "2026-11-08 → 2026-12-07",
   "full_period": "2026-10-29 → 2026-12-07",
+  "strategy": "Modèle + Steam ≥ 1.35 (cotes 2.5–10)",
   "n_races": 1259,
   "n_races_total": 1655,
   "avg_takeout": 0.1555,
-  "n_bets": 0,
-  "roi": 0.0,
-  "hit_rate": 0.0,
-  "avg_odds": 0.0,
-  "max_drawdown": 0.0,
-  "z_score": 0.0,
+  "n_bets": 719,
+  "profit": -14.35,
+  "roi": -0.02,
+  "benchmark_fav_roi": -0.1623,
+  "hit_rate": 0.2218,
+  "avg_odds": 4.99,
+  "max_drawdown": 62.25,
+  "z_score": -0.28,
   "min_edge": 0.08,
+  "min_steam": 1.35,
   "metrics": {
     "model": {
       "n_races": 1259,
@@ -28,19 +32,201 @@
     "beta": 0.03734,
     "gamma": 0.37992
   },
+  "equity": [
+    {
+      "ts": "2026-11-08",
+      "flat": -0.6,
+      "expected": -2.952
+    },
+    {
+      "ts": "2026-11-09",
+      "flat": -5.7,
+      "expected": -4.785
+    },
+    {
+      "ts": "2026-11-10",
+      "flat": -2.3,
+      "expected": -6.496
+    },
+    {
+      "ts": "2026-11-11",
+      "flat": 9.4,
+      "expected": -12.052
+    },
+    {
+      "ts": "2026-11-12",
+      "flat": 3.1,
+      "expected": -13.511
+    },
+    {
+      "ts": "2026-11-13",
+      "flat": 4.1,
+      "expected": -15.8
+    },
+    {
+      "ts": "2026-11-14",
+      "flat": -4.5,
+      "expected": -18.642
+    },
+    {
+      "ts": "2026-11-15",
+      "flat": -1.9,
+      "expected": -22.535
+    },
+    {
+      "ts": "2026-11-16",
+      "flat": 7.8,
+      "expected": -25.316
+    },
+    {
+      "ts": "2026-11-17",
+      "flat": 11.4,
+      "expected": -28.094
+    },
+    {
+      "ts": "2026-11-18",
+      "flat": 9.9,
+      "expected": -29.744
+    },
+    {
+      "ts": "2026-11-19",
+      "flat": 16.2,
+      "expected": -32.197
+    },
+    {
+      "ts": "2026-11-20",
+      "flat": 27.4,
+      "expected": -35.013
+    },
+    {
+      "ts": "2026-11-21",
+      "flat": 18.7,
+      "expected": -38.27
+    },
+    {
+      "ts": "2026-11-22",
+      "flat": 17.9,
+      "expected": -44.152
+    },
+    {
+      "ts": "2026-11-23",
+      "flat": 4.5,
+      "expected": -46.144
+    },
+    {
+      "ts": "2026-11-24",
+      "flat": 4.6,
+      "expected": -48.382
+    },
+    {
+      "ts": "2026-11-25",
+      "flat": 3.95,
+      "expected": -49.925
+    },
+    {
+      "ts": "2026-11-26",
+      "flat": 10.35,
+      "expected": -52.71
+    },
+    {
+      "ts": "2026-11-27",
+      "flat": 6.75,
+      "expected": -55.654
+    },
+    {
+      "ts": "2026-11-28",
+      "flat": 18.15,
+      "expected": -58.845
+    },
+    {
+      "ts": "2026-11-29",
+      "flat": -1.95,
+      "expected": -62.554
+    },
+    {
+      "ts": "2026-11-30",
+      "flat": -4.85,
+      "expected": -65.132
+    },
+    {
+      "ts": "2026-12-01",
+      "flat": -2.15,
+      "expected": -67.124
+    },
+    {
+      "ts": "2026-12-02",
+      "flat": 0.55,
+      "expected": -68.712
+    },
+    {
+      "ts": "2026-12-03",
+      "flat": -11.15,
+      "expected": -70.77
+    },
+    {
+      "ts": "2026-12-04",
+      "flat": -26.75,
+      "expected": -73.613
+    },
+    {
+      "ts": "2026-12-05",
+      "flat": -15.95,
+      "expected": -77.221
+    },
+    {
+      "ts": "2026-12-06",
+      "flat": -16.25,
+      "expected": -79.841
+    },
+    {
+      "ts": "2026-12-07",
+      "flat": -14.35,
+      "expected": -82.153
+    }
+  ],
   "sensitivity": [
     {
-      "min_edge": 0.03,
-      "n_bets": 1,
-      "profit": 2.6,
-      "roi": 2.6,
-      "hit_rate": 1.0,
-      "avg_odds": 3.6,
-      "max_drawdown": 0.0,
-      "z_score": 1.6
+      "label": "Steam ≥ 1,20 + modèle (2,5–10)",
+      "n_bets": 844,
+      "profit": -20.85,
+      "roi": -0.0247,
+      "hit_rate": 0.2245,
+      "avg_odds": 4.94,
+      "max_drawdown": 68.05,
+      "z_score": -0.38
     },
     {
-      "min_edge": 0.05,
+      "label": "Steam ≥ 1,35 + modèle (2,5–10)",
+      "n_bets": 719,
+      "profit": -14.35,
+      "roi": -0.02,
+      "hit_rate": 0.2218,
+      "avg_odds": 4.99,
+      "max_drawdown": 62.25,
+      "z_score": -0.28
+    },
+    {
+      "label": "Steam ≥ 1,50 + modèle (2,5–10)",
+      "n_bets": 578,
+      "profit": -0.3,
+      "roi": -0.0005,
+      "hit_rate": 0.218,
+      "avg_odds": 5.02,
+      "max_drawdown": 54.2,
+      "z_score": -0.01
+    },
+    {
+      "label": "Avantage modèle p/q ≥ +5 % (2–12)",
+      "n_bets": 802,
+      "profit": -78.3,
+      "roi": -0.0976,
+      "hit_rate": 0.2706,
+      "avg_odds": 3.71,
+      "max_drawdown": 102.5,
+      "z_score": -1.73
+    },
+    {
+      "label": "EV nette ≥ +8 %",
       "n_bets": 0,
       "profit": 0.0,
       "roi": 0.0,
@@ -50,34 +236,14 @@
       "z_score": 0.0
     },
     {
-      "min_edge": 0.08,
-      "n_bets": 0,
-      "profit": 0.0,
-      "roi": 0.0,
-      "hit_rate": 0.0,
-      "avg_odds": 0.0,
-      "max_drawdown": 0.0,
-      "z_score": 0.0
-    },
-    {
-      "min_edge": 0.12,
-      "n_bets": 0,
-      "profit": 0.0,
-      "roi": 0.0,
-      "hit_rate": 0.0,
-      "avg_odds": 0.0,
-      "max_drawdown": 0.0,
-      "z_score": 0.0
-    },
-    {
-      "min_edge": 0.18,
-      "n_bets": 0,
-      "profit": 0.0,
-      "roi": 0.0,
-      "hit_rate": 0.0,
-      "avg_odds": 0.0,
-      "max_drawdown": 0.0,
-      "z_score": 0.0
+      "label": "Benchmark 1er favori",
+      "n_bets": 1259,
+      "profit": -204.3,
+      "roi": -0.1623,
+      "hit_rate": 0.2931,
+      "avg_odds": 3.13,
+      "max_drawdown": 209.6,
+      "z_score": -4.08
     }
   ],
   "by_odds_bucket": [
@@ -117,5 +283,5 @@
       "implied": 0.0171
     }
   ],
-  "verdict": "Constat sans appel sur 1259 courses PMU réelles : seulement 0 partant(s) dépassent +8 % d'EV face au prélèvement mutuel de 15.6% (log-loss modèle 1.9892 vs marché 1.9890). Les cotes PMU reflètent déjà l'essentiel de l'information publique : aucune tranche de cote n'est rentable mécaniquement (les gros outsiders ≥25/1 affichent -39.8% de ROI). Module maintenu à titre d'observatoire : concentrez votre bankroll sur les paris sportifs à cote fixe."
+  "verdict": "Simulation réelle sur 1259 courses PMU (719 paris « Modèle + Steam ») : ROI -2.0% (-14.3u), soit +14.2% pts devant le jeu sur les favoris (-16.2%) avec une calibration proche du marché (Δ log-loss -0.0002). Malgré cette nette surperformance, le prélèvement mutuel de 15.6% empêche d'être positif (seuls 0 partants dépassent +8 % d'EV nette ; les outsiders ≥25/1 perdent -39.8%). Le backtest observant le rapport final (biais mutuel), le module reste en observatoire expérimental (0u conseillé)."
 }

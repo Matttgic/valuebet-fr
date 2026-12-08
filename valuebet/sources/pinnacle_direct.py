@@ -31,6 +31,7 @@ SPORTS: list[tuple[int, str, str]] = [
     (33, "tennis", "Tennis"),
     (19, "icehockey", "Hockey"),
     (18, "handball", "Handball"),
+    (27, "rugbyunion", "Rugby"),
     (15, "americanfootball", "Football US"),
     (22, "mma", "MMA"),
     (6, "boxing", "Boxe"),
@@ -191,11 +192,24 @@ def fetch_all(
     transport: Transport = urllib_transport,
     now: datetime | None = None,
 ) -> tuple[list[Event], list[str]]:
-    """Collecte tous les sports Pinnacle demandés. Renvoie (events, erreurs)."""
+    """Collecte tous les sports Pinnacle actifs demandés. Renvoie (events, erreurs)."""
     now = now or utcnow()
+    target_sports = list(sports or SPORTS)
+
+    # Vérifie quels sports ont au moins 1 match ouvert (évite les HTTP 401 sur sports hors-saison comme Rugby)
+    if sports is None:
+        try:
+            st_sp, b_sp = transport(f"{BASE_URL}/sports", min(timeout, 10.0))
+            if st_sp == 200 and b_sp:
+                active_ids = {int(s["id"]) for s in json.loads(b_sp) if s.get("matchupCount", 0) > 0}
+                if active_ids:
+                    target_sports = [row for row in target_sports if row[0] in active_ids]
+        except Exception:
+            pass
+
     out: list[Event] = []
     errors: list[str] = []
-    for sid, prefix, label in (sports or SPORTS):
+    for sid, prefix, label in target_sports:
         try:
             st1, b1 = transport(f"{BASE_URL}/sports/{sid}/matchups?withSpecials=false", timeout)
             st2, b2 = transport(f"{BASE_URL}/sports/{sid}/markets/straight", timeout)

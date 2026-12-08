@@ -1,6 +1,6 @@
 """Collecte directe 100 % gratuite, sans clé API et sans quota :
   - Référence sharp : Pinnacle (API Guest publique Arcadia)
-  - Cibles ANJ      : Parions Sport FDJ (base publique SQLite ZIP), Betclic FR (SSR), NetBet FR (SSR)
+  - Cibles ANJ      : Parions Sport FDJ (SQLite ZIP), Unibet FR (SSR), NetBet FR (SSR), Betclic FR (SSR)
 
 Aucun contournement d'anti-bot, aucun CAPTCHA, aucun proxy : seules les sources publiques
 accessibles en HTTP GET standard sont interrogées.
@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 
 from ..models import Event, utcnow
-from . import betclic_direct, matcher, netbet_direct, parionssport_fdj, pinnacle_direct
+from . import betclic_direct, matcher, netbet_direct, parionssport_fdj, pinnacle_direct, unibet_direct
 
 log = logging.getLogger(__name__)
 
@@ -35,34 +35,74 @@ def collect(
 ) -> DirectFetchResult:
     """Collecte en parallèle Pinnacle et les bookmakers français directs, puis apparie les matchs."""
     now = now or utcnow()
-    enabled = set(target_books or ["parionssport_fr", "betclic_fr", "netbet_fr"])
+    enabled = set(target_books or ["parionssport_fr", "unibet_fr", "netbet_fr", "betclic_fr"])
 
     errors: list[str] = []
     raw_targets: list[matcher.RawBookEvent] = []
     raw_counts: dict[str, int] = {}
 
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=5) as pool:
         f_pin = pool.submit(pinnacle_direct.fetch_all, None, timeout, pinnacle_direct.urllib_transport, now)
         f_fdj = (
-            pool.submit(parionssport_fdj.fetch, parionssport_fdj.OFFER_ZIP_URL, max(timeout, 20.0),
-                        parionssport_fdj.urllib_transport, now)
-            if "parionssport_fr" in enabled else None
+            pool.submit(
+                parionssport_fdj.fetch,
+                parionssport_fdj.OFFER_ZIP_URL,
+                max(timeout, 20.0),
+                parionssport_fdj.urllib_transport,
+                now,
+            )
+            if "parionssport_fr" in enabled
+            else None
         )
-        f_betclic = (
-            pool.submit(betclic_direct.fetch, None, timeout, 0.2, betclic_direct.urllib_transport,
-                        betclic_direct.time.sleep, now)
-            if "betclic_fr" in enabled else None
+        f_unibet = (
+            pool.submit(
+                unibet_direct.fetch,
+                None,
+                min(timeout, 12.0),
+                0.12,
+                unibet_direct.urllib_transport,
+                unibet_direct.time.sleep,
+                now,
+            )
+            if "unibet_fr" in enabled
+            else None
         )
         f_netbet = (
-            pool.submit(netbet_direct.fetch, None, timeout, 0.2, netbet_direct.urllib_transport,
-                        netbet_direct.time.sleep, now)
-            if "netbet_fr" in enabled else None
+            pool.submit(
+                netbet_direct.fetch,
+                None,
+                min(timeout, 12.0),
+                0.12,
+                netbet_direct.urllib_transport,
+                netbet_direct.time.sleep,
+                now,
+            )
+            if "netbet_fr" in enabled
+            else None
+        )
+        f_betclic = (
+            pool.submit(
+                betclic_direct.fetch,
+                None,
+                min(timeout, 12.0),
+                0.12,
+                betclic_direct.urllib_transport,
+                betclic_direct.time.sleep,
+                now,
+            )
+            if "betclic_fr" in enabled
+            else None
         )
 
         ref_events, pin_errs = f_pin.result()
         errors.extend(pin_errs)
 
-        for key, fut in (("parionssport_fr", f_fdj), ("betclic_fr", f_betclic), ("netbet_fr", f_netbet)):
+        for key, fut in (
+            ("parionssport_fr", f_fdj),
+            ("unibet_fr", f_unibet),
+            ("netbet_fr", f_netbet),
+            ("betclic_fr", f_betclic),
+        ):
             if fut is None:
                 continue
             evs, errs = fut.result()
@@ -71,11 +111,13 @@ def collect(
             errors.extend(errs)
 
     merged, matched = matcher.merge_into_reference(ref_events, raw_targets)
-    # Ne garde que les événements ayant au moins 1 bookmaker cible français apparié (pour stats propres)
     with_target = [ev for ev in merged if any(k != "pinnacle" for k in ev.books)]
     log.info(
         "Collecte directe : %d matchs Pinnacle | bruts=%s | appariés=%s | matchs communs=%d",
-        len(ref_events), raw_counts, matched, len(with_target),
+        len(ref_events),
+        raw_counts,
+        matched,
+        len(with_target),
     )
     return DirectFetchResult(
         events=with_target,

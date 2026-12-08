@@ -54,19 +54,28 @@ Backtest exécuté sur **40 jours consécutifs d'hippodromes français** via l'A
 | **12 – 25** | 3 543 | 5,3 % | 5,2 % | **−13,6 %** |
 | **25+** | 5 645 | 1,26 % | 1,71 % | **−39,8 %** |
 
-### Simulation de la stratégie value (+8 % d'EV minimale)
+### Simulation réelle hors-échantillon (1u par course, 2026-11-08 → 2026-12-07)
 
-- **Paris déclenchés à +8 % d'EV** : **0 pari** sur 1 259 courses OOS (et seulement **1 pari** à +3 %).
-- Pourquoi ? Le biais favori-outsider mesuré ($\alpha \approx 1{,}06$) et le mouvement de cote ($\beta \approx +0{,}04$) sont bien réels dans le sens attendu par la littérature académique, mais **bien trop faibles pour compenser les 15,55 % de prélèvement mutuel**.
+| Règle testée (OOS strict) | Paris simulés | Réussite | Cote moy. | Profit (1u) | ROI OOS | Max DD |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Modèle + Steam ≥ 1,35 (cotes 2,5–10)** *(stratégie simulée)* | **719** | **22,2 %** | **4,99** | **−14,35u** | **−2,00 %** | −62,25u |
+| Steam ≥ 1,50 + modèle (2,5–10) | 578 | 21,8 % | 5,02 | −0,30u | **−0,05 %** | −54,20u |
+| Steam ≥ 1,20 + modèle (2,5–10) | 844 | 22,5 % | 4,94 | −20,85u | −2,47 % | −68,05u |
+| Avantage modèle $p/q \ge +5\%$ (2–12) | 802 | 27,1 % | 3,71 | −78,30u | −9,76 % | −102,50u |
+| EV nette $\ge +8\%$ (seuil strict) | 0 | — | — | 0,00u | — | 0,00u |
+| *Benchmark : 1er favori de chaque course* | *1 259* | *29,3 %* | *3,13* | *−204,30u* | ***−16,23 %*** | *−209,60u* |
+
+- **Enseignement majeur** : la stratégie **Modèle + Steam** surperforme nettement le jeu naïf sur les favoris (**+14,2 points de ROI** : `−2,00 %` contre `−16,23 %`), et `Steam ≥ 1,50` frôle même l'équilibre (`−0,05 %`) malgré les **15,55 %** de prélèvement mutuel.
+- **Mais le verdict reste strictement honnête** : même cette sélection active reste **légèrement négative** (`−2,00 %`, $z = -0,28$) ET repose en backtest sur le rapport de clôture (`dernierRapportDirect`), qui est inconnu au moment de valider un ticket au pari mutuel.
 
 ---
 
 ## 4. Limites & verdict honnête
 
-1. **Verdict** : sur des données publiques simples (cotes, tendance, taux de victoire), **le Simple Gagnant PMU n'est PAS battable mécaniquement**. Aucune tranche de cote n'affiche de ROI positif, et les gros outsiders ($\ge 25/1$) perdent près de 40 centimes par euro misé.
-2. **Biais d'exécution supplémentaire** : même si un modèle plus riche trouvait un léger avantage sur les cotes de clôture, en conditions réelles il faut miser avant le départ, donc subir l'érosion des cotes en fin de collecte.
-3. **Ce qu'il faudrait pour espérer un edge au turf** : des données propriétaires fines (chronos sectionnels, ferrure/déferrage détaillé, état de piste mesuré, modèles de classements par hippodrome/corde/driver) ciblant des masses secondaires ou des reports de cagnottes — un projet de recherche à part entière, hors de portée d'un simple modèle marché.
-4. **Recommandation pratique** : utilisez l'onglet **Hippique** de EdgeFR comme **observatoire transparent** (programme du jour, probabilités normalisées, mesure du prélèvement et du biais), et **concentrez votre bankroll de value betting sur les paris sportifs à cote fixe** (Winamax, Betclic, Unibet, PMU Sport, NetBet) contre référence Pinnacle.
+1. **Verdict** : sur des données publiques simples (cotes, tendance, taux de victoire), **le Simple Gagnant PMU n'est PAS rentable en argent réel**. Le signal *Modèle + Steam* réduit drastiquement la perte (de `−16,2 %` à `−2,0 %`), mais ne surmonte pas les `15,55 %` de prélèvement mutuel.
+2. **Biais d'exécution supplémentaire** : le backtest observe le rapport de clôture ; en conditions réelles il faut miser avant le départ, donc subir l'érosion des cotes en fin de collecte.
+3. **Ce qu'il faudrait pour espérer un edge au turf** : des données propriétaires fines (chronos sectionnels, ferrure/déferrage détaillé, état de piste mesuré, modèles de classements par hippodrome/corde/driver) ciblant des masses secondaires ou des reports de cagnottes — un projet de recherche à part entière.
+4. **Recommandation pratique** : l'onglet **Hippique** de EdgeFR simule automatiquement la stratégie *Modèle + Steam* sur les courses du jour (avec **0u conseillé en réel** tant que le ROI OOS reste ≤ 0), mais **concentrez votre bankroll réelle sur les paris sportifs à cote fixe** contre référence Pinnacle.
 
 ---
 

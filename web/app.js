@@ -34,8 +34,8 @@ const DEFAULT_SETTINGS = {
   bankroll: 1000,
   kellyFraction: 0.25,
   maxStakePct: 0.02,
-  minEv: 0.02,
-  books: ['parionssport_fr', 'betclic_fr', 'netbet_fr', 'winamax_fr', 'unibet_fr', 'pmu_fr'],
+  minEv: 0.01,
+  books: ['parionssport_fr', 'unibet_fr', 'netbet_fr', 'betclic_fr', 'winamax_fr', 'pmu_fr'],
   notifications: false,
   sound: false,
   theme: 'dark',
@@ -280,7 +280,7 @@ function renderStatusBar() {
   if (opps.source === 'direct') {
     if (qLbl) qLbl.textContent = 'DIRECT';
     quotaText.textContent = 'Illimité · 0 €';
-    quotaPill.title = 'Collecte directe gratuite sans clé API : Pinnacle vs Parions Sport FDJ, Betclic FR et NetBet FR';
+    quotaPill.title = 'Collecte directe gratuite sans clé API : Pinnacle vs Parions Sport FDJ, Unibet FR, NetBet FR et Betclic FR (+ règlement auto ESPN)';
   } else if (q.remaining != null) {
     if (qLbl) qLbl.textContent = 'API';
     quotaText.textContent = `${q.remaining} cr.`;
@@ -509,13 +509,22 @@ function renderValueBets() {
 
   if (!filtered.length) {
     const isDirect = payload.source === 'direct';
+    const hiddenByEv = clean.filter((o) => o.ev < minEv).length;
     listEl.innerHTML = `
       <div class="empty-state" style="padding:26px 20px">
         <strong>${isDirect ? 'Aucune value bet ≥ ' + fmtPct(minEv, 1, false) + ' à cet instant précis' : 'Aucune opportunité avec ces filtres'}</strong>
-        ${isDirect
-          ? `Le scanner direct surveille en continu <strong>${payload.stats?.events_scanned ?? 0} matchs ANJ</strong> (${payload.stats?.markets_scanned ?? 0} marchés) face à Pinnacle. Dès qu’une cote française décroche, elle apparaît ici et déclenche vos alertes.`
-          : 'Essayez d’abaisser le seuil EV ou d’activer davantage de bookmakers ANJ.'}
+        <p style="margin:6px 0 0">${hiddenByEv > 0
+          ? `${hiddenByEv} opportunité(s) positive(s) existe(nt) entre ${fmtPct(payload.config?.min_ev ?? 0.01, 1, false)} et ${fmtPct(minEv, 1, false)}. <button class="btn btn-sm btn-primary" id="btn-lower-ev" style="margin-left:8px">Afficher dès ≥ 1 %</button>`
+          : (isDirect
+            ? `Le scanner direct surveille en continu <strong>${payload.stats?.events_scanned ?? 0} matchs ANJ</strong> (${payload.stats?.markets_scanned ?? 0} marchés) face à Pinnacle. Dès qu’une cote française décroche, elle apparaît ici et est suivie automatiquement en paper trading.`
+            : 'Essayez d’abaisser le seuil EV ou d’activer davantage de bookmakers ANJ.')}</p>
       </div>`;
+    const lowBtn = document.getElementById('btn-lower-ev');
+    if (lowBtn) lowBtn.addEventListener('click', () => {
+      state.filters.minEv = 0.01;
+      document.getElementById('filter-min-ev').value = '0.01';
+      renderValueBets();
+    });
   } else {
     listEl.innerHTML = filtered.map((o) => {
       const meta = BOOK_META[o.bookmaker] || { title: o.bookmaker_title, color: '#888' };
@@ -591,7 +600,7 @@ function renderValueBets() {
           <div class="section-head">
             <div>
               <h3 class="section-title">Radar marché en direct — Cotes ANJ les plus proches de la value</h3>
-              <p class="section-sub">Comparaison temps réel Pinnacle (dévigé) vs bookmakers français — à surveiller avant coup d’envoi (ne pas miser tant que EV &lt; +2 %)</p>
+              <p class="section-sub">Comparaison temps réel Pinnacle (dévigé) vs bookmakers français — à surveiller avant coup d’envoi (ne pas miser tant que EV &lt; +${fmtPct(minEv, 1, false)})</p>
             </div>
             <span class="badge badge-sky">${filteredClosest.length} marchés suivis</span>
           </div>
@@ -741,15 +750,18 @@ function renderTurf() {
   const bannerCls = isNeg ? 'negative' : (isStrong ? 'positive' : '');
   const picks = t.picks || [];
   const races = t.races || [];
+  const todaySim = t.today_simulation || null;
+  const btEquity = bt.equity || [];
+  const favBench = bt.benchmark_fav_roi != null ? ` · vs favoris ${fmtPct(bt.benchmark_fav_roi)}` : '';
 
   root.innerHTML = `
     <div class="verdict-banner ${bannerCls}">
       <div>
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap">
           <span class="badge ${isNeg ? 'badge-rose' : 'badge-amber'}">${isNeg ? 'EXPÉRIMENTAL — BACKTEST NÉGATIF' : 'EXPÉRIMENTAL — PARI MUTUEL'}</span>
-          <span class="faint mono" style="font-size:11.5px">${esc(bt.period || 'Backtest PMU')} · ${bt.n_races ?? 0} courses OOS</span>
+          <span class="faint mono" style="font-size:11.5px">${esc(bt.period || 'Backtest PMU')} · ${bt.n_races ?? 0} courses OOS${esc(favBench)}</span>
         </div>
-        <h2 class="section-title" style="font-size:15.5px;margin-bottom:5px">Verdict honnête du backtest PMU (Simple Gagnant)</h2>
+        <h2 class="section-title" style="font-size:15.5px;margin-bottom:5px">Verdict honnête du backtest PMU (${esc(bt.strategy || 'Simple Gagnant')})</h2>
         <p style="margin:0;font-size:13px;color:var(--text-2);line-height:1.5">${esc(bt.verdict || '')}</p>
         <div class="verdict-kpis">
           <div class="mini-stat"><div class="lbl">ROI OOS</div><div class="val ${bt.roi > 0 ? 'pos' : 'neg'}">${fmtPct(bt.roi)}</div></div>
@@ -767,34 +779,59 @@ function renderTurf() {
       </div>
     </div>
 
+    ${btEquity.length >= 2 ? `
+      <div class="card section-card" style="margin-bottom:14px">
+        <div class="section-head">
+          <div>
+            <h3 class="section-title">Courbe d’équité simulée hors-échantillon (${bt.n_bets ?? 0} paris PMU)</h3>
+            <p class="section-sub">Profit cumulé à mise fixe (1u) sur ${bt.n_races ?? 0} courses françaises réelles — comparé au prélèvement mutuel (~15,6 %)</p>
+          </div>
+          <span class="badge ${bt.profit >= 0 ? 'badge-emerald' : 'badge-rose'} mono">${bt.profit > 0 ? '+' : ''}${fmtDec(bt.profit, 1)}u</span>
+        </div>
+        ${svgEquityChart(btEquity, { height: 185, showExpected: false, unit: 'u' })}
+      </div>` : ''}
+
     <div class="section-head" style="margin-top:4px">
       <div>
-        <h3 class="section-title">Signaux du jour (${esc(t.date || '')})</h3>
+        <h3 class="section-title">Signaux simulés du jour (${esc(t.date || '')})</h3>
         <p class="section-sub">${esc(t.model?.notes || '')}</p>
       </div>
-      <span class="badge badge-neutral">${picks.length} signal(aux) · ${races.length} courses</span>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        ${todaySim && todaySim.n_signals > 0 ? `<span class="badge ${todaySim.profit >= 0 ? 'badge-emerald' : 'badge-neutral'} mono">Aujourd’hui : ${todaySim.wins}/${todaySim.n_signals} gagnés (${todaySim.profit > 0 ? '+' : ''}${fmtDec(todaySim.profit, 1)}u)</span>` : ''}
+        <span class="badge badge-neutral">${picks.length} signal(aux) · ${races.length} courses</span>
+      </div>
     </div>
 
     ${picks.length ? `
       <div class="picks-grid">
-        ${picks.map((p) => `
+        ${picks.map((p) => {
+          const resBadge = p.result === 'won'
+            ? `<span class="badge badge-emerald">Gagné +${fmtDec(p.profit, 1)}u</span>`
+            : p.result === 'lost'
+              ? `<span class="badge badge-rose">Perdu -1,0u</span>`
+              : `<span class="badge badge-amber">Ouverte</span>`;
+          const metricLabel = p.ev >= 0
+            ? `<span class="pos" style="font-weight:800">EV ${fmtPct(p.ev)}</span>`
+            : `<span class="warn" style="font-weight:700" title="Avantage modèle relatif avant prélèvement PMU (EV nette : ${fmtPct(p.ev)})">Modèle ${fmtPct(p.rel_edge ?? p.ev)}</span>`;
+          return `
           <div class="pick-card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
               <span class="badge badge-sky">${esc(p.race_id)} · ${esc(p.hippodrome)}</span>
-              <span class="mono muted" style="font-size:11.5px">${esc(fmtParisHour(p.start))}</span>
+              <div style="display:flex;align-items:center;gap:6px">${resBadge}<span class="mono muted" style="font-size:11.5px">${esc(fmtParisHour(p.start))}</span></div>
             </div>
             <div style="font-weight:800;font-size:14.5px">N°${p.num} ${esc(p.name)}</div>
             <div style="display:flex;justify-content:space-between;align-items:baseline;font-family:var(--font-mono)">
               <span>Cote <strong>${fmtDec(p.odds_live, 1)}</strong> <span class="faint">(réf ${fmtDec(p.odds_ref, 1)} · juste ${fmtDec(p.fair_odds, 1)})</span></span>
-              <span class="pos" style="font-weight:800">${fmtPct(p.ev)}</span>
+              ${metricLabel}
             </div>
             <div class="muted" style="font-size:11.5px">${esc(p.reason)}</div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px">
               <span class="faint mono" style="font-size:11px">Mise suggérée : ${p.stake_units > 0 ? `${fmtDec(p.stake_units, 2)}u` : '0u (expérimental)'}</span>
               <a class="btn btn-sm" href="https://www.pmu.fr/turf/" target="_blank" rel="noopener noreferrer">PMU ↗</a>
             </div>
-          </div>`).join('')}
-      </div>` : `<div class="card empty-state" style="padding:18px;margin-bottom:14px"><strong>Aucun signal détecté sur les courses encore ouvertes</strong>Les courses terminées du jour restent consultables ci-dessous.</div>`}
+          </div>`;
+        }).join('')}
+      </div>` : `<div class="card empty-state" style="padding:18px;margin-bottom:14px"><strong>Aucun signal détecté sur le programme du jour</strong>Les courses restent consultables ci-dessous.</div>`}
 
     <div class="section-head"><h3 class="section-title">Programme PMU du jour (${races.length} courses)</h3></div>
     <div class="race-list">
@@ -919,30 +956,43 @@ function renderPerformance() {
         <h3 class="section-title">Derniers paris suivis automatiquement</h3>
         <span class="faint mono" style="font-size:11.5px">${(p.bets || []).length} entrées affichées</span>
       </div>
-      <div class="data-table-wrap" style="max-height:270px">
-        <table class="data-table">
-          <thead><tr><th>Date</th><th>Match</th><th>Sélection</th><th>Book</th><th class="num">Cote</th><th class="num">EV</th><th class="num">CLV</th><th class="num">Résultat</th></tr></thead>
-          <tbody>
-            ${(p.bets || []).slice(0, 80).map((b) => {
-              const badge = b.result === 'won' || b.result === 'half_won' ? 'badge-emerald'
-                : b.result === 'lost' || b.result === 'half_lost' ? 'badge-rose'
-                : b.result === 'void' ? 'badge-neutral' : 'badge-amber';
-              const lbl = { won: 'Gagné', lost: 'Perdu', void: 'Remb.', pending: 'Attente', half_won: '½ Gagné', half_lost: '½ Perdu' }[b.result] || b.result;
-              return `
-                <tr>
-                  <td class="mono faint">${esc((b.commence_time || '').slice(5, 16).replace('T', ' '))}</td>
-                  <td><strong>${esc(b.event)}</strong> <span class="faint">${esc(b.sport_title)}</span></td>
-                  <td>${esc(b.selection_label)}</td>
-                  <td>${esc(b.bookmaker_title)}</td>
-                  <td class="num">${fmtDec(b.odds)}</td>
-                  <td class="num pos">${fmtPct(b.ev)}</td>
-                  <td class="num ${(b.clv ?? 0) >= 0 ? 'pos' : 'neg'}">${b.clv != null ? fmtPct(b.clv) : '—'}</td>
-                  <td class="num"><span class="badge ${badge}">${lbl}${b.profit != null ? ` ${b.profit > 0 ? '+' : ''}${fmtDec(b.profit, 2)}u` : ''}</span></td>
-                </tr>`;
-            }).join('')}
-          </tbody>
-        </table>
-      </div>
+      ${(p.bets || []).length ? `
+        <div class="data-table-wrap" style="max-height:270px">
+          <table class="data-table">
+            <thead><tr><th>Date</th><th>Match</th><th>Sélection</th><th>Book</th><th class="num">Cote</th><th class="num">EV</th><th class="num">CLV</th><th class="num">Résultat</th></tr></thead>
+            <tbody>
+              ${(p.bets || []).slice(0, 80).map((b) => {
+                const badge = b.result === 'won' || b.result === 'half_won' ? 'badge-emerald'
+                  : b.result === 'lost' || b.result === 'half_lost' ? 'badge-rose'
+                  : b.result === 'void' ? 'badge-neutral' : 'badge-amber';
+                const lbl = { won: 'Gagné', lost: 'Perdu', void: 'Remb.', pending: 'Attente', half_won: '½ Gagné', half_lost: '½ Perdu' }[b.result] || b.result;
+                return `
+                  <tr>
+                    <td class="mono faint">${esc((b.commence_time || '').slice(5, 16).replace('T', ' '))}</td>
+                    <td><strong>${esc(b.event)}</strong> <span class="faint">${esc(b.sport_title)}</span></td>
+                    <td>${esc(b.selection_label)}</td>
+                    <td>${esc(b.bookmaker_title)}</td>
+                    <td class="num">${fmtDec(b.odds)}</td>
+                    <td class="num pos">${fmtPct(b.ev)}</td>
+                    <td class="num ${(b.clv ?? 0) >= 0 ? 'pos' : 'neg'}">${b.clv != null ? fmtPct(b.clv) : '—'}</td>
+                    <td class="num"><span class="badge ${badge}">${lbl}${b.profit != null ? ` ${b.profit > 0 ? '+' : ''}${fmtDec(b.profit, 2)}u` : ''}</span></td>
+                  </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>` : (() => {
+          const ops = state.data.opportunities;
+          const activeBooks = (ops?.bookmakers || []).filter((b) => b.role === 'target' && b.events > 0);
+          return `
+            <div class="empty-state" style="padding:20px;text-align:left">
+              <strong>Paper trading sport armé — en attente du premier décrochage ANJ ≥ ${fmtPct(ops?.config?.min_ev ?? 0.01, 1, false)}</strong>
+              <p style="margin:6px 0 10px">Le moteur surveille actuellement <strong>${ops?.stats?.events_scanned ?? 0} matchs (${ops?.stats?.markets_scanned ?? 0} marchés)</strong>. Dès qu’une cote française dépasse la cote juste Pinnacle d’au moins ${fmtPct(ops?.config?.min_ev ?? 0.01, 1, false)} (souvent 1 à 3 h avant le coup d’envoi sur mouvements sharp), le pari est automatiquement enregistré ici, suivi jusqu’à la clôture (CLV) puis réglé automatiquement via les scores ESPN.</p>
+              ${activeBooks.length ? `
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+                  ${activeBooks.map((b) => `<span class="badge badge-neutral mono">${esc(b.title)} : ${b.events} matchs · marge moy. ${b.avg_margin != null ? fmtPct(b.avg_margin, 1, false) : '—'}</span>`).join('')}
+                </div>` : ''}
+            </div>`;
+        })()}
     </div>`;
 
   document.getElementById('pb-book').addEventListener('click', () => { state.perfBreakdown = 'bookmaker'; renderPerformance(); });
@@ -1183,7 +1233,7 @@ function renderMethod() {
       <div class="step-card">
         <span class="step-num">01 · COLLECTE DIRECTE</span>
         <h3>Flux gratuit sans clé API</h3>
-        <p>Collecte en direct les cotes publiques de <strong>Pinnacle</strong> (API Guest), <strong>Parions Sport FDJ</strong> (base publique officielle SQLite), <strong>Betclic FR</strong> et <strong>NetBet FR</strong> — sans quota ni contournement anti-bot.</p>
+        <p>Collecte en direct les cotes publiques de <strong>Pinnacle</strong> (API Guest), <strong>Parions Sport FDJ</strong> (SQLite officiel), <strong>Unibet FR</strong>, <strong>NetBet FR</strong> et <strong>Betclic FR</strong> (+ règlement auto des scores via ESPN) — sans quota ni contournement.</p>
       </div>
       <div class="step-card">
         <span class="step-num">02 · DÉVIG</span>
@@ -1198,7 +1248,7 @@ function renderMethod() {
       <div class="step-card">
         <span class="step-num">04 · KELLY &amp; CLV</span>
         <h3>Mise calibrée &amp; preuve</h3>
-        <p>Dimensionne la mise en Kelly fractionné (1/4 Kelly plafonné) et suit la cote de clôture (CLV) pour prouver mathématiquement l’avantage dans la durée.</p>
+        <p>Dimensionne la mise en Kelly fractionné (1/4 Kelly plafonné) et suit la cote de clôture (CLV) + les résultats ESPN pour prouver mathématiquement l’avantage dans la durée.</p>
       </div>
     </div>
 
@@ -1211,10 +1261,10 @@ function renderMethod() {
             <tr><td class="muted">Références « sharp »</td><td class="num"><strong>${esc((cfg.reference_books || ['pinnacle']).join(', '))}</strong></td></tr>
             <tr><td class="muted">Bookmakers cibles (ANJ)</td><td class="num"><strong>${esc((cfg.target_books || []).map((k) => BOOK_META[k]?.title || k).join(', ') || 'ANJ')}</strong></td></tr>
             <tr><td class="muted">Méthode de dévig</td><td class="num"><strong>${esc(cfg.devig || 'power')}</strong></td></tr>
-            <tr><td class="muted">Plage EV (normal / suspect)</td><td class="num"><strong>${fmtPct(cfg.min_ev ?? 0.02, 1, false)} → ${fmtPct(cfg.max_ev ?? 0.25, 0, false)}</strong></td></tr>
-            <tr><td class="muted">Plage de cotes</td><td class="num"><strong>${fmtDec(cfg.min_odds ?? 1.3)} – ${fmtDec(cfg.max_odds ?? 8.0)}</strong></td></tr>
+            <tr><td class="muted">Plage EV (normal / suspect)</td><td class="num"><strong>${fmtPct(cfg.min_ev ?? 0.01, 1, false)} → ${fmtPct(cfg.max_ev ?? 0.25, 0, false)}</strong></td></tr>
+            <tr><td class="muted">Plage de cotes</td><td class="num"><strong>${fmtDec(cfg.min_odds ?? 1.2)} – ${fmtDec(cfg.max_odds ?? 8.0)}</strong></td></tr>
             <tr><td class="muted">Marge max référence</td><td class="num"><strong>${fmtPct(cfg.max_ref_margin ?? 0.07, 1, false)}</strong></td></tr>
-            <tr><td class="muted">Alertes push</td><td class="num"><strong>EV ≥ ${fmtPct(cfg.alert_min_ev ?? 0.03, 1, false)} · Grades ${esc((cfg.alert_grades || ['A', 'B']).join('/'))}</strong></td></tr>
+            <tr><td class="muted">Alertes push</td><td class="num"><strong>EV ≥ ${fmtPct(cfg.alert_min_ev ?? 0.025, 1, false)} · Grades ${esc((cfg.alert_grades || ['A', 'B']).join('/'))}</strong></td></tr>
           </tbody>
         </table>
       </div>
@@ -1232,7 +1282,7 @@ function renderMethod() {
 
     <div class="warning-box">
       <strong>Réalité du marché français &amp; jeu responsable :</strong>
-      Les bookmakers en ligne agréés ANJ limitent les comptes gagnants à long terme (arrondissez vos mises, multipliez les comptes ou utilisez Parions Sport en point de vente). Winamax et Unibet FR étant protégés par des systèmes anti-bot, ils ne sont pas collectés directement (disponibles uniquement via API tierce optionnelle).
+      En raison de la fiscalité française ANJ, les marges des bookmakers français oscillent entre 10 % et 15 % : les vraies value bets apparaissent surtout lors des mouvements rapides de Pinnacle (1 à 3 h avant le coup d’envoi) ou sur les marchés Plus/Moins et Handicaps. Winamax FR étant protégé par un système anti-bot, il n’est pas collecté directement.
       <strong>Les jeux d’argent sont interdits aux mineurs (-18 ans)</strong>. Aide : <strong>Joueurs Info Service — 09 74 75 13 13</strong> · <code>anj.fr</code>.
     </div>`;
 }
@@ -1241,7 +1291,7 @@ function renderMethod() {
 function renderSettings() {
   const root = document.getElementById('settings-root');
   const s = state.settings;
-  const targetKeys = ['parionssport_fr', 'betclic_fr', 'netbet_fr', 'winamax_fr', 'unibet_fr', 'pmu_fr'];
+  const targetKeys = ['parionssport_fr', 'unibet_fr', 'netbet_fr', 'betclic_fr', 'winamax_fr', 'pmu_fr'];
   const notifPerm = 'Notification' in window ? Notification.permission : 'unsupported';
 
   root.innerHTML = `
@@ -1273,6 +1323,7 @@ function renderSettings() {
           <label class="field">
             <span>EV minimale affichée</span>
             <select id="set-minev">
+              <option value="0.01" ${s.minEv === 0.01 ? 'selected' : ''}>1,0 %</option>
               <option value="0.02" ${s.minEv === 0.02 ? 'selected' : ''}>2,0 %</option>
               <option value="0.03" ${s.minEv === 0.03 ? 'selected' : ''}>3,0 %</option>
               <option value="0.05" ${s.minEv === 0.05 ? 'selected' : ''}>5,0 %</option>

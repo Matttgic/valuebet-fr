@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-08T19:49:25Z",
+  "generated_at": "2026-12-08T21:31:10Z",
   "date": "2026-12-08",
   "model": {
     "name": "fl-bias-logit",
@@ -9,9 +9,255 @@
     "beta": 0.03734,
     "gamma": 0.37992,
     "takeout_simple_gagnant": 0.1555,
-    "notes": "Logit conditionnel calibré sur 1655 courses PMU (α=1.063 biais favori-outsider, β=+0.037 mouvement de cote, γ=+0.380 forme). Pari mutuel : la cote finale n'est connue qu'au départ."
+    "notes": "Logit conditionnel calibré sur 1655 courses PMU (α=1.063 biais favori-outsider, β=+0.037 mouvement de cote, γ=+0.380 forme). Stratégie simulée : Modèle + Steam (0u en réel tant que ROI OOS ≤ 0)."
   },
-  "picks": [],
+  "today_simulation": {
+    "n_signals": 33,
+    "wins": 9,
+    "profit": -3.2
+  },
+  "picks": [
+    {
+      "race_id": "R3C8",
+      "hippodrome": "CHANTILLY",
+      "start": "2026-12-08T15:03:00Z",
+      "status": "done",
+      "signal_type": "steam_model",
+      "num": 2,
+      "name": "BRADIANCOURT",
+      "odds_ref": 12.0,
+      "odds_live": 3.0,
+      "model_prob": 0.31784,
+      "fair_odds": 3.15,
+      "rel_edge": 0.134,
+      "ev": -0.0465,
+      "stake_units": 0.0,
+      "experimental": true,
+      "result": "lost",
+      "profit": -1.0,
+      "reason": "Expérimental (backtest OOS non rentable) : Modèle + Steam · steam 12.0 → 3.0 (×4.00), modèle 31.8 % vs marché 28.0 % (avantage relatif +13.4 %, EV nette -4.6 % après prélèvement PMU)."
+    },
+    {
+      "race_id": "R3C4",
+      "hippodrome": "CHANTILLY",
+      "start": "2026-12-08T12:29:00Z",
+      "status": "done",
+      "signal_type": "steam_model",
+      "num": 5,
+      "name": "PROFUMO DI IENA",
+      "odds_ref": 6.0,
+      "odds_live": 3.7,
+      "model_prob": 0.24704,
+      "fair_odds": 4.05,
+      "rel_edge": 0.0733,
+      "ev": -0.0859,
+      "stake_units": 0.0,
+      "experimental": true,
+      "result": "lost",
+      "profit": -1.0,
+      "reason": "Expérimental (backtest OOS non rentable) : Modèle + Steam · steam 6.0 → 3.7 (×1.62), modèle 24.7 % vs marché 23.0 % (avantage relatif +7.3 %, EV nette -8.6 % après prélèvement PMU)."
+    },
+    {
+      "race_id": "R1C4",
+      "hippodrome": "VINCENNES",
+      "start": "2026-12-08T14:46:00Z",
+      "status": "done",
+      "signal_type": "steam_model",
+      "num": 6,
+      "name": "LOU DE LANGE",
+      "odds_ref": 4.7,
+      "odds_live": 2.8,
+      "model_prob": 0.32476,
+      "fair_odds": 3.08,
+      "rel_edge": 0.0792,
+      "ev": -0.0907,
+      "stake_units": 0.0,
+      "experimental": true,
+      "result": "lost",
+      "profit": -1.0,
+      "reason": "Expérimental (backtest OOS non rentable) : Modèle + Steam · steam 4.7 → 2.8 (×1.68), modèle 32.5 % vs marché 30.1 % (avantage relatif +7.9 %, EV nette -9.1 % après prélèvement PMU)."
+    },
+    {
+      "race_id": "R4C7",
+      "hippodrome": "PORNICHET",
+      "start": "2026-12-08T19:31:00Z",
+      "status": "done",
+      "signal_type": "steam_model",
+      "num": 11,
+      "name": "LENDAS",
+      "odds_ref": 8.1,
+      "odds_live": 3.5,
+      "model_prob": 0.25928,
+      "fair_odds": 3.86,
+      "rel_edge": 0.0717,
+      "ev": -0.0925,
+      "stake_units": 0.0,
+      "experimental": true,
+      "result": "lost",
+      "profit": -1.0,
+      "reason": "Expérimental (backtest OOS non rentable) : Modèle + Steam · steam 8.1 → 3.5 (×2.31), modèle 25.9 % vs marché 24.2 % (avantage relatif +7.2 %, EV nette -9.3 % après prélèvement PMU)."
+    },
+    {
+      "race_id": "R5C7",
+      "hippodrome": "PONT DE VIVAUX",
+      "start": "2026-12-08T19:47:00Z",
+      "status": "done",
+      "signal_type": "steam_model",
+      "num": 1,
+      "name": "KOCKTAIL",
+      "odds_ref": 6.0,
+      "odds_live": 3.0,
+      "model_prob": 0.30251,
+      "fair_odds": 3.31,
+      "rel_edge": 0.0649,
+      "ev": -0.0925,
+      "stake_units": 0.0,
+      "experimental": true,
+      "result": "won",
+      "profit": 2.0,
+      "reason": "Expérimental (backtest OOS non rentable) : Modèle + Steam · steam 6.0 → 3.0 (×2.00), modèle 30.3 % vs marché 28.4 % (avantage relatif +6.5 %, EV nette -9.2 % après prélèvement PMU)."
+    },
+    {
+      "race_id": "R2C2",
+      "hippodrome": "FONTAINEBLEAU",
+      "start": "2026-12-08T10:24:00Z",
+      "status": "done",
+      "signal_type": "steam_model",
+      "num": 2,
+      "name": "BUONSOLE",
+      "odds_ref": 8.8,
+      "odds_live": 3.9,
+      "model_prob": 0.23158,
+      "fair_odds": 4.32,
+      "rel_edge": 0.0693,
+      "ev": -0.0968,
+      "stake_units": 0.0,
+      "experimental": true,
+      "result": "won",
+      "profit": 2.9,
+      "reason": "Expérimental (backtest OOS non rentable) : Modèle + Steam · steam 8.8 → 3.9 (×2.26), modèle 23.2 % vs marché 21.7 % (avantage relatif +6.9 %, EV nette -9.7 % après prélèvement PMU)."
+    },
+    {
+      "race_id": "R4C4",
+      "hippodrome": "PORNICHET",
+      "start": "2026-12-08T17:55:00Z",
+      "status": "done",
+      "signal_type": "steam_model",
+      "num": 10,
+      "name": "RIGEL",
+      "odds_ref": 6.8,
+      "odds_live": 3.2,
+      "model_prob": 0.28199,
+      "fair_odds": 3.55,
+      "rel_edge": 0.0726,
+      "ev": -0.0976,
+      "stake_units": 0.0,
+      "experimental": true,
+      "result": "won",
+      "profit": 2.2,
+      "reason": "Expérimental (backtest OOS non rentable) : Modèle + Steam · steam 6.8 → 3.2 (×2.12), modèle 28.2 % vs marché 26.3 % (avantage relatif +7.3 %, EV nette -9.8 % après prélèvement PMU)."
+    },
+    {
+      "race_id": "R1C8",
+      "hippodrome": "VINCENNES",
+      "start": "2026-12-08T17:02:00Z",
+      "status": "done",
+      "signal_type": "steam_model",
+      "num": 3,
+      "name": "METALLICA SMART",
+      "odds_ref": 3.9,
+      "odds_live": 2.9,
+      "model_prob": 0.3096,
+      "fair_odds": 3.23,
+      "rel_edge": 0.0678,
+      "ev": -0.1021,
+      "stake_units": 0.0,
+      "experimental": true,
+      "result": "lost",
+      "profit": -1.0,
+      "reason": "Expérimental (backtest OOS non rentable) : Modèle + Steam · steam 3.9 → 2.9 (×1.34), modèle 31.0 % vs marché 29.0 % (avantage relatif +6.8 %, EV nette -10.2 % après prélèvement PMU)."
+    },
+    {
+      "race_id": "R3C5",
+      "hippodrome": "CHANTILLY",
+      "start": "2026-12-08T13:12:00Z",
+      "status": "done",
+      "signal_type": "steam_model",
+      "num": 4,
+      "name": "PRIVATE DAISY",
+      "odds_ref": 9.1,
+      "odds_live": 4.1,
+      "model_prob": 0.21891,
+      "fair_odds": 4.57,
+      "rel_edge": 0.0623,
+      "ev": -0.1025,
+      "stake_units": 0.0,
+      "experimental": true,
+      "result": "lost",
+      "profit": -1.0,
+      "reason": "Expérimental (backtest OOS non rentable) : Modèle + Steam · steam 9.1 → 4.1 (×2.22), modèle 21.9 % vs marché 20.6 % (avantage relatif +6.2 %, EV nette -10.2 % après prélèvement PMU)."
+    },
+    {
+      "race_id": "R1C6",
+      "hippodrome": "VINCENNES",
+      "start": "2026-12-08T15:56:00Z",
+      "status": "done",
+      "signal_type": "steam_model",
+      "num": 8,
+      "name": "KIRIKOU DU DROPT",
+      "odds_ref": 9.0,
+      "odds_live": 5.0,
+      "model_prob": 0.17869,
+      "fair_odds": 5.6,
+      "rel_edge": 0.0527,
+      "ev": -0.1065,
+      "stake_units": 0.0,
+      "experimental": true,
+      "result": "lost",
+      "profit": -1.0,
+      "reason": "Expérimental (backtest OOS non rentable) : Modèle + Steam · steam 9.0 → 5.0 (×1.80), modèle 17.9 % vs marché 17.0 % (avantage relatif +5.3 %, EV nette -10.7 % après prélèvement PMU)."
+    },
+    {
+      "race_id": "R4C5",
+      "hippodrome": "PORNICHET",
+      "start": "2026-12-08T18:27:00Z",
+      "status": "done",
+      "signal_type": "steam_model",
+      "num": 5,
+      "name": "COCO LIGHT",
+      "odds_ref": 4.4,
+      "odds_live": 3.0,
+      "model_prob": 0.29726,
+      "fair_odds": 3.36,
+      "rel_edge": 0.0635,
+      "ev": -0.1082,
+      "stake_units": 0.0,
+      "experimental": true,
+      "result": "lost",
+      "profit": -1.0,
+      "reason": "Expérimental (backtest OOS non rentable) : Modèle + Steam · steam 4.4 → 3.0 (×1.47), modèle 29.7 % vs marché 28.0 % (avantage relatif +6.4 %, EV nette -10.8 % après prélèvement PMU)."
+    },
+    {
+      "race_id": "R5C4",
+      "hippodrome": "PONT DE VIVAUX",
+      "start": "2026-12-08T18:11:00Z",
+      "status": "done",
+      "signal_type": "steam_model",
+      "num": 1,
+      "name": "JOYEUX D'OUXY",
+      "odds_ref": 4.3,
+      "odds_live": 3.1,
+      "model_prob": 0.28702,
+      "fair_odds": 3.48,
+      "rel_edge": 0.0554,
+      "ev": -0.1102,
+      "stake_units": 0.0,
+      "experimental": true,
+      "result": "won",
+      "profit": 2.1,
+      "reason": "Expérimental (backtest OOS non rentable) : Modèle + Steam · steam 4.3 → 3.1 (×1.39), modèle 28.7 % vs marché 27.2 % (avantage relatif +5.5 %, EV nette -11.0 % après prélèvement PMU)."
+    }
+  ],
   "races": [
     {
       "race_id": "R2C1",
@@ -132,7 +378,7 @@
           "odds_live": 3.9,
           "model_prob": 0.23158,
           "ev": -0.0968,
-          "pick": false,
+          "pick": true,
           "finish": 1
         },
         {
@@ -224,7 +470,7 @@
           "odds_live": 2.8,
           "model_prob": 0.32333,
           "ev": -0.0947,
-          "pick": false,
+          "pick": true,
           "finish": 2
         },
         {
@@ -366,7 +612,7 @@
           "odds_live": 2.9,
           "model_prob": 0.30666,
           "ev": -0.1107,
-          "pick": false,
+          "pick": true,
           "finish": 3
         },
         {
@@ -438,7 +684,7 @@
           "odds_live": 2.9,
           "model_prob": 0.31642,
           "ev": -0.0824,
-          "pick": false,
+          "pick": true,
           "finish": 1
         },
         {
@@ -540,7 +786,7 @@
           "odds_live": 2.0,
           "model_prob": 0.45381,
           "ev": -0.0924,
-          "pick": false,
+          "pick": true,
           "finish": 1
         },
         {
@@ -814,7 +1060,7 @@
           "odds_live": 7.1,
           "model_prob": 0.12282,
           "ev": -0.128,
-          "pick": false,
+          "pick": true,
           "finish": 7
         },
         {
@@ -926,7 +1172,7 @@
           "odds_live": 3.7,
           "model_prob": 0.24704,
           "ev": -0.0859,
-          "pick": false,
+          "pick": true,
           "finish": 2
         },
         {
@@ -1038,7 +1284,7 @@
           "odds_live": 2.2,
           "model_prob": 0.41477,
           "ev": -0.0875,
-          "pick": false,
+          "pick": true,
           "finish": null
         },
         {
@@ -1070,7 +1316,7 @@
           "odds_live": 5.9,
           "model_prob": 0.14831,
           "ev": -0.125,
-          "pick": false,
+          "pick": true,
           "finish": 1
         },
         {
@@ -1252,7 +1498,7 @@
           "odds_live": 4.1,
           "model_prob": 0.21891,
           "ev": -0.1025,
-          "pick": false,
+          "pick": true,
           "finish": 6
         },
         {
@@ -1476,7 +1722,7 @@
           "odds_live": 2.2,
           "model_prob": 0.4133,
           "ev": -0.0907,
-          "pick": false,
+          "pick": true,
           "finish": 1
         },
         {
@@ -1618,7 +1864,7 @@
           "odds_live": 2.0,
           "model_prob": 0.48287,
           "ev": -0.0343,
-          "pick": false,
+          "pick": true,
           "finish": null
         },
         {
@@ -1750,7 +1996,7 @@
           "odds_live": 4.5,
           "model_prob": 0.19716,
           "ev": -0.1128,
-          "pick": false,
+          "pick": true,
           "finish": 4
         },
         {
@@ -1902,7 +2148,7 @@
           "odds_live": 5.3,
           "model_prob": 0.16541,
           "ev": -0.1233,
-          "pick": false,
+          "pick": true,
           "finish": null
         },
         {
@@ -2064,7 +2310,7 @@
           "odds_live": 5.1,
           "model_prob": 0.17164,
           "ev": -0.1246,
-          "pick": false,
+          "pick": true,
           "finish": 9
         },
         {
@@ -2236,7 +2482,7 @@
           "odds_live": 2.8,
           "model_prob": 0.32476,
           "ev": -0.0907,
-          "pick": false,
+          "pick": true,
           "finish": 2
         },
         {
@@ -2308,7 +2554,7 @@
           "odds_live": 3.0,
           "model_prob": 0.31784,
           "ev": -0.0465,
-          "pick": false,
+          "pick": true,
           "finish": 6
         },
         {
@@ -2510,7 +2756,7 @@
           "odds_live": 3.8,
           "model_prob": 0.23385,
           "ev": -0.1114,
-          "pick": false,
+          "pick": true,
           "finish": null
         },
         {
@@ -2602,7 +2848,7 @@
           "odds_live": 5.1,
           "model_prob": 0.16991,
           "ev": -0.1335,
-          "pick": false,
+          "pick": true,
           "finish": 8
         },
         {
@@ -2764,7 +3010,7 @@
           "odds_live": 5.0,
           "model_prob": 0.17869,
           "ev": -0.1065,
-          "pick": false,
+          "pick": true,
           "finish": null
         },
         {
@@ -2956,7 +3202,7 @@
           "odds_live": 8.8,
           "model_prob": 0.1002,
           "ev": -0.1183,
-          "pick": false,
+          "pick": true,
           "finish": 4
         },
         {
@@ -3170,7 +3416,7 @@
           "odds_live": 5.9,
           "model_prob": 0.14645,
           "ev": -0.1359,
-          "pick": false,
+          "pick": true,
           "finish": 3
         },
         {
@@ -3302,7 +3548,7 @@
           "odds_live": 2.9,
           "model_prob": 0.3096,
           "ev": -0.1021,
-          "pick": false,
+          "pick": true,
           "finish": 2
         },
         {
@@ -3566,7 +3812,7 @@
           "odds_live": 3.6,
           "model_prob": 0.24559,
           "ev": -0.1159,
-          "pick": false,
+          "pick": true,
           "finish": 1
         },
         {
@@ -3718,7 +3964,7 @@
           "odds_live": 4.1,
           "model_prob": 0.21524,
           "ev": -0.1175,
-          "pick": false,
+          "pick": true,
           "finish": 3
         },
         {
@@ -3910,7 +4156,7 @@
           "odds_live": 3.2,
           "model_prob": 0.28199,
           "ev": -0.0976,
-          "pick": false,
+          "pick": true,
           "finish": 1
         },
         {
@@ -3962,7 +4208,7 @@
           "odds_live": 3.1,
           "model_prob": 0.28702,
           "ev": -0.1102,
-          "pick": false,
+          "pick": true,
           "finish": 1
         },
         {
@@ -4144,7 +4390,7 @@
           "odds_live": 3.0,
           "model_prob": 0.29726,
           "ev": -0.1082,
-          "pick": false,
+          "pick": true,
           "finish": 3
         },
         {
@@ -4366,7 +4612,7 @@
           "odds_live": 5.8,
           "model_prob": 0.14731,
           "ev": -0.1456,
-          "pick": false,
+          "pick": true,
           "finish": null
         }
       ]
@@ -4418,7 +4664,7 @@
           "odds_live": 6.0,
           "model_prob": 0.14415,
           "ev": -0.1351,
-          "pick": false,
+          "pick": true,
           "finish": 8
         },
         {
@@ -4570,7 +4816,7 @@
           "odds_live": 7.8,
           "model_prob": 0.10969,
           "ev": -0.1444,
-          "pick": false,
+          "pick": true,
           "finish": 6
         },
         {
@@ -4712,7 +4958,7 @@
           "odds_live": 3.5,
           "model_prob": 0.25928,
           "ev": -0.0925,
-          "pick": false,
+          "pick": true,
           "finish": 2
         },
         {
@@ -4755,65 +5001,65 @@
       "discipline": "ATTELE",
       "distance": 2650,
       "n_runners": 13,
-      "status": "closed",
+      "status": "done",
       "runners": [
         {
           "num": 1,
           "name": "KOCKTAIL",
           "odds_ref": 6.0,
-          "odds_live": 2.9,
-          "model_prob": 0.31213,
-          "ev": -0.0948,
-          "pick": false,
-          "finish": null
+          "odds_live": 3.0,
+          "model_prob": 0.30251,
+          "ev": -0.0925,
+          "pick": true,
+          "finish": 1
         },
         {
           "num": 2,
           "name": "KHEOPS D'AVA",
           "odds_ref": 7.8,
-          "odds_live": 5.0,
-          "model_prob": 0.17031,
-          "ev": -0.1485,
+          "odds_live": 4.8,
+          "model_prob": 0.17921,
+          "ev": -0.1398,
           "pick": false,
-          "finish": null
+          "finish": 3
         },
         {
           "num": 3,
           "name": "KILL BILL MARGOT",
           "odds_ref": 38.0,
-          "odds_live": 58.0,
-          "model_prob": 0.01235,
-          "ev": -0.2839,
+          "odds_live": 60.0,
+          "model_prob": 0.01197,
+          "ev": -0.282,
           "pick": false,
-          "finish": null
+          "finish": 6
         },
         {
           "num": 4,
           "name": "KYOTO DES DURIEZ",
           "odds_ref": 15.0,
-          "odds_live": 27.0,
-          "model_prob": 0.02773,
-          "ev": -0.2513,
+          "odds_live": 26.0,
+          "model_prob": 0.02908,
+          "ev": -0.2439,
           "pick": false,
-          "finish": null
+          "finish": 2
         },
         {
           "num": 5,
           "name": "KATY DU CHERISAY",
           "odds_ref": 7.8,
-          "odds_live": 9.8,
-          "model_prob": 0.08154,
-          "ev": -0.2009,
+          "odds_live": 10.0,
+          "model_prob": 0.08023,
+          "ev": -0.1977,
           "pick": false,
-          "finish": null
+          "finish": 4
         },
         {
           "num": 6,
           "name": "KALINE DU PONCHET",
           "odds_ref": 41.0,
-          "odds_live": 47.0,
-          "model_prob": 0.01528,
-          "ev": -0.2821,
+          "odds_live": 43.0,
+          "model_prob": 0.01695,
+          "ev": -0.2713,
           "pick": false,
           "finish": null
         },
@@ -4822,8 +5068,8 @@
           "name": "KILT DU RADON",
           "odds_ref": 15.0,
           "odds_live": 18.0,
-          "model_prob": 0.04422,
-          "ev": -0.204,
+          "model_prob": 0.04449,
+          "ev": -0.1993,
           "pick": false,
           "finish": null
         },
@@ -4831,39 +5077,39 @@
           "num": 8,
           "name": "KING DE BASSIERE",
           "odds_ref": 33.0,
-          "odds_live": 64.0,
-          "model_prob": 0.01114,
-          "ev": -0.2873,
+          "odds_live": 63.0,
+          "model_prob": 0.0114,
+          "ev": -0.2818,
           "pick": false,
-          "finish": null
+          "finish": 8
         },
         {
           "num": 9,
           "name": "KABYLIE DES EDEL",
           "odds_ref": 9.9,
           "odds_live": 16.0,
-          "model_prob": 0.04833,
-          "ev": -0.2268,
+          "model_prob": 0.04862,
+          "ev": -0.2221,
           "pick": false,
-          "finish": null
+          "finish": 9
         },
         {
           "num": 10,
           "name": "KALISKO",
           "odds_ref": 5.1,
-          "odds_live": 6.5,
-          "model_prob": 0.13426,
-          "ev": -0.1273,
+          "odds_live": 6.6,
+          "model_prob": 0.13281,
+          "ev": -0.1234,
           "pick": false,
-          "finish": null
+          "finish": 7
         },
         {
           "num": 11,
           "name": "KITKO TEJY",
           "odds_ref": 59.0,
-          "odds_live": 137.0,
-          "model_prob": 0.00488,
-          "ev": -0.3315,
+          "odds_live": 128.0,
+          "model_prob": 0.00529,
+          "ev": -0.3229,
           "pick": false,
           "finish": null
         },
@@ -4871,21 +5117,21 @@
           "num": 12,
           "name": "KANTISSIME WINNER",
           "odds_ref": 5.1,
-          "odds_live": 6.8,
-          "model_prob": 0.128,
-          "ev": -0.1296,
+          "odds_live": 6.9,
+          "model_prob": 0.12672,
+          "ev": -0.1256,
           "pick": false,
-          "finish": null
+          "finish": 10
         },
         {
           "num": 13,
           "name": "KHALEESI SMART",
           "odds_ref": 34.0,
-          "odds_live": 71.0,
-          "model_prob": 0.00984,
-          "ev": -0.3012,
+          "odds_live": 66.0,
+          "model_prob": 0.01073,
+          "ev": -0.2918,
           "pick": false,
-          "finish": null
+          "finish": 5
         }
       ]
     },
@@ -4897,97 +5143,97 @@
       "discipline": "PLAT",
       "distance": 2400,
       "n_runners": 9,
-      "status": "open",
+      "status": "done",
       "runners": [
         {
           "num": 1,
           "name": "LE SAGE",
           "odds_ref": 10.0,
-          "odds_live": 11.0,
-          "model_prob": 0.07213,
-          "ev": -0.2066,
+          "odds_live": 21.0,
+          "model_prob": 0.03582,
+          "ev": -0.2477,
           "pick": false,
-          "finish": null
+          "finish": 5
         },
         {
           "num": 2,
           "name": "NEPALAIS",
           "odds_ref": 3.8,
-          "odds_live": 5.4,
-          "model_prob": 0.15152,
-          "ev": -0.1818,
+          "odds_live": 3.6,
+          "model_prob": 0.23959,
+          "ev": -0.1375,
           "pick": false,
-          "finish": null
+          "finish": 3
         },
         {
           "num": 3,
           "name": "DEVIL IN THE SKY",
           "odds_ref": 9.6,
-          "odds_live": 11.0,
-          "model_prob": 0.07352,
-          "ev": -0.1913,
+          "odds_live": 8.1,
+          "model_prob": 0.10419,
+          "ev": -0.156,
           "pick": false,
-          "finish": null
+          "finish": 6
         },
         {
           "num": 4,
           "name": "BLACK SAXON",
           "odds_ref": 4.2,
-          "odds_live": 5.8,
-          "model_prob": 0.14328,
-          "ev": -0.169,
+          "odds_live": 4.1,
+          "model_prob": 0.21241,
+          "ev": -0.1291,
           "pick": false,
-          "finish": null
+          "finish": 1
         },
         {
           "num": 5,
           "name": "I GOT RHYTHM",
           "odds_ref": 8.3,
-          "odds_live": 8.8,
-          "model_prob": 0.09224,
-          "ev": -0.1883,
+          "odds_live": 7.1,
+          "model_prob": 0.11822,
+          "ev": -0.1607,
           "pick": false,
-          "finish": null
+          "finish": 2
         },
         {
           "num": 6,
           "name": "ALWAYS WELCOME",
           "odds_ref": 4.9,
-          "odds_live": 2.5,
-          "model_prob": 0.36901,
-          "ev": -0.0775,
+          "odds_live": 5.4,
+          "model_prob": 0.15997,
+          "ev": -0.1362,
           "pick": false,
-          "finish": null
+          "finish": 3
         },
         {
           "num": 7,
           "name": "SERGENT DU PIN",
           "odds_ref": 15.0,
-          "odds_live": 20.0,
-          "model_prob": 0.03996,
-          "ev": -0.2009,
+          "odds_live": 12.0,
+          "model_prob": 0.07095,
+          "ev": -0.1486,
           "pick": false,
-          "finish": null
+          "finish": 7
         },
         {
           "num": 8,
           "name": "IRISH MAXIMUS",
           "odds_ref": 35.0,
-          "odds_live": 42.0,
-          "model_prob": 0.01711,
-          "ev": -0.2816,
+          "odds_live": 60.0,
+          "model_prob": 0.01169,
+          "ev": -0.2986,
           "pick": false,
-          "finish": null
+          "finish": 9
         },
         {
           "num": 9,
           "name": "LORCAN",
           "odds_ref": 18.0,
-          "odds_live": 19.0,
-          "model_prob": 0.04124,
-          "ev": -0.2165,
+          "odds_live": 17.0,
+          "model_prob": 0.04717,
+          "ev": -0.1982,
           "pick": false,
-          "finish": null
+          "finish": 8
         }
       ]
     }
@@ -4995,16 +5241,20 @@
   "backtest": {
     "period": "2026-11-08 → 2026-12-07",
     "full_period": "2026-10-29 → 2026-12-07",
+    "strategy": "Modèle + Steam ≥ 1.35 (cotes 2.5–10)",
     "n_races": 1259,
     "n_races_total": 1655,
     "avg_takeout": 0.1555,
-    "n_bets": 0,
-    "roi": 0.0,
-    "hit_rate": 0.0,
-    "avg_odds": 0.0,
-    "max_drawdown": 0.0,
-    "z_score": 0.0,
+    "n_bets": 719,
+    "profit": -14.35,
+    "roi": -0.02,
+    "benchmark_fav_roi": -0.1623,
+    "hit_rate": 0.2218,
+    "avg_odds": 4.99,
+    "max_drawdown": 62.25,
+    "z_score": -0.28,
     "min_edge": 0.08,
+    "min_steam": 1.35,
     "metrics": {
       "model": {
         "n_races": 1259,
@@ -5022,19 +5272,201 @@
       "beta": 0.03734,
       "gamma": 0.37992
     },
+    "equity": [
+      {
+        "ts": "2026-11-08",
+        "flat": -0.6,
+        "expected": -2.952
+      },
+      {
+        "ts": "2026-11-09",
+        "flat": -5.7,
+        "expected": -4.785
+      },
+      {
+        "ts": "2026-11-10",
+        "flat": -2.3,
+        "expected": -6.496
+      },
+      {
+        "ts": "2026-11-11",
+        "flat": 9.4,
+        "expected": -12.052
+      },
+      {
+        "ts": "2026-11-12",
+        "flat": 3.1,
+        "expected": -13.511
+      },
+      {
+        "ts": "2026-11-13",
+        "flat": 4.1,
+        "expected": -15.8
+      },
+      {
+        "ts": "2026-11-14",
+        "flat": -4.5,
+        "expected": -18.642
+      },
+      {
+        "ts": "2026-11-15",
+        "flat": -1.9,
+        "expected": -22.535
+      },
+      {
+        "ts": "2026-11-16",
+        "flat": 7.8,
+        "expected": -25.316
+      },
+      {
+        "ts": "2026-11-17",
+        "flat": 11.4,
+        "expected": -28.094
+      },
+      {
+        "ts": "2026-11-18",
+        "flat": 9.9,
+        "expected": -29.744
+      },
+      {
+        "ts": "2026-11-19",
+        "flat": 16.2,
+        "expected": -32.197
+      },
+      {
+        "ts": "2026-11-20",
+        "flat": 27.4,
+        "expected": -35.013
+      },
+      {
+        "ts": "2026-11-21",
+        "flat": 18.7,
+        "expected": -38.27
+      },
+      {
+        "ts": "2026-11-22",
+        "flat": 17.9,
+        "expected": -44.152
+      },
+      {
+        "ts": "2026-11-23",
+        "flat": 4.5,
+        "expected": -46.144
+      },
+      {
+        "ts": "2026-11-24",
+        "flat": 4.6,
+        "expected": -48.382
+      },
+      {
+        "ts": "2026-11-25",
+        "flat": 3.95,
+        "expected": -49.925
+      },
+      {
+        "ts": "2026-11-26",
+        "flat": 10.35,
+        "expected": -52.71
+      },
+      {
+        "ts": "2026-11-27",
+        "flat": 6.75,
+        "expected": -55.654
+      },
+      {
+        "ts": "2026-11-28",
+        "flat": 18.15,
+        "expected": -58.845
+      },
+      {
+        "ts": "2026-11-29",
+        "flat": -1.95,
+        "expected": -62.554
+      },
+      {
+        "ts": "2026-11-30",
+        "flat": -4.85,
+        "expected": -65.132
+      },
+      {
+        "ts": "2026-12-01",
+        "flat": -2.15,
+        "expected": -67.124
+      },
+      {
+        "ts": "2026-12-02",
+        "flat": 0.55,
+        "expected": -68.712
+      },
+      {
+        "ts": "2026-12-03",
+        "flat": -11.15,
+        "expected": -70.77
+      },
+      {
+        "ts": "2026-12-04",
+        "flat": -26.75,
+        "expected": -73.613
+      },
+      {
+        "ts": "2026-12-05",
+        "flat": -15.95,
+        "expected": -77.221
+      },
+      {
+        "ts": "2026-12-06",
+        "flat": -16.25,
+        "expected": -79.841
+      },
+      {
+        "ts": "2026-12-07",
+        "flat": -14.35,
+        "expected": -82.153
+      }
+    ],
     "sensitivity": [
       {
-        "min_edge": 0.03,
-        "n_bets": 1,
-        "profit": 2.6,
-        "roi": 2.6,
-        "hit_rate": 1.0,
-        "avg_odds": 3.6,
-        "max_drawdown": 0.0,
-        "z_score": 1.6
+        "label": "Steam ≥ 1,20 + modèle (2,5–10)",
+        "n_bets": 844,
+        "profit": -20.85,
+        "roi": -0.0247,
+        "hit_rate": 0.2245,
+        "avg_odds": 4.94,
+        "max_drawdown": 68.05,
+        "z_score": -0.38
       },
       {
-        "min_edge": 0.05,
+        "label": "Steam ≥ 1,35 + modèle (2,5–10)",
+        "n_bets": 719,
+        "profit": -14.35,
+        "roi": -0.02,
+        "hit_rate": 0.2218,
+        "avg_odds": 4.99,
+        "max_drawdown": 62.25,
+        "z_score": -0.28
+      },
+      {
+        "label": "Steam ≥ 1,50 + modèle (2,5–10)",
+        "n_bets": 578,
+        "profit": -0.3,
+        "roi": -0.0005,
+        "hit_rate": 0.218,
+        "avg_odds": 5.02,
+        "max_drawdown": 54.2,
+        "z_score": -0.01
+      },
+      {
+        "label": "Avantage modèle p/q ≥ +5 % (2–12)",
+        "n_bets": 802,
+        "profit": -78.3,
+        "roi": -0.0976,
+        "hit_rate": 0.2706,
+        "avg_odds": 3.71,
+        "max_drawdown": 102.5,
+        "z_score": -1.73
+      },
+      {
+        "label": "EV nette ≥ +8 %",
         "n_bets": 0,
         "profit": 0.0,
         "roi": 0.0,
@@ -5044,34 +5476,14 @@
         "z_score": 0.0
       },
       {
-        "min_edge": 0.08,
-        "n_bets": 0,
-        "profit": 0.0,
-        "roi": 0.0,
-        "hit_rate": 0.0,
-        "avg_odds": 0.0,
-        "max_drawdown": 0.0,
-        "z_score": 0.0
-      },
-      {
-        "min_edge": 0.12,
-        "n_bets": 0,
-        "profit": 0.0,
-        "roi": 0.0,
-        "hit_rate": 0.0,
-        "avg_odds": 0.0,
-        "max_drawdown": 0.0,
-        "z_score": 0.0
-      },
-      {
-        "min_edge": 0.18,
-        "n_bets": 0,
-        "profit": 0.0,
-        "roi": 0.0,
-        "hit_rate": 0.0,
-        "avg_odds": 0.0,
-        "max_drawdown": 0.0,
-        "z_score": 0.0
+        "label": "Benchmark 1er favori",
+        "n_bets": 1259,
+        "profit": -204.3,
+        "roi": -0.1623,
+        "hit_rate": 0.2931,
+        "avg_odds": 3.13,
+        "max_drawdown": 209.6,
+        "z_score": -4.08
       }
     ],
     "by_odds_bucket": [
@@ -5111,6 +5523,6 @@
         "implied": 0.0171
       }
     ],
-    "verdict": "Constat sans appel sur 1259 courses PMU réelles : seulement 0 partant(s) dépassent +8 % d'EV face au prélèvement mutuel de 15.6% (log-loss modèle 1.9892 vs marché 1.9890). Les cotes PMU reflètent déjà l'essentiel de l'information publique : aucune tranche de cote n'est rentable mécaniquement (les gros outsiders ≥25/1 affichent -39.8% de ROI). Module maintenu à titre d'observatoire : concentrez votre bankroll sur les paris sportifs à cote fixe."
+    "verdict": "Simulation réelle sur 1259 courses PMU (719 paris « Modèle + Steam ») : ROI -2.0% (-14.3u), soit +14.2% pts devant le jeu sur les favoris (-16.2%) avec une calibration proche du marché (Δ log-loss -0.0002). Malgré cette nette surperformance, le prélèvement mutuel de 15.6% empêche d'être positif (seuls 0 partants dépassent +8 % d'EV nette ; les outsiders ≥25/1 perdent -39.8%). Le backtest observant le rapport final (biais mutuel), le module reste en observatoire expérimental (0u conseillé)."
   }
 }
