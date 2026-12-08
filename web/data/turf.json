@@ -1,0 +1,5116 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-08T15:37:41Z",
+  "date": "2026-12-08",
+  "model": {
+    "name": "fl-bias-logit",
+    "version": 1,
+    "alpha": 1.0634,
+    "beta": 0.03734,
+    "gamma": 0.37992,
+    "takeout_simple_gagnant": 0.1555,
+    "notes": "Logit conditionnel calibré sur 1655 courses PMU (α=1.063 biais favori-outsider, β=+0.037 mouvement de cote, γ=+0.380 forme). Pari mutuel : la cote finale n'est connue qu'au départ."
+  },
+  "picks": [],
+  "races": [
+    {
+      "race_id": "R2C1",
+      "hippodrome": "FONTAINEBLEAU",
+      "label": "PRIX DU FER A CHEVAL",
+      "start": "2026-12-08T09:54:00Z",
+      "discipline": "HAIE",
+      "distance": 3550,
+      "n_runners": 8,
+      "status": "done",
+      "runners": [
+        {
+          "num": 1,
+          "name": "SUCCESS STEPS",
+          "odds_ref": 1.8,
+          "odds_live": 1.8,
+          "model_prob": 0.49311,
+          "ev": -0.1124,
+          "pick": false,
+          "finish": 1
+        },
+        {
+          "num": 3,
+          "name": "NEVER MIND SIVOLA",
+          "odds_ref": 31.0,
+          "odds_live": 43.0,
+          "model_prob": 0.01587,
+          "ev": -0.3178,
+          "pick": false,
+          "finish": 8
+        },
+        {
+          "num": 4,
+          "name": "MARANNE",
+          "odds_ref": 7.6,
+          "odds_live": 7.7,
+          "model_prob": 0.09952,
+          "ev": -0.2337,
+          "pick": false,
+          "finish": 4
+        },
+        {
+          "num": 5,
+          "name": "ADOLLARANDADREAM",
+          "odds_ref": 13.0,
+          "odds_live": 13.0,
+          "model_prob": 0.05767,
+          "ev": -0.2502,
+          "pick": false,
+          "finish": 7
+        },
+        {
+          "num": 6,
+          "name": "MIRALIS",
+          "odds_ref": 29.0,
+          "odds_live": 43.0,
+          "model_prob": 0.01593,
+          "ev": -0.3152,
+          "pick": false,
+          "finish": 5
+        },
+        {
+          "num": 7,
+          "name": "MALICE DE VEGUY",
+          "odds_ref": 29.0,
+          "odds_live": 44.0,
+          "model_prob": 0.01536,
+          "ev": -0.3241,
+          "pick": false,
+          "finish": 6
+        },
+        {
+          "num": 8,
+          "name": "FLEUVE ROUGE",
+          "odds_ref": 13.0,
+          "odds_live": 14.0,
+          "model_prob": 0.05316,
+          "ev": -0.2558,
+          "pick": false,
+          "finish": 2
+        },
+        {
+          "num": 9,
+          "name": "PASTOR AND COLLUX",
+          "odds_ref": 3.9,
+          "odds_live": 3.3,
+          "model_prob": 0.24938,
+          "ev": -0.177,
+          "pick": false,
+          "finish": 3
+        }
+      ]
+    },
+    {
+      "race_id": "R2C2",
+      "hippodrome": "FONTAINEBLEAU",
+      "label": "PRIX DE LA VILLE D'AVON",
+      "start": "2026-12-08T10:24:00Z",
+      "discipline": "HAIE",
+      "distance": 3550,
+      "n_runners": 9,
+      "status": "done",
+      "runners": [
+        {
+          "num": 1,
+          "name": "IRUPTA MATUTA",
+          "odds_ref": 10.0,
+          "odds_live": 19.0,
+          "model_prob": 0.04127,
+          "ev": -0.216,
+          "pick": false,
+          "finish": 4
+        },
+        {
+          "num": 2,
+          "name": "BUONSOLE",
+          "odds_ref": 8.8,
+          "odds_live": 3.9,
+          "model_prob": 0.23158,
+          "ev": -0.0968,
+          "pick": false,
+          "finish": 1
+        },
+        {
+          "num": 3,
+          "name": "KENCHAK",
+          "odds_ref": 2.7,
+          "odds_live": 2.9,
+          "model_prob": 0.30405,
+          "ev": -0.1183,
+          "pick": false,
+          "finish": 3
+        },
+        {
+          "num": 4,
+          "name": "L'AUMONIERE",
+          "odds_ref": 11.0,
+          "odds_live": 13.0,
+          "model_prob": 0.06027,
+          "ev": -0.2165,
+          "pick": false,
+          "finish": 5
+        },
+        {
+          "num": 5,
+          "name": "LUNA NOSTRA",
+          "odds_ref": 23.0,
+          "odds_live": 17.0,
+          "model_prob": 0.04611,
+          "ev": -0.2161,
+          "pick": false,
+          "finish": 2
+        },
+        {
+          "num": 6,
+          "name": "MAGIE DU CHENET",
+          "odds_ref": 3.4,
+          "odds_live": 3.8,
+          "model_prob": 0.2167,
+          "ev": -0.1765,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 7,
+          "name": "LA PRODIGIEUSE",
+          "odds_ref": 7.6,
+          "odds_live": 9.9,
+          "model_prob": 0.0794,
+          "ev": -0.2139,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 8,
+          "name": "MIKARITON",
+          "odds_ref": 41.0,
+          "odds_live": 61.0,
+          "model_prob": 0.01124,
+          "ev": -0.3142,
+          "pick": false,
+          "finish": 7
+        },
+        {
+          "num": 9,
+          "name": "RYGIA",
+          "odds_ref": 51.0,
+          "odds_live": 73.0,
+          "model_prob": 0.00937,
+          "ev": -0.3159,
+          "pick": false,
+          "finish": 6
+        }
+      ]
+    },
+    {
+      "race_id": "R3C1",
+      "hippodrome": "CHANTILLY",
+      "label": "PRIX DE HAMEAU LA CHAUSSEE",
+      "start": "2026-12-08T10:42:00Z",
+      "discipline": "PLAT",
+      "distance": 1300,
+      "n_runners": 9,
+      "status": "done",
+      "runners": [
+        {
+          "num": 1,
+          "name": "BALAKIREV",
+          "odds_ref": 3.1,
+          "odds_live": 2.8,
+          "model_prob": 0.32333,
+          "ev": -0.0947,
+          "pick": false,
+          "finish": 2
+        },
+        {
+          "num": 2,
+          "name": "IKOTOFETSY",
+          "odds_ref": 37.0,
+          "odds_live": 85.0,
+          "model_prob": 0.00763,
+          "ev": -0.3517,
+          "pick": false,
+          "finish": 9
+        },
+        {
+          "num": 3,
+          "name": "TAXI ROSE",
+          "odds_ref": 9.2,
+          "odds_live": 6.6,
+          "model_prob": 0.12661,
+          "ev": -0.1643,
+          "pick": false,
+          "finish": 7
+        },
+        {
+          "num": 4,
+          "name": "WADI",
+          "odds_ref": 10.0,
+          "odds_live": 15.0,
+          "model_prob": 0.05046,
+          "ev": -0.2431,
+          "pick": false,
+          "finish": 4
+        },
+        {
+          "num": 5,
+          "name": "PAS DANSANT",
+          "odds_ref": 8.2,
+          "odds_live": 9.4,
+          "model_prob": 0.08502,
+          "ev": -0.2009,
+          "pick": false,
+          "finish": 3
+        },
+        {
+          "num": 6,
+          "name": "BOURGOIN",
+          "odds_ref": 7.5,
+          "odds_live": 8.9,
+          "model_prob": 0.08876,
+          "ev": -0.21,
+          "pick": false,
+          "finish": 6
+        },
+        {
+          "num": 7,
+          "name": "PEN AND SWORD",
+          "odds_ref": 17.0,
+          "odds_live": 22.0,
+          "model_prob": 0.03322,
+          "ev": -0.2691,
+          "pick": false,
+          "finish": 5
+        },
+        {
+          "num": 8,
+          "name": "SAYVILLE",
+          "odds_ref": 4.1,
+          "odds_live": 3.5,
+          "model_prob": 0.24891,
+          "ev": -0.1288,
+          "pick": false,
+          "finish": 1
+        },
+        {
+          "num": 9,
+          "name": "CHARMING ZEL",
+          "odds_ref": 15.0,
+          "odds_live": 21.0,
+          "model_prob": 0.03607,
+          "ev": -0.2426,
+          "pick": false,
+          "finish": 8
+        }
+      ]
+    },
+    {
+      "race_id": "R2C3",
+      "hippodrome": "FONTAINEBLEAU",
+      "label": "PRIX DES GENETS",
+      "start": "2026-12-08T11:01:00Z",
+      "discipline": "HAIE",
+      "distance": 3550,
+      "n_runners": 10,
+      "status": "done",
+      "runners": [
+        {
+          "num": 1,
+          "name": "SIGURD MAN",
+          "odds_ref": 25.0,
+          "odds_live": 48.0,
+          "model_prob": 0.01485,
+          "ev": -0.2873,
+          "pick": false,
+          "finish": 5
+        },
+        {
+          "num": 2,
+          "name": "NOISETTE DE SIVOLA",
+          "odds_ref": 34.0,
+          "odds_live": 74.0,
+          "model_prob": 0.0093,
+          "ev": -0.3117,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 4,
+          "name": "YIDDISH",
+          "odds_ref": 5.3,
+          "odds_live": 6.1,
+          "model_prob": 0.1368,
+          "ev": -0.1655,
+          "pick": false,
+          "finish": 1
+        },
+        {
+          "num": 5,
+          "name": "MAILUNE",
+          "odds_ref": 2.9,
+          "odds_live": 2.8,
+          "model_prob": 0.31375,
+          "ev": -0.1215,
+          "pick": false,
+          "finish": 2
+        },
+        {
+          "num": 7,
+          "name": "TIME IS MONEY",
+          "odds_ref": 5.5,
+          "odds_live": 2.9,
+          "model_prob": 0.30666,
+          "ev": -0.1107,
+          "pick": false,
+          "finish": 3
+        },
+        {
+          "num": 8,
+          "name": "NO PAIN NO GAIN",
+          "odds_ref": 11.0,
+          "odds_live": 16.0,
+          "model_prob": 0.04842,
+          "ev": -0.2253,
+          "pick": false,
+          "finish": 4
+        },
+        {
+          "num": 9,
+          "name": "PAR ICI LA MONNAIE",
+          "odds_ref": 7.8,
+          "odds_live": 12.0,
+          "model_prob": 0.06802,
+          "ev": -0.1837,
+          "pick": false,
+          "finish": 7
+        },
+        {
+          "num": 10,
+          "name": "LOVE ME TRUE",
+          "odds_ref": 11.0,
+          "odds_live": 19.0,
+          "model_prob": 0.04025,
+          "ev": -0.2352,
+          "pick": false,
+          "finish": 8
+        },
+        {
+          "num": 11,
+          "name": "SWEET CAROLINA",
+          "odds_ref": 22.0,
+          "odds_live": 20.0,
+          "model_prob": 0.03886,
+          "ev": -0.2227,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 12,
+          "name": "NASDAQ DU SEUIL",
+          "odds_ref": 20.0,
+          "odds_live": 32.0,
+          "model_prob": 0.02308,
+          "ev": -0.2613,
+          "pick": false,
+          "finish": 6
+        }
+      ]
+    },
+    {
+      "race_id": "R3C2",
+      "hippodrome": "CHANTILLY",
+      "label": "PRIX DE LA VALLEE DE L'AUTOMNE",
+      "start": "2026-12-08T11:18:00Z",
+      "discipline": "PLAT",
+      "distance": 1600,
+      "n_runners": 9,
+      "status": "done",
+      "runners": [
+        {
+          "num": 1,
+          "name": "JEMAA EL FNA",
+          "odds_ref": 3.5,
+          "odds_live": 2.9,
+          "model_prob": 0.31642,
+          "ev": -0.0824,
+          "pick": false,
+          "finish": 1
+        },
+        {
+          "num": 2,
+          "name": "DIVO TWO TIMES",
+          "odds_ref": 6.2,
+          "odds_live": 5.8,
+          "model_prob": 0.15181,
+          "ev": -0.1195,
+          "pick": false,
+          "finish": 2
+        },
+        {
+          "num": 3,
+          "name": "RUN LIWAY",
+          "odds_ref": 5.8,
+          "odds_live": 7.6,
+          "model_prob": 0.10536,
+          "ev": -0.1992,
+          "pick": false,
+          "finish": 5
+        },
+        {
+          "num": 4,
+          "name": "COLOSAAL",
+          "odds_ref": 9.8,
+          "odds_live": 5.3,
+          "model_prob": 0.15977,
+          "ev": -0.1532,
+          "pick": false,
+          "finish": 3
+        },
+        {
+          "num": 5,
+          "name": "OROPENDOLA",
+          "odds_ref": 17.0,
+          "odds_live": 44.0,
+          "model_prob": 0.01571,
+          "ev": -0.3089,
+          "pick": false,
+          "finish": 9
+        },
+        {
+          "num": 6,
+          "name": "LAUGH IS ENOUGH",
+          "odds_ref": 5.5,
+          "odds_live": 5.6,
+          "model_prob": 0.1466,
+          "ev": -0.179,
+          "pick": false,
+          "finish": 7
+        },
+        {
+          "num": 7,
+          "name": "GHIRLANDA",
+          "odds_ref": 45.0,
+          "odds_live": 85.0,
+          "model_prob": 0.00802,
+          "ev": -0.3181,
+          "pick": false,
+          "finish": 6
+        },
+        {
+          "num": 8,
+          "name": "VOLLT",
+          "odds_ref": 8.4,
+          "odds_live": 11.0,
+          "model_prob": 0.07111,
+          "ev": -0.2178,
+          "pick": false,
+          "finish": 4
+        },
+        {
+          "num": 9,
+          "name": "DREAMS CHOPE",
+          "odds_ref": 13.0,
+          "odds_live": 30.0,
+          "model_prob": 0.02519,
+          "ev": -0.2444,
+          "pick": false,
+          "finish": 8
+        }
+      ]
+    },
+    {
+      "race_id": "R2C4",
+      "hippodrome": "FONTAINEBLEAU",
+      "label": "PRIX DES GRANDS FEUILLARDS",
+      "start": "2026-12-08T11:35:00Z",
+      "discipline": "STEEPLECHASE",
+      "distance": 3600,
+      "n_runners": 10,
+      "status": "done",
+      "runners": [
+        {
+          "num": 1,
+          "name": "MR RAFFLES",
+          "odds_ref": 2.7,
+          "odds_live": 2.0,
+          "model_prob": 0.45381,
+          "ev": -0.0924,
+          "pick": false,
+          "finish": 1
+        },
+        {
+          "num": 2,
+          "name": "CIEL MON CASTOR",
+          "odds_ref": 4.7,
+          "odds_live": 6.8,
+          "model_prob": 0.12107,
+          "ev": -0.1767,
+          "pick": false,
+          "finish": 4
+        },
+        {
+          "num": 3,
+          "name": "BELLE VENDANGE",
+          "odds_ref": 12.0,
+          "odds_live": 16.0,
+          "model_prob": 0.04922,
+          "ev": -0.2125,
+          "pick": false,
+          "finish": 8
+        },
+        {
+          "num": 4,
+          "name": "N'ATTENDONS PAS",
+          "odds_ref": 7.0,
+          "odds_live": 7.8,
+          "model_prob": 0.10684,
+          "ev": -0.1666,
+          "pick": false,
+          "finish": 2
+        },
+        {
+          "num": 5,
+          "name": "MASTER FALCON",
+          "odds_ref": 8.0,
+          "odds_live": 10.0,
+          "model_prob": 0.08144,
+          "ev": -0.1856,
+          "pick": false,
+          "finish": 3
+        },
+        {
+          "num": 6,
+          "name": "MAMAZARA",
+          "odds_ref": 13.0,
+          "odds_live": 13.0,
+          "model_prob": 0.06072,
+          "ev": -0.2106,
+          "pick": false,
+          "finish": 9
+        },
+        {
+          "num": 8,
+          "name": "MAIRYGARDE DE MEE",
+          "odds_ref": 55.0,
+          "odds_live": 54.0,
+          "model_prob": 0.01318,
+          "ev": -0.2883,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 9,
+          "name": "CHASING GREAT",
+          "odds_ref": 35.0,
+          "odds_live": 27.0,
+          "model_prob": 0.02771,
+          "ev": -0.2518,
+          "pick": false,
+          "finish": 7
+        },
+        {
+          "num": 10,
+          "name": "FAKIR DE MIX",
+          "odds_ref": 11.0,
+          "odds_live": 11.0,
+          "model_prob": 0.07308,
+          "ev": -0.1961,
+          "pick": false,
+          "finish": 6
+        },
+        {
+          "num": 11,
+          "name": "SANGRE DE DRAGO",
+          "odds_ref": 34.0,
+          "odds_live": 54.0,
+          "model_prob": 0.01293,
+          "ev": -0.3019,
+          "pick": false,
+          "finish": 5
+        }
+      ]
+    },
+    {
+      "race_id": "R3C3",
+      "hippodrome": "CHANTILLY",
+      "label": "PRIX DE L'ENTONNOIR",
+      "start": "2026-12-08T11:52:00Z",
+      "discipline": "PLAT",
+      "distance": 1900,
+      "n_runners": 9,
+      "status": "done",
+      "runners": [
+        {
+          "num": 1,
+          "name": "UTXA",
+          "odds_ref": 15.0,
+          "odds_live": 9.3,
+          "model_prob": 0.08696,
+          "ev": -0.1912,
+          "pick": false,
+          "finish": 3
+        },
+        {
+          "num": 2,
+          "name": "PERITO",
+          "odds_ref": 1.6,
+          "odds_live": 1.7,
+          "model_prob": 0.53015,
+          "ev": -0.0987,
+          "pick": false,
+          "finish": 1
+        },
+        {
+          "num": 3,
+          "name": "ZIDANE DORE",
+          "odds_ref": 103.0,
+          "odds_live": 108.0,
+          "model_prob": 0.00598,
+          "ev": -0.3546,
+          "pick": false,
+          "finish": 9
+        },
+        {
+          "num": 4,
+          "name": "BRIGHTOVEN",
+          "odds_ref": 50.0,
+          "odds_live": 76.0,
+          "model_prob": 0.00863,
+          "ev": -0.344,
+          "pick": false,
+          "finish": 8
+        },
+        {
+          "num": 5,
+          "name": "NAYIL",
+          "odds_ref": 64.0,
+          "odds_live": 65.0,
+          "model_prob": 0.0103,
+          "ev": -0.3304,
+          "pick": false,
+          "finish": 4
+        },
+        {
+          "num": 6,
+          "name": "MIDNIGHT MAGIC",
+          "odds_ref": 7.4,
+          "odds_live": 8.3,
+          "model_prob": 0.09235,
+          "ev": -0.2335,
+          "pick": false,
+          "finish": 5
+        },
+        {
+          "num": 7,
+          "name": "SITULA",
+          "odds_ref": 16.0,
+          "odds_live": 21.0,
+          "model_prob": 0.03365,
+          "ev": -0.2933,
+          "pick": false,
+          "finish": 7
+        },
+        {
+          "num": 9,
+          "name": "ME ME MYSELF AND I",
+          "odds_ref": 4.8,
+          "odds_live": 4.1,
+          "model_prob": 0.19518,
+          "ev": -0.1998,
+          "pick": false,
+          "finish": 2
+        },
+        {
+          "num": 10,
+          "name": "TARQUINI",
+          "odds_ref": 15.0,
+          "odds_live": 20.0,
+          "model_prob": 0.03679,
+          "ev": -0.2641,
+          "pick": false,
+          "finish": 6
+        }
+      ]
+    },
+    {
+      "race_id": "R2C5",
+      "hippodrome": "FONTAINEBLEAU",
+      "label": "GRANDE COURSE DE HAIES DE FONTAINEBLEAU",
+      "start": "2026-12-08T12:09:00Z",
+      "discipline": "HAIE",
+      "distance": 4200,
+      "n_runners": 12,
+      "status": "done",
+      "runners": [
+        {
+          "num": 1,
+          "name": "BAR TENDER",
+          "odds_ref": 3.8,
+          "odds_live": 4.2,
+          "model_prob": 0.20856,
+          "ev": -0.1241,
+          "pick": false,
+          "finish": 3
+        },
+        {
+          "num": 2,
+          "name": "SIGN OF STARS",
+          "odds_ref": 7.7,
+          "odds_live": 11.0,
+          "model_prob": 0.07114,
+          "ev": -0.2174,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 3,
+          "name": "QUEEN SISTER",
+          "odds_ref": 9.3,
+          "odds_live": 5.6,
+          "model_prob": 0.16708,
+          "ev": -0.0643,
+          "pick": false,
+          "finish": 6
+        },
+        {
+          "num": 4,
+          "name": "J'AI LA COTE",
+          "odds_ref": 5.9,
+          "odds_live": 11.0,
+          "model_prob": 0.07139,
+          "ev": -0.2147,
+          "pick": false,
+          "finish": 5
+        },
+        {
+          "num": 5,
+          "name": "JOCASTA",
+          "odds_ref": 10.0,
+          "odds_live": 10.0,
+          "model_prob": 0.08289,
+          "ev": -0.1711,
+          "pick": false,
+          "finish": 8
+        },
+        {
+          "num": 6,
+          "name": "JALWAY",
+          "odds_ref": 12.0,
+          "odds_live": 29.0,
+          "model_prob": 0.02635,
+          "ev": -0.2358,
+          "pick": false,
+          "finish": 9
+        },
+        {
+          "num": 8,
+          "name": "AFFORTUNATO",
+          "odds_ref": 18.0,
+          "odds_live": 7.1,
+          "model_prob": 0.12282,
+          "ev": -0.128,
+          "pick": false,
+          "finish": 7
+        },
+        {
+          "num": 9,
+          "name": "SANNTAMA D'OROUX",
+          "odds_ref": 24.0,
+          "odds_live": 24.0,
+          "model_prob": 0.03191,
+          "ev": -0.2343,
+          "pick": false,
+          "finish": 10
+        },
+        {
+          "num": 10,
+          "name": "CAPTAIN FLAG",
+          "odds_ref": 9.7,
+          "odds_live": 8.5,
+          "model_prob": 0.0973,
+          "ev": -0.1729,
+          "pick": false,
+          "finish": 4
+        },
+        {
+          "num": 11,
+          "name": "KLASS AFFAIR",
+          "odds_ref": 27.0,
+          "odds_live": 18.0,
+          "model_prob": 0.04364,
+          "ev": -0.2145,
+          "pick": false,
+          "finish": 1
+        },
+        {
+          "num": 12,
+          "name": "LEVE TOT",
+          "odds_ref": 31.0,
+          "odds_live": 38.0,
+          "model_prob": 0.02005,
+          "ev": -0.2381,
+          "pick": false,
+          "finish": 2
+        },
+        {
+          "num": 13,
+          "name": "CAITLIN'S COURT",
+          "odds_ref": 18.0,
+          "odds_live": 14.0,
+          "model_prob": 0.05687,
+          "ev": -0.2038,
+          "pick": false,
+          "finish": null
+        }
+      ]
+    },
+    {
+      "race_id": "R3C4",
+      "hippodrome": "CHANTILLY",
+      "label": "PRIX DU CHEMIN DU VIADUC",
+      "start": "2026-12-08T12:29:00Z",
+      "discipline": "PLAT",
+      "distance": 1300,
+      "n_runners": 10,
+      "status": "done",
+      "runners": [
+        {
+          "num": 1,
+          "name": "SWEET CHOP",
+          "odds_ref": 7.7,
+          "odds_live": 8.8,
+          "model_prob": 0.09056,
+          "ev": -0.203,
+          "pick": false,
+          "finish": 5
+        },
+        {
+          "num": 2,
+          "name": "MY UNIVERSE",
+          "odds_ref": 50.0,
+          "odds_live": 82.0,
+          "model_prob": 0.00851,
+          "ev": -0.3023,
+          "pick": false,
+          "finish": 9
+        },
+        {
+          "num": 3,
+          "name": "SKYLIGHT BROCHARD",
+          "odds_ref": 8.8,
+          "odds_live": 6.3,
+          "model_prob": 0.13423,
+          "ev": -0.1543,
+          "pick": false,
+          "finish": 4
+        },
+        {
+          "num": 4,
+          "name": "QUASAR",
+          "odds_ref": 8.9,
+          "odds_live": 16.0,
+          "model_prob": 0.04966,
+          "ev": -0.2055,
+          "pick": false,
+          "finish": 7
+        },
+        {
+          "num": 5,
+          "name": "PROFUMO DI IENA",
+          "odds_ref": 6.0,
+          "odds_live": 3.7,
+          "model_prob": 0.24704,
+          "ev": -0.0859,
+          "pick": false,
+          "finish": 2
+        },
+        {
+          "num": 6,
+          "name": "ALEM",
+          "odds_ref": 17.0,
+          "odds_live": 12.0,
+          "model_prob": 0.06994,
+          "ev": -0.1607,
+          "pick": false,
+          "finish": 3
+        },
+        {
+          "num": 7,
+          "name": "SUMMER SAIL",
+          "odds_ref": 13.0,
+          "odds_live": 19.0,
+          "model_prob": 0.04162,
+          "ev": -0.2092,
+          "pick": false,
+          "finish": 8
+        },
+        {
+          "num": 8,
+          "name": "SIAM PARAGON",
+          "odds_ref": 4.4,
+          "odds_live": 5.2,
+          "model_prob": 0.17144,
+          "ev": -0.1085,
+          "pick": false,
+          "finish": 1
+        },
+        {
+          "num": 9,
+          "name": "HATFAVILLE",
+          "odds_ref": 17.0,
+          "odds_live": 20.0,
+          "model_prob": 0.03841,
+          "ev": -0.2318,
+          "pick": false,
+          "finish": 10
+        },
+        {
+          "num": 10,
+          "name": "TALES OF THE HEART",
+          "odds_ref": 4.8,
+          "odds_live": 5.6,
+          "model_prob": 0.14858,
+          "ev": -0.1679,
+          "pick": false,
+          "finish": 6
+        }
+      ]
+    },
+    {
+      "race_id": "R2C6",
+      "hippodrome": "FONTAINEBLEAU",
+      "label": "PRIX DES LIEVRES",
+      "start": "2026-12-08T12:45:00Z",
+      "discipline": "STEEPLECHASE",
+      "distance": 3600,
+      "n_runners": 6,
+      "status": "done",
+      "runners": [
+        {
+          "num": 1,
+          "name": "MISS DE BALGO",
+          "odds_ref": 25.0,
+          "odds_live": 44.0,
+          "model_prob": 0.01522,
+          "ev": -0.3301,
+          "pick": false,
+          "finish": 4
+        },
+        {
+          "num": 2,
+          "name": "VOLIKA JELOIS",
+          "odds_ref": 27.0,
+          "odds_live": 33.0,
+          "model_prob": 0.02126,
+          "ev": -0.2983,
+          "pick": false,
+          "finish": 5
+        },
+        {
+          "num": 3,
+          "name": "NADURRA",
+          "odds_ref": 4.4,
+          "odds_live": 5.1,
+          "model_prob": 0.1582,
+          "ev": -0.1932,
+          "pick": false,
+          "finish": 2
+        },
+        {
+          "num": 5,
+          "name": "JOYEUSE BLUE",
+          "odds_ref": 3.3,
+          "odds_live": 3.4,
+          "model_prob": 0.24326,
+          "ev": -0.1729,
+          "pick": false,
+          "finish": 1
+        },
+        {
+          "num": 6,
+          "name": "LUNAROSA",
+          "odds_ref": 2.6,
+          "odds_live": 2.2,
+          "model_prob": 0.41477,
+          "ev": -0.0875,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 8,
+          "name": "JUST HAPPY",
+          "odds_ref": 5.2,
+          "odds_live": 5.4,
+          "model_prob": 0.14729,
+          "ev": -0.2046,
+          "pick": false,
+          "finish": 3
+        }
+      ]
+    },
+    {
+      "race_id": "R1C1",
+      "hippodrome": "VINCENNES",
+      "label": "PRIX DE MANTES-LA-JOLIE",
+      "start": "2026-12-08T12:55:00Z",
+      "discipline": "ATTELE",
+      "distance": 2100,
+      "n_runners": 14,
+      "status": "done",
+      "runners": [
+        {
+          "num": 1,
+          "name": "GISARO",
+          "odds_ref": 9.4,
+          "odds_live": 5.9,
+          "model_prob": 0.14831,
+          "ev": -0.125,
+          "pick": false,
+          "finish": 1
+        },
+        {
+          "num": 2,
+          "name": "HORACE D'ARTHENAY",
+          "odds_ref": 4.8,
+          "odds_live": 5.4,
+          "model_prob": 0.16009,
+          "ev": -0.1355,
+          "pick": false,
+          "finish": 5
+        },
+        {
+          "num": 4,
+          "name": "GENERAL DE CONNEE",
+          "odds_ref": 6.7,
+          "odds_live": 5.7,
+          "model_prob": 0.14946,
+          "ev": -0.1481,
+          "pick": false,
+          "finish": 9
+        },
+        {
+          "num": 5,
+          "name": "HIRIUS DE GUEZ",
+          "odds_ref": 22.0,
+          "odds_live": 17.0,
+          "model_prob": 0.04793,
+          "ev": -0.1853,
+          "pick": false,
+          "finish": 4
+        },
+        {
+          "num": 6,
+          "name": "HURLEVENT",
+          "odds_ref": 60.0,
+          "odds_live": 58.0,
+          "model_prob": 0.01293,
+          "ev": -0.2498,
+          "pick": false,
+          "finish": 2
+        },
+        {
+          "num": 7,
+          "name": "GITANO JACK",
+          "odds_ref": 10.0,
+          "odds_live": 9.5,
+          "model_prob": 0.08871,
+          "ev": -0.1573,
+          "pick": false,
+          "finish": 12
+        },
+        {
+          "num": 8,
+          "name": "HERDUNO",
+          "odds_ref": 11.0,
+          "odds_live": 11.0,
+          "model_prob": 0.07659,
+          "ev": -0.1575,
+          "pick": false,
+          "finish": 10
+        },
+        {
+          "num": 9,
+          "name": "GUILI GUILI",
+          "odds_ref": 19.0,
+          "odds_live": 29.0,
+          "model_prob": 0.02805,
+          "ev": -0.1866,
+          "pick": false,
+          "finish": 14
+        },
+        {
+          "num": 10,
+          "name": "GRANTCHESTER",
+          "odds_ref": 19.0,
+          "odds_live": 29.0,
+          "model_prob": 0.02646,
+          "ev": -0.2327,
+          "pick": false,
+          "finish": 8
+        },
+        {
+          "num": 11,
+          "name": "GALOPIN DE CONDE",
+          "odds_ref": 90.0,
+          "odds_live": 131.0,
+          "model_prob": 0.0052,
+          "ev": -0.3192,
+          "pick": false,
+          "finish": 11
+        },
+        {
+          "num": 12,
+          "name": "HAPPY DE TOUCHYVON",
+          "odds_ref": 84.0,
+          "odds_live": 136.0,
+          "model_prob": 0.00503,
+          "ev": -0.3154,
+          "pick": false,
+          "finish": 7
+        },
+        {
+          "num": 13,
+          "name": "HAPPY ATOUT",
+          "odds_ref": 15.0,
+          "odds_live": 20.0,
+          "model_prob": 0.03911,
+          "ev": -0.2179,
+          "pick": false,
+          "finish": 6
+        },
+        {
+          "num": 14,
+          "name": "HEAVEN D'ECAJEUL",
+          "odds_ref": 4.8,
+          "odds_live": 5.3,
+          "model_prob": 0.16578,
+          "ev": -0.1214,
+          "pick": false,
+          "finish": 3
+        },
+        {
+          "num": 15,
+          "name": "HELALI DE MONTCEAU",
+          "odds_ref": 14.0,
+          "odds_live": 17.0,
+          "model_prob": 0.04636,
+          "ev": -0.212,
+          "pick": false,
+          "finish": 13
+        }
+      ]
+    },
+    {
+      "race_id": "R3C5",
+      "hippodrome": "CHANTILLY",
+      "label": "PRIX DU ROND ALICANTE",
+      "start": "2026-12-08T13:12:00Z",
+      "discipline": "PLAT",
+      "distance": 1900,
+      "n_runners": 13,
+      "status": "done",
+      "runners": [
+        {
+          "num": 1,
+          "name": "COOPER",
+          "odds_ref": 21.0,
+          "odds_live": 35.0,
+          "model_prob": 0.02141,
+          "ev": -0.2505,
+          "pick": false,
+          "finish": 13
+        },
+        {
+          "num": 2,
+          "name": "ALMUGURA",
+          "odds_ref": 13.0,
+          "odds_live": 23.0,
+          "model_prob": 0.03324,
+          "ev": -0.2355,
+          "pick": false,
+          "finish": 9
+        },
+        {
+          "num": 3,
+          "name": "BLUE DIVINE",
+          "odds_ref": 13.0,
+          "odds_live": 35.0,
+          "model_prob": 0.02103,
+          "ev": -0.2638,
+          "pick": false,
+          "finish": 7
+        },
+        {
+          "num": 4,
+          "name": "PRIVATE DAISY",
+          "odds_ref": 9.1,
+          "odds_live": 4.1,
+          "model_prob": 0.21891,
+          "ev": -0.1025,
+          "pick": false,
+          "finish": 6
+        },
+        {
+          "num": 5,
+          "name": "GREY MIA",
+          "odds_ref": 19.0,
+          "odds_live": 18.0,
+          "model_prob": 0.04436,
+          "ev": -0.2016,
+          "pick": false,
+          "finish": 10
+        },
+        {
+          "num": 6,
+          "name": "AFRIQUE AUSTRALE",
+          "odds_ref": 6.8,
+          "odds_live": 7.0,
+          "model_prob": 0.12072,
+          "ev": -0.155,
+          "pick": false,
+          "finish": 5
+        },
+        {
+          "num": 7,
+          "name": "HERVARAR",
+          "odds_ref": 13.0,
+          "odds_live": 25.0,
+          "model_prob": 0.03046,
+          "ev": -0.2385,
+          "pick": false,
+          "finish": 8
+        },
+        {
+          "num": 8,
+          "name": "ALMOONTASIRA",
+          "odds_ref": 19.0,
+          "odds_live": 34.0,
+          "model_prob": 0.02193,
+          "ev": -0.2545,
+          "pick": false,
+          "finish": 12
+        },
+        {
+          "num": 9,
+          "name": "CUBAN SUNRISE",
+          "odds_ref": 17.0,
+          "odds_live": 10.0,
+          "model_prob": 0.08436,
+          "ev": -0.1564,
+          "pick": false,
+          "finish": 4
+        },
+        {
+          "num": 10,
+          "name": "AVID INTEREST",
+          "odds_ref": 27.0,
+          "odds_live": 57.0,
+          "model_prob": 0.01258,
+          "ev": -0.283,
+          "pick": false,
+          "finish": 11
+        },
+        {
+          "num": 11,
+          "name": "SAMARKHANDA",
+          "odds_ref": 33.0,
+          "odds_live": 31.0,
+          "model_prob": 0.02489,
+          "ev": -0.2284,
+          "pick": false,
+          "finish": 1
+        },
+        {
+          "num": 12,
+          "name": "PIETRADOLCE",
+          "odds_ref": 3.2,
+          "odds_live": 4.6,
+          "model_prob": 0.18632,
+          "ev": -0.1429,
+          "pick": false,
+          "finish": 3
+        },
+        {
+          "num": 13,
+          "name": "VIVIANNE",
+          "odds_ref": 9.8,
+          "odds_live": 4.9,
+          "model_prob": 0.17979,
+          "ev": -0.119,
+          "pick": false,
+          "finish": 2
+        }
+      ]
+    },
+    {
+      "race_id": "R2C7",
+      "hippodrome": "FONTAINEBLEAU",
+      "label": "PRIX DES ROSEAUX",
+      "start": "2026-12-08T13:15:00Z",
+      "discipline": "STEEPLECHASE",
+      "distance": 3600,
+      "n_runners": 6,
+      "status": "done",
+      "runners": [
+        {
+          "num": 1,
+          "name": "NIMITZ",
+          "odds_ref": 1.9,
+          "odds_live": 1.7,
+          "model_prob": 0.51602,
+          "ev": -0.1228,
+          "pick": false,
+          "finish": 1
+        },
+        {
+          "num": 2,
+          "name": "GOOD SAVE THE KING",
+          "odds_ref": 3.2,
+          "odds_live": 2.7,
+          "model_prob": 0.30497,
+          "ev": -0.1766,
+          "pick": false,
+          "finish": 2
+        },
+        {
+          "num": 3,
+          "name": "NUIQARAKSTAR",
+          "odds_ref": 9.7,
+          "odds_live": 28.0,
+          "model_prob": 0.02482,
+          "ev": -0.305,
+          "pick": false,
+          "finish": 4
+        },
+        {
+          "num": 4,
+          "name": "COTON STAR",
+          "odds_ref": 12.0,
+          "odds_live": 19.0,
+          "model_prob": 0.03728,
+          "ev": -0.2917,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 5,
+          "name": "CHOEUR D OPERA",
+          "odds_ref": 26.0,
+          "odds_live": 33.0,
+          "model_prob": 0.02097,
+          "ev": -0.3081,
+          "pick": false,
+          "finish": 3
+        },
+        {
+          "num": 7,
+          "name": "SCARLANA DE GREZ",
+          "odds_ref": 8.3,
+          "odds_live": 8.3,
+          "model_prob": 0.09594,
+          "ev": -0.2037,
+          "pick": false,
+          "finish": 5
+        }
+      ]
+    },
+    {
+      "race_id": "R1C2",
+      "hippodrome": "VINCENNES",
+      "label": "PRIX DE VALDAMPIERRE",
+      "start": "2026-12-08T13:30:00Z",
+      "discipline": "MONTE",
+      "distance": 2200,
+      "n_runners": 15,
+      "status": "done",
+      "runners": [
+        {
+          "num": 1,
+          "name": "OFFENSIVE LINE",
+          "odds_ref": 16.0,
+          "odds_live": 26.0,
+          "model_prob": 0.02896,
+          "ev": -0.2471,
+          "pick": false,
+          "finish": 5
+        },
+        {
+          "num": 2,
+          "name": "OLLY ONE FLIGNY",
+          "odds_ref": 12.0,
+          "odds_live": 13.0,
+          "model_prob": 0.06144,
+          "ev": -0.2013,
+          "pick": false,
+          "finish": 10
+        },
+        {
+          "num": 3,
+          "name": "OLYMPE NOIRE",
+          "odds_ref": 50.0,
+          "odds_live": 113.0,
+          "model_prob": 0.006,
+          "ev": -0.3225,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 4,
+          "name": "OMAHA DE SAFRAN",
+          "odds_ref": 32.0,
+          "odds_live": 92.0,
+          "model_prob": 0.00739,
+          "ev": -0.3197,
+          "pick": false,
+          "finish": 7
+        },
+        {
+          "num": 5,
+          "name": "ONLY ONE LADY",
+          "odds_ref": 3.2,
+          "odds_live": 2.2,
+          "model_prob": 0.4133,
+          "ev": -0.0907,
+          "pick": false,
+          "finish": 1
+        },
+        {
+          "num": 6,
+          "name": "OPALE DE BERTRANGE",
+          "odds_ref": 32.0,
+          "odds_live": 55.0,
+          "model_prob": 0.01303,
+          "ev": -0.2835,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 7,
+          "name": "OLGA MADRIK",
+          "odds_ref": 9.1,
+          "odds_live": 8.1,
+          "model_prob": 0.10171,
+          "ev": -0.1761,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 8,
+          "name": "ORIGINE NAY",
+          "odds_ref": 23.0,
+          "odds_live": 73.0,
+          "model_prob": 0.00936,
+          "ev": -0.3166,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 9,
+          "name": "OSLO DE BEYLEV",
+          "odds_ref": 41.0,
+          "odds_live": 118.0,
+          "model_prob": 0.00561,
+          "ev": -0.3376,
+          "pick": false,
+          "finish": 6
+        },
+        {
+          "num": 10,
+          "name": "OPALE DE L'AVRE",
+          "odds_ref": 24.0,
+          "odds_live": 61.0,
+          "model_prob": 0.01143,
+          "ev": -0.303,
+          "pick": false,
+          "finish": 8
+        },
+        {
+          "num": 12,
+          "name": "OMA BRISE TIME",
+          "odds_ref": 5.6,
+          "odds_live": 5.2,
+          "model_prob": 0.16196,
+          "ev": -0.1578,
+          "pick": false,
+          "finish": 2
+        },
+        {
+          "num": 13,
+          "name": "OPPIDA",
+          "odds_ref": 14.0,
+          "odds_live": 24.0,
+          "model_prob": 0.03127,
+          "ev": -0.2495,
+          "pick": false,
+          "finish": 9
+        },
+        {
+          "num": 14,
+          "name": "ORNIKA DE MORGANE",
+          "odds_ref": 27.0,
+          "odds_live": 47.0,
+          "model_prob": 0.01513,
+          "ev": -0.2888,
+          "pick": false,
+          "finish": 4
+        },
+        {
+          "num": 15,
+          "name": "ONDINE FRANCE",
+          "odds_ref": 16.0,
+          "odds_live": 11.0,
+          "model_prob": 0.07339,
+          "ev": -0.1927,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 16,
+          "name": "OLYMPE KAYZ",
+          "odds_ref": 12.0,
+          "odds_live": 13.0,
+          "model_prob": 0.06002,
+          "ev": -0.2197,
+          "pick": false,
+          "finish": 3
+        }
+      ]
+    },
+    {
+      "race_id": "R2C8",
+      "hippodrome": "FONTAINEBLEAU",
+      "label": "PRIX COLONEL BEAUJEAN - CHALLENGE DE L'OBSTACLE EQUINAXY",
+      "start": "2026-12-08T13:46:00Z",
+      "discipline": "CROSS",
+      "distance": 4600,
+      "n_runners": 9,
+      "status": "done",
+      "runners": [
+        {
+          "num": 1,
+          "name": "ELCOND'OR FORLONGE",
+          "odds_ref": 9.0,
+          "odds_live": 12.0,
+          "model_prob": 0.06107,
+          "ev": -0.2672,
+          "pick": false,
+          "finish": 2
+        },
+        {
+          "num": 2,
+          "name": "GIROLLE DE SIVOLA",
+          "odds_ref": 5.3,
+          "odds_live": 4.9,
+          "model_prob": 0.16995,
+          "ev": -0.1672,
+          "pick": false,
+          "finish": 1
+        },
+        {
+          "num": 3,
+          "name": "BEAU CHARENTAIS",
+          "odds_ref": 2.3,
+          "odds_live": 2.0,
+          "model_prob": 0.48287,
+          "ev": -0.0343,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 4,
+          "name": "BELABRA",
+          "odds_ref": 15.0,
+          "odds_live": 16.0,
+          "model_prob": 0.04525,
+          "ev": -0.276,
+          "pick": false,
+          "finish": 4
+        },
+        {
+          "num": 5,
+          "name": "HILLICO CONTI",
+          "odds_ref": 9.5,
+          "odds_live": 9.6,
+          "model_prob": 0.07706,
+          "ev": -0.2602,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 6,
+          "name": "KARMIX",
+          "odds_ref": 6.2,
+          "odds_live": 7.5,
+          "model_prob": 0.10172,
+          "ev": -0.2371,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 7,
+          "name": "KUSHINDA",
+          "odds_ref": 18.0,
+          "odds_live": 20.0,
+          "model_prob": 0.03526,
+          "ev": -0.2948,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 8,
+          "name": "KALDOUM DU ROCHER",
+          "odds_ref": 28.0,
+          "odds_live": 55.0,
+          "model_prob": 0.01149,
+          "ev": -0.3678,
+          "pick": false,
+          "finish": 5
+        },
+        {
+          "num": 9,
+          "name": "ADSUM",
+          "odds_ref": 36.0,
+          "odds_live": 44.0,
+          "model_prob": 0.01533,
+          "ev": -0.3255,
+          "pick": false,
+          "finish": 3
+        }
+      ]
+    },
+    {
+      "race_id": "R3C6",
+      "hippodrome": "CHANTILLY",
+      "label": "PRIX DU ROND DU CHENE",
+      "start": "2026-12-08T13:47:00Z",
+      "discipline": "PLAT",
+      "distance": 1900,
+      "n_runners": 17,
+      "status": "done",
+      "runners": [
+        {
+          "num": 1,
+          "name": "DUTCHMAN",
+          "odds_ref": 61.0,
+          "odds_live": 87.0,
+          "model_prob": 0.00817,
+          "ev": -0.2894,
+          "pick": false,
+          "finish": 17
+        },
+        {
+          "num": 2,
+          "name": "LIKASI",
+          "odds_ref": 6.6,
+          "odds_live": 4.9,
+          "model_prob": 0.17913,
+          "ev": -0.1223,
+          "pick": false,
+          "finish": 3
+        },
+        {
+          "num": 3,
+          "name": "GUARACI",
+          "odds_ref": 36.0,
+          "odds_live": 89.0,
+          "model_prob": 0.00785,
+          "ev": -0.3017,
+          "pick": false,
+          "finish": 9
+        },
+        {
+          "num": 4,
+          "name": "LE HAM",
+          "odds_ref": 9.9,
+          "odds_live": 11.0,
+          "model_prob": 0.07467,
+          "ev": -0.1786,
+          "pick": false,
+          "finish": 1
+        },
+        {
+          "num": 5,
+          "name": "DOUE",
+          "odds_ref": 14.0,
+          "odds_live": 12.0,
+          "model_prob": 0.06874,
+          "ev": -0.1752,
+          "pick": false,
+          "finish": 7
+        },
+        {
+          "num": 6,
+          "name": "BATUKHAN",
+          "odds_ref": 7.0,
+          "odds_live": 4.5,
+          "model_prob": 0.19716,
+          "ev": -0.1128,
+          "pick": false,
+          "finish": 4
+        },
+        {
+          "num": 7,
+          "name": "LOVE AND WAR",
+          "odds_ref": 46.0,
+          "odds_live": 84.0,
+          "model_prob": 0.00844,
+          "ev": -0.2912,
+          "pick": false,
+          "finish": 10
+        },
+        {
+          "num": 8,
+          "name": "MAG MAS",
+          "odds_ref": 33.0,
+          "odds_live": 81.0,
+          "model_prob": 0.00861,
+          "ev": -0.3029,
+          "pick": false,
+          "finish": 8
+        },
+        {
+          "num": 9,
+          "name": "PERSIAN'S SAGA",
+          "odds_ref": 5.9,
+          "odds_live": 4.8,
+          "model_prob": 0.18248,
+          "ev": -0.1241,
+          "pick": false,
+          "finish": 2
+        },
+        {
+          "num": 10,
+          "name": "ALL BLACK",
+          "odds_ref": 37.0,
+          "odds_live": 41.0,
+          "model_prob": 0.01843,
+          "ev": -0.2443,
+          "pick": false,
+          "finish": 13
+        },
+        {
+          "num": 11,
+          "name": "VLATY'LEZ",
+          "odds_ref": 93.0,
+          "odds_live": 149.0,
+          "model_prob": 0.00457,
+          "ev": -0.3186,
+          "pick": false,
+          "finish": 16
+        },
+        {
+          "num": 12,
+          "name": "BIG MOVE",
+          "odds_ref": 88.0,
+          "odds_live": 134.0,
+          "model_prob": 0.00517,
+          "ev": -0.3072,
+          "pick": false,
+          "finish": 14
+        },
+        {
+          "num": 13,
+          "name": "GEMOZAC",
+          "odds_ref": 27.0,
+          "odds_live": 15.0,
+          "model_prob": 0.0551,
+          "ev": -0.1735,
+          "pick": false,
+          "finish": 5
+        },
+        {
+          "num": 14,
+          "name": "SAINT JIMMY",
+          "odds_ref": 55.0,
+          "odds_live": 92.0,
+          "model_prob": 0.00765,
+          "ev": -0.2962,
+          "pick": false,
+          "finish": 15
+        },
+        {
+          "num": 15,
+          "name": "RUMOURS",
+          "odds_ref": 13.0,
+          "odds_live": 36.0,
+          "model_prob": 0.02046,
+          "ev": -0.2636,
+          "pick": false,
+          "finish": 6
+        },
+        {
+          "num": 16,
+          "name": "PRINCE DES DUCS",
+          "odds_ref": 4.2,
+          "odds_live": 5.9,
+          "model_prob": 0.14292,
+          "ev": -0.1568,
+          "pick": false,
+          "finish": 12
+        },
+        {
+          "num": 17,
+          "name": "UN CHOCOLAT",
+          "odds_ref": 37.0,
+          "odds_live": 69.0,
+          "model_prob": 0.01046,
+          "ev": -0.2783,
+          "pick": false,
+          "finish": 11
+        }
+      ]
+    },
+    {
+      "race_id": "R1C3",
+      "hippodrome": "VINCENNES",
+      "label": "PRIX DE MERAL",
+      "start": "2026-12-08T14:09:00Z",
+      "discipline": "ATTELE",
+      "distance": 2200,
+      "n_runners": 14,
+      "status": "done",
+      "runners": [
+        {
+          "num": 1,
+          "name": "NIKITA DUAL",
+          "odds_ref": 26.0,
+          "odds_live": 13.0,
+          "model_prob": 0.06427,
+          "ev": -0.1644,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 2,
+          "name": "NOVA ODESSA HAUFOR",
+          "odds_ref": 2.6,
+          "odds_live": 3.2,
+          "model_prob": 0.27594,
+          "ev": -0.117,
+          "pick": false,
+          "finish": 1
+        },
+        {
+          "num": 3,
+          "name": "NEREIDE SIBEY",
+          "odds_ref": 9.4,
+          "odds_live": 5.3,
+          "model_prob": 0.16541,
+          "ev": -0.1233,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 4,
+          "name": "NIJNI NOVGOROD TEK",
+          "odds_ref": 21.0,
+          "odds_live": 28.0,
+          "model_prob": 0.02832,
+          "ev": -0.2071,
+          "pick": false,
+          "finish": 2
+        },
+        {
+          "num": 5,
+          "name": "NOUR STARDUST",
+          "odds_ref": 52.0,
+          "odds_live": 89.0,
+          "model_prob": 0.00805,
+          "ev": -0.2833,
+          "pick": false,
+          "finish": 9
+        },
+        {
+          "num": 6,
+          "name": "NOSTALGIQUE JAYF",
+          "odds_ref": 9.1,
+          "odds_live": 7.6,
+          "model_prob": 0.1114,
+          "ev": -0.1534,
+          "pick": false,
+          "finish": 3
+        },
+        {
+          "num": 7,
+          "name": "NINA DE POURPRIX",
+          "odds_ref": 15.0,
+          "odds_live": 11.0,
+          "model_prob": 0.0782,
+          "ev": -0.1398,
+          "pick": false,
+          "finish": 4
+        },
+        {
+          "num": 8,
+          "name": "NIKA DU FERS",
+          "odds_ref": 49.0,
+          "odds_live": 52.0,
+          "model_prob": 0.01421,
+          "ev": -0.2612,
+          "pick": false,
+          "finish": 7
+        },
+        {
+          "num": 9,
+          "name": "NIZZA PRESTANCE",
+          "odds_ref": 43.0,
+          "odds_live": 74.0,
+          "model_prob": 0.00994,
+          "ev": -0.2648,
+          "pick": false,
+          "finish": 11
+        },
+        {
+          "num": 10,
+          "name": "NUANCE DE STAR",
+          "odds_ref": 12.0,
+          "odds_live": 13.0,
+          "model_prob": 0.06349,
+          "ev": -0.1746,
+          "pick": false,
+          "finish": 6
+        },
+        {
+          "num": 11,
+          "name": "NUANCE DU HOULET",
+          "odds_ref": 157.0,
+          "odds_live": 140.0,
+          "model_prob": 0.00498,
+          "ev": -0.3033,
+          "pick": false,
+          "finish": 10
+        },
+        {
+          "num": 12,
+          "name": "NESSENCE",
+          "odds_ref": 36.0,
+          "odds_live": 71.0,
+          "model_prob": 0.01023,
+          "ev": -0.2735,
+          "pick": false,
+          "finish": 8
+        },
+        {
+          "num": 13,
+          "name": "NOUMEA DE LA PIECE",
+          "odds_ref": 11.0,
+          "odds_live": 9.8,
+          "model_prob": 0.08449,
+          "ev": -0.172,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 14,
+          "name": "NORALIE TENSAU",
+          "odds_ref": 6.6,
+          "odds_live": 10.0,
+          "model_prob": 0.08107,
+          "ev": -0.1893,
+          "pick": false,
+          "finish": 5
+        }
+      ]
+    },
+    {
+      "race_id": "R3C7",
+      "hippodrome": "CHANTILLY",
+      "label": "PRIX DE L'EGLISE RUINEE DE CHAMPLIEU",
+      "start": "2026-12-08T14:27:00Z",
+      "discipline": "PLAT",
+      "distance": 1300,
+      "n_runners": 14,
+      "status": "done",
+      "runners": [
+        {
+          "num": 1,
+          "name": "WHATAHERO",
+          "odds_ref": 7.7,
+          "odds_live": 9.0,
+          "model_prob": 0.0933,
+          "ev": -0.1603,
+          "pick": false,
+          "finish": 3
+        },
+        {
+          "num": 2,
+          "name": "MICOLEO",
+          "odds_ref": 3.5,
+          "odds_live": 3.4,
+          "model_prob": 0.26827,
+          "ev": -0.0879,
+          "pick": false,
+          "finish": 1
+        },
+        {
+          "num": 3,
+          "name": "IRIDIA",
+          "odds_ref": 11.0,
+          "odds_live": 10.0,
+          "model_prob": 0.08139,
+          "ev": -0.1861,
+          "pick": false,
+          "finish": 2
+        },
+        {
+          "num": 4,
+          "name": "SI CAPO SI",
+          "odds_ref": 8.4,
+          "odds_live": 5.1,
+          "model_prob": 0.17164,
+          "ev": -0.1246,
+          "pick": false,
+          "finish": 9
+        },
+        {
+          "num": 5,
+          "name": "ABRASSO",
+          "odds_ref": 16.0,
+          "odds_live": 12.0,
+          "model_prob": 0.06903,
+          "ev": -0.1717,
+          "pick": false,
+          "finish": 10
+        },
+        {
+          "num": 6,
+          "name": "HONG KONG STAR",
+          "odds_ref": 21.0,
+          "odds_live": 34.0,
+          "model_prob": 0.02206,
+          "ev": -0.2501,
+          "pick": false,
+          "finish": 6
+        },
+        {
+          "num": 7,
+          "name": "BAILEYS ILLUSION",
+          "odds_ref": 16.0,
+          "odds_live": 26.0,
+          "model_prob": 0.02883,
+          "ev": -0.2505,
+          "pick": false,
+          "finish": 13
+        },
+        {
+          "num": 9,
+          "name": "CHUNKA WAKAN",
+          "odds_ref": 11.0,
+          "odds_live": 9.9,
+          "model_prob": 0.08338,
+          "ev": -0.1745,
+          "pick": false,
+          "finish": 8
+        },
+        {
+          "num": 11,
+          "name": "BIG BOOTS",
+          "odds_ref": 30.0,
+          "odds_live": 33.0,
+          "model_prob": 0.02353,
+          "ev": -0.2236,
+          "pick": false,
+          "finish": 14
+        },
+        {
+          "num": 12,
+          "name": "DENVER CHOP",
+          "odds_ref": 18.0,
+          "odds_live": 25.0,
+          "model_prob": 0.03067,
+          "ev": -0.2333,
+          "pick": false,
+          "finish": 5
+        },
+        {
+          "num": 13,
+          "name": "ORLOVKA",
+          "odds_ref": 30.0,
+          "odds_live": 48.0,
+          "model_prob": 0.01522,
+          "ev": -0.2694,
+          "pick": false,
+          "finish": 4
+        },
+        {
+          "num": 14,
+          "name": "STRANGER",
+          "odds_ref": 10.0,
+          "odds_live": 12.0,
+          "model_prob": 0.06756,
+          "ev": -0.1892,
+          "pick": false,
+          "finish": 7
+        },
+        {
+          "num": 15,
+          "name": "PALIMERO",
+          "odds_ref": 34.0,
+          "odds_live": 62.0,
+          "model_prob": 0.01165,
+          "ev": -0.2779,
+          "pick": false,
+          "finish": 11
+        },
+        {
+          "num": 16,
+          "name": "WHIZALIO",
+          "odds_ref": 22.0,
+          "odds_live": 23.0,
+          "model_prob": 0.03347,
+          "ev": -0.2301,
+          "pick": false,
+          "finish": 12
+        }
+      ]
+    },
+    {
+      "race_id": "R1C4",
+      "hippodrome": "VINCENNES",
+      "label": "PRIX DE LA CLAYETTE",
+      "start": "2026-12-08T14:46:00Z",
+      "discipline": "MONTE",
+      "distance": 2850,
+      "n_runners": 10,
+      "status": "done",
+      "runners": [
+        {
+          "num": 1,
+          "name": "LUXELLA",
+          "odds_ref": 104.0,
+          "odds_live": 121.0,
+          "model_prob": 0.0055,
+          "ev": -0.3348,
+          "pick": false,
+          "finish": 8
+        },
+        {
+          "num": 2,
+          "name": "LISA MI FOR CLARA",
+          "odds_ref": 25.0,
+          "odds_live": 21.0,
+          "model_prob": 0.03728,
+          "ev": -0.2171,
+          "pick": false,
+          "finish": 1
+        },
+        {
+          "num": 3,
+          "name": "LASCA PRIOR",
+          "odds_ref": 10.0,
+          "odds_live": 11.0,
+          "model_prob": 0.07329,
+          "ev": -0.1938,
+          "pick": false,
+          "finish": 3
+        },
+        {
+          "num": 4,
+          "name": "LUNE DE L'EMION",
+          "odds_ref": 16.0,
+          "odds_live": 13.0,
+          "model_prob": 0.06044,
+          "ev": -0.2143,
+          "pick": false,
+          "finish": 5
+        },
+        {
+          "num": 5,
+          "name": "LIBERTY CASH",
+          "odds_ref": 18.0,
+          "odds_live": 43.0,
+          "model_prob": 0.01637,
+          "ev": -0.296,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 6,
+          "name": "LOU DE LANGE",
+          "odds_ref": 4.7,
+          "odds_live": 2.8,
+          "model_prob": 0.32476,
+          "ev": -0.0907,
+          "pick": false,
+          "finish": 2
+        },
+        {
+          "num": 7,
+          "name": "LOLITA DE MIELOUI",
+          "odds_ref": 29.0,
+          "odds_live": 23.0,
+          "model_prob": 0.0334,
+          "ev": -0.2319,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 8,
+          "name": "LOVINA PERRINE",
+          "odds_ref": 12.0,
+          "odds_live": 11.0,
+          "model_prob": 0.0726,
+          "ev": -0.2014,
+          "pick": false,
+          "finish": 7
+        },
+        {
+          "num": 9,
+          "name": "LADY DE GREZ",
+          "odds_ref": 5.6,
+          "odds_live": 5.4,
+          "model_prob": 0.15622,
+          "ev": -0.1564,
+          "pick": false,
+          "finish": 4
+        },
+        {
+          "num": 10,
+          "name": "LOUMA DE MALOU",
+          "odds_ref": 2.5,
+          "odds_live": 3.8,
+          "model_prob": 0.22015,
+          "ev": -0.1634,
+          "pick": false,
+          "finish": 6
+        }
+      ]
+    },
+    {
+      "race_id": "R3C8",
+      "hippodrome": "CHANTILLY",
+      "label": "PRIX DE LA CATHEDRALE DE BEAUVAIS",
+      "start": "2026-12-08T15:03:00Z",
+      "discipline": "PLAT",
+      "distance": 1300,
+      "n_runners": 15,
+      "status": "done",
+      "runners": [
+        {
+          "num": 1,
+          "name": "HAPPY AGAIN",
+          "odds_ref": 8.7,
+          "odds_live": 14.0,
+          "model_prob": 0.05645,
+          "ev": -0.2097,
+          "pick": false,
+          "finish": 14
+        },
+        {
+          "num": 2,
+          "name": "BRADIANCOURT",
+          "odds_ref": 12.0,
+          "odds_live": 3.0,
+          "model_prob": 0.31784,
+          "ev": -0.0465,
+          "pick": false,
+          "finish": 6
+        },
+        {
+          "num": 3,
+          "name": "EYWA",
+          "odds_ref": 12.0,
+          "odds_live": 17.0,
+          "model_prob": 0.04632,
+          "ev": -0.2126,
+          "pick": false,
+          "finish": 1
+        },
+        {
+          "num": 4,
+          "name": "THE CAT'S",
+          "odds_ref": 8.8,
+          "odds_live": 15.0,
+          "model_prob": 0.05145,
+          "ev": -0.2283,
+          "pick": false,
+          "finish": 8
+        },
+        {
+          "num": 5,
+          "name": "CAYSSIE MA STAR",
+          "odds_ref": 14.0,
+          "odds_live": 9.4,
+          "model_prob": 0.08802,
+          "ev": -0.1726,
+          "pick": false,
+          "finish": 2
+        },
+        {
+          "num": 6,
+          "name": "NIKULYA FAL",
+          "odds_ref": 7.0,
+          "odds_live": 6.6,
+          "model_prob": 0.12611,
+          "ev": -0.1677,
+          "pick": false,
+          "finish": 5
+        },
+        {
+          "num": 7,
+          "name": "PAPATEOU",
+          "odds_ref": 7.4,
+          "odds_live": 10.0,
+          "model_prob": 0.08245,
+          "ev": -0.1755,
+          "pick": false,
+          "finish": 10
+        },
+        {
+          "num": 8,
+          "name": "UNE PEINTURE",
+          "odds_ref": 28.0,
+          "odds_live": 75.0,
+          "model_prob": 0.00912,
+          "ev": -0.316,
+          "pick": false,
+          "finish": 12
+        },
+        {
+          "num": 9,
+          "name": "L'ELU DE SADDLE",
+          "odds_ref": 20.0,
+          "odds_live": 36.0,
+          "model_prob": 0.0203,
+          "ev": -0.2692,
+          "pick": false,
+          "finish": 13
+        },
+        {
+          "num": 10,
+          "name": "WHILAND",
+          "odds_ref": 31.0,
+          "odds_live": 64.0,
+          "model_prob": 0.01134,
+          "ev": -0.2744,
+          "pick": false,
+          "finish": 11
+        },
+        {
+          "num": 11,
+          "name": "CHARISMATIC CHICK",
+          "odds_ref": 17.0,
+          "odds_live": 25.0,
+          "model_prob": 0.03027,
+          "ev": -0.2432,
+          "pick": false,
+          "finish": 4
+        },
+        {
+          "num": 13,
+          "name": "HOLLYHOCK",
+          "odds_ref": 9.5,
+          "odds_live": 13.0,
+          "model_prob": 0.06125,
+          "ev": -0.2037,
+          "pick": false,
+          "finish": 9
+        },
+        {
+          "num": 14,
+          "name": "RISKI CHOPE",
+          "odds_ref": 22.0,
+          "odds_live": 49.0,
+          "model_prob": 0.01469,
+          "ev": -0.2804,
+          "pick": false,
+          "finish": 15
+        },
+        {
+          "num": 15,
+          "name": "COPAN",
+          "odds_ref": 20.0,
+          "odds_live": 62.0,
+          "model_prob": 0.01109,
+          "ev": -0.3123,
+          "pick": false,
+          "finish": 7
+        },
+        {
+          "num": 16,
+          "name": "LOVELY DREAM",
+          "odds_ref": 17.0,
+          "odds_live": 11.0,
+          "model_prob": 0.0733,
+          "ev": -0.1937,
+          "pick": false,
+          "finish": 3
+        }
+      ]
+    },
+    {
+      "race_id": "R1C5",
+      "hippodrome": "VINCENNES",
+      "label": "PRIX DE COGOLIN",
+      "start": "2026-12-08T15:22:00Z",
+      "discipline": "ATTELE",
+      "distance": 2700,
+      "n_runners": 10,
+      "status": "closed",
+      "runners": [
+        {
+          "num": 1,
+          "name": "NOVATO BELLO",
+          "odds_ref": 5.4,
+          "odds_live": 6.3,
+          "model_prob": 0.13246,
+          "ev": -0.1655,
+          "pick": false,
+          "finish": 4
+        },
+        {
+          "num": 2,
+          "name": "N'OUBLIE JAMAIS",
+          "odds_ref": 49.0,
+          "odds_live": 69.0,
+          "model_prob": 0.01038,
+          "ev": -0.2837,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 3,
+          "name": "NATURALE MAG",
+          "odds_ref": 17.0,
+          "odds_live": 18.0,
+          "model_prob": 0.04181,
+          "ev": -0.2474,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 4,
+          "name": "NABAD DU ROCHER",
+          "odds_ref": 11.0,
+          "odds_live": 16.0,
+          "model_prob": 0.04861,
+          "ev": -0.2223,
+          "pick": false,
+          "finish": 3
+        },
+        {
+          "num": 5,
+          "name": "NOVO SUPREME",
+          "odds_ref": 27.0,
+          "odds_live": 39.0,
+          "model_prob": 0.01804,
+          "ev": -0.2965,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 6,
+          "name": "NEW ATOUT",
+          "odds_ref": 4.9,
+          "odds_live": 3.8,
+          "model_prob": 0.23385,
+          "ev": -0.1114,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 7,
+          "name": "NELSON JENILOU",
+          "odds_ref": 2.8,
+          "odds_live": 3.0,
+          "model_prob": 0.30253,
+          "ev": -0.0924,
+          "pick": false,
+          "finish": 1
+        },
+        {
+          "num": 8,
+          "name": "NIEHKU",
+          "odds_ref": 22.0,
+          "odds_live": 16.0,
+          "model_prob": 0.04903,
+          "ev": -0.2155,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 9,
+          "name": "NIKO DE TIMBOEUF",
+          "odds_ref": 7.3,
+          "odds_live": 5.8,
+          "model_prob": 0.14032,
+          "ev": -0.1861,
+          "pick": false,
+          "finish": 2
+        },
+        {
+          "num": 10,
+          "name": "NINO DE LARRE",
+          "odds_ref": 20.0,
+          "odds_live": 31.0,
+          "model_prob": 0.02297,
+          "ev": -0.2881,
+          "pick": false,
+          "finish": null
+        }
+      ]
+    },
+    {
+      "race_id": "R4C1",
+      "hippodrome": "PORNICHET",
+      "label": "PRIX FAMILLE DUBIGEON",
+      "start": "2026-12-08T15:37:00Z",
+      "discipline": "PLAT",
+      "distance": 1700,
+      "n_runners": 11,
+      "status": "open",
+      "runners": [
+        {
+          "num": 1,
+          "name": "SOCIANDO",
+          "odds_ref": 12.0,
+          "odds_live": 11.0,
+          "model_prob": 0.07601,
+          "ev": -0.1639,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 2,
+          "name": "DIVO",
+          "odds_ref": 21.0,
+          "odds_live": 17.0,
+          "model_prob": 0.04769,
+          "ev": -0.1892,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 3,
+          "name": "AEDION",
+          "odds_ref": 3.8,
+          "odds_live": 3.7,
+          "model_prob": 0.23402,
+          "ev": -0.1341,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 4,
+          "name": "WHY AM I BEAUTIFUL",
+          "odds_ref": 8.7,
+          "odds_live": 6.3,
+          "model_prob": 0.1345,
+          "ev": -0.1526,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 5,
+          "name": "BLANQUETTE",
+          "odds_ref": 6.7,
+          "odds_live": 9.4,
+          "model_prob": 0.08729,
+          "ev": -0.1794,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 6,
+          "name": "CHARMYE",
+          "odds_ref": 48.0,
+          "odds_live": 45.0,
+          "model_prob": 0.01716,
+          "ev": -0.2279,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 7,
+          "name": "POWERLIST",
+          "odds_ref": 37.0,
+          "odds_live": 44.0,
+          "model_prob": 0.01689,
+          "ev": -0.2568,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 8,
+          "name": "VATHANA",
+          "odds_ref": 15.0,
+          "odds_live": 19.0,
+          "model_prob": 0.04159,
+          "ev": -0.2097,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 9,
+          "name": "WHAKA",
+          "odds_ref": 4.6,
+          "odds_live": 4.3,
+          "model_prob": 0.20167,
+          "ev": -0.1328,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 10,
+          "name": "DREAM D'ARMOR",
+          "odds_ref": 10.0,
+          "odds_live": 10.0,
+          "model_prob": 0.08185,
+          "ev": -0.1815,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 11,
+          "name": "BLOOM DANCER",
+          "odds_ref": 10.0,
+          "odds_live": 13.0,
+          "model_prob": 0.06132,
+          "ev": -0.2028,
+          "pick": false,
+          "finish": null
+        }
+      ]
+    },
+    {
+      "race_id": "R1C6",
+      "hippodrome": "VINCENNES",
+      "label": "PRIX DU GRAND FOUGERAY",
+      "start": "2026-12-08T15:53:00Z",
+      "discipline": "MONTE",
+      "distance": 2700,
+      "n_runners": 12,
+      "status": "open",
+      "runners": [
+        {
+          "num": 1,
+          "name": "KALYPSO DU CAUX",
+          "odds_ref": 27.0,
+          "odds_live": 26.0,
+          "model_prob": 0.02961,
+          "ev": -0.2302,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 2,
+          "name": "KINGALO DU CHENE",
+          "odds_ref": 10.0,
+          "odds_live": 9.6,
+          "model_prob": 0.08628,
+          "ev": -0.1717,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 3,
+          "name": "KAMES MERITE",
+          "odds_ref": 25.0,
+          "odds_live": 25.0,
+          "model_prob": 0.03169,
+          "ev": -0.2077,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 4,
+          "name": "KELMONDO BOY",
+          "odds_ref": 23.0,
+          "odds_live": 21.0,
+          "model_prob": 0.03889,
+          "ev": -0.1833,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 5,
+          "name": "KAVALE D'ERQUY",
+          "odds_ref": 6.6,
+          "odds_live": 6.8,
+          "model_prob": 0.12842,
+          "ev": -0.1267,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 6,
+          "name": "KALEDA DE LA COUR",
+          "odds_ref": 4.3,
+          "odds_live": 4.8,
+          "model_prob": 0.18092,
+          "ev": -0.1316,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 7,
+          "name": "KERSIGAN",
+          "odds_ref": 41.0,
+          "odds_live": 35.0,
+          "model_prob": 0.02208,
+          "ev": -0.2272,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 8,
+          "name": "KIRIKOU DU DROPT",
+          "odds_ref": 9.0,
+          "odds_live": 8.3,
+          "model_prob": 0.10378,
+          "ev": -0.1386,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 9,
+          "name": "KENENISA SKILL",
+          "odds_ref": 32.0,
+          "odds_live": 32.0,
+          "model_prob": 0.02355,
+          "ev": -0.2465,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 10,
+          "name": "KALICO JACK",
+          "odds_ref": 4.5,
+          "odds_live": 4.5,
+          "model_prob": 0.19943,
+          "ev": -0.1026,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 11,
+          "name": "KOME ON ERCA",
+          "odds_ref": 21.0,
+          "odds_live": 23.0,
+          "model_prob": 0.03477,
+          "ev": -0.2003,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 12,
+          "name": "KRISTO STAR",
+          "odds_ref": 7.1,
+          "odds_live": 7.0,
+          "model_prob": 0.12058,
+          "ev": -0.156,
+          "pick": false,
+          "finish": null
+        }
+      ]
+    },
+    {
+      "race_id": "R4C2",
+      "hippodrome": "PORNICHET",
+      "label": "PRIX ROGER CROSSOUARD",
+      "start": "2026-12-08T16:07:00Z",
+      "discipline": "PLAT",
+      "distance": 2400,
+      "n_runners": 13,
+      "status": "open",
+      "runners": [
+        {
+          "num": 1,
+          "name": "MA BARBIE'K",
+          "odds_ref": 13.0,
+          "odds_live": 14.0,
+          "model_prob": 0.05754,
+          "ev": -0.1944,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 2,
+          "name": "KATARAFINA",
+          "odds_ref": 32.0,
+          "odds_live": 32.0,
+          "model_prob": 0.02408,
+          "ev": -0.2295,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 3,
+          "name": "BELLE VICTORIA",
+          "odds_ref": 47.0,
+          "odds_live": 45.0,
+          "model_prob": 0.01675,
+          "ev": -0.2462,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 4,
+          "name": "PROXIMA CENTAURI",
+          "odds_ref": 7.9,
+          "odds_live": 7.3,
+          "model_prob": 0.11754,
+          "ev": -0.1419,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 5,
+          "name": "LADYSHOW",
+          "odds_ref": 7.7,
+          "odds_live": 8.9,
+          "model_prob": 0.09309,
+          "ev": -0.1715,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 6,
+          "name": "BUGATTI DESJY",
+          "odds_ref": 16.0,
+          "odds_live": 14.0,
+          "model_prob": 0.05818,
+          "ev": -0.1855,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 7,
+          "name": "SPINNING MIST",
+          "odds_ref": 5.3,
+          "odds_live": 4.9,
+          "model_prob": 0.18241,
+          "ev": -0.1062,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 8,
+          "name": "DREAM IN NORMANDY",
+          "odds_ref": 11.0,
+          "odds_live": 10.0,
+          "model_prob": 0.08567,
+          "ev": -0.1433,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 9,
+          "name": "JACK'S SON",
+          "odds_ref": 17.0,
+          "odds_live": 13.0,
+          "model_prob": 0.0644,
+          "ev": -0.1628,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 10,
+          "name": "MATCH BALL",
+          "odds_ref": 16.0,
+          "odds_live": 19.0,
+          "model_prob": 0.04151,
+          "ev": -0.2114,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 11,
+          "name": "ECLAIR DE VATI",
+          "odds_ref": 4.6,
+          "odds_live": 5.0,
+          "model_prob": 0.17302,
+          "ev": -0.1349,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 12,
+          "name": "BALINA GARY",
+          "odds_ref": 11.0,
+          "odds_live": 11.0,
+          "model_prob": 0.07471,
+          "ev": -0.1782,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 13,
+          "name": "LOUNA BEACH",
+          "odds_ref": 38.0,
+          "odds_live": 65.0,
+          "model_prob": 0.0111,
+          "ev": -0.2782,
+          "pick": false,
+          "finish": null
+        }
+      ]
+    },
+    {
+      "race_id": "R1C7",
+      "hippodrome": "VINCENNES",
+      "label": "PRIX DE BLANGY",
+      "start": "2026-12-08T16:25:00Z",
+      "discipline": "ATTELE",
+      "distance": 2700,
+      "n_runners": 18,
+      "status": "open",
+      "runners": [
+        {
+          "num": 1,
+          "name": "JOELYNN",
+          "odds_ref": 47.0,
+          "odds_live": 63.0,
+          "model_prob": 0.0114,
+          "ev": -0.2818,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 2,
+          "name": "LOUBIANA DU BOURG",
+          "odds_ref": 30.0,
+          "odds_live": 52.0,
+          "model_prob": 0.01382,
+          "ev": -0.2815,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 3,
+          "name": "LARA MAKS",
+          "odds_ref": 117.0,
+          "odds_live": 201.0,
+          "model_prob": 0.00341,
+          "ev": -0.3141,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 4,
+          "name": "LILI DES ORMES",
+          "odds_ref": 46.0,
+          "odds_live": 66.0,
+          "model_prob": 0.01079,
+          "ev": -0.2879,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 5,
+          "name": "FOTOFINISH GIOVI",
+          "odds_ref": 25.0,
+          "odds_live": 30.0,
+          "model_prob": 0.02468,
+          "ev": -0.2596,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 6,
+          "name": "LA VISTA HAUFOR",
+          "odds_ref": 4.9,
+          "odds_live": 3.4,
+          "model_prob": 0.25944,
+          "ev": -0.1179,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 7,
+          "name": "LAST QUEEN",
+          "odds_ref": 11.0,
+          "odds_live": 14.0,
+          "model_prob": 0.05597,
+          "ev": -0.2164,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 8,
+          "name": "LOLA DE CHENU",
+          "odds_ref": 36.0,
+          "odds_live": 37.0,
+          "model_prob": 0.0205,
+          "ev": -0.2416,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 9,
+          "name": "HAVANA HEAVEN",
+          "odds_ref": 29.0,
+          "odds_live": 39.0,
+          "model_prob": 0.01898,
+          "ev": -0.2598,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 10,
+          "name": "LASSIE",
+          "odds_ref": 12.0,
+          "odds_live": 10.0,
+          "model_prob": 0.08329,
+          "ev": -0.1671,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 11,
+          "name": "LUBIE DE CELINIERE",
+          "odds_ref": 11.0,
+          "odds_live": 13.0,
+          "model_prob": 0.06332,
+          "ev": -0.1769,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 12,
+          "name": "LA MISS ROYALE",
+          "odds_ref": 11.0,
+          "odds_live": 14.0,
+          "model_prob": 0.05752,
+          "ev": -0.1948,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 13,
+          "name": "LUCIOLE DU VERTAIN",
+          "odds_ref": 75.0,
+          "odds_live": 130.0,
+          "model_prob": 0.00509,
+          "ev": -0.338,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 14,
+          "name": "LADY DU CHATELET",
+          "odds_ref": 18.0,
+          "odds_live": 14.0,
+          "model_prob": 0.06004,
+          "ev": -0.1595,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 15,
+          "name": "LOLITA STEED",
+          "odds_ref": 6.3,
+          "odds_live": 5.1,
+          "model_prob": 0.17815,
+          "ev": -0.0914,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 16,
+          "name": "LUNE LUMALO",
+          "odds_ref": 24.0,
+          "odds_live": 38.0,
+          "model_prob": 0.01922,
+          "ev": -0.2697,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 17,
+          "name": "LEGENDE DE NILREM",
+          "odds_ref": 8.2,
+          "odds_live": 10.0,
+          "model_prob": 0.08163,
+          "ev": -0.1837,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 18,
+          "name": "FUNNY GIRL (ITY)",
+          "odds_ref": 23.0,
+          "odds_live": 23.0,
+          "model_prob": 0.03276,
+          "ev": -0.2465,
+          "pick": false,
+          "finish": null
+        }
+      ]
+    },
+    {
+      "race_id": "R5C1",
+      "hippodrome": "PONT DE VIVAUX",
+      "label": "PRIX DE MEJEAN",
+      "start": "2026-12-08T16:37:00Z",
+      "discipline": "ATTELE",
+      "distance": 2650,
+      "n_runners": 11,
+      "status": "open",
+      "runners": [
+        {
+          "num": 1,
+          "name": "IDAHODARCHE",
+          "odds_ref": 18.0,
+          "odds_live": 30.0,
+          "model_prob": 0.024,
+          "ev": -0.2799,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 2,
+          "name": "JAZZ DE MONGOCHY",
+          "odds_ref": 22.0,
+          "odds_live": 18.0,
+          "model_prob": 0.04245,
+          "ev": -0.236,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 3,
+          "name": "KATIA MON NEVEU",
+          "odds_ref": 10.0,
+          "odds_live": 10.0,
+          "model_prob": 0.0802,
+          "ev": -0.198,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 4,
+          "name": "JERONIMO",
+          "odds_ref": 34.0,
+          "odds_live": 44.0,
+          "model_prob": 0.016,
+          "ev": -0.296,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 5,
+          "name": "ISIS DE REYNALD",
+          "odds_ref": 13.0,
+          "odds_live": 22.0,
+          "model_prob": 0.03309,
+          "ev": -0.2721,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 6,
+          "name": "KLAUR VET",
+          "odds_ref": 8.8,
+          "odds_live": 11.0,
+          "model_prob": 0.07192,
+          "ev": -0.2089,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 7,
+          "name": "JAM DES LANDES",
+          "odds_ref": 47.0,
+          "odds_live": 40.0,
+          "model_prob": 0.01824,
+          "ev": -0.2705,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 8,
+          "name": "JALAPA",
+          "odds_ref": 60.0,
+          "odds_live": 85.0,
+          "model_prob": 0.00802,
+          "ev": -0.3185,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 9,
+          "name": "INO PURPLE",
+          "odds_ref": 4.6,
+          "odds_live": 4.9,
+          "model_prob": 0.17441,
+          "ev": -0.1454,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 10,
+          "name": "KEOPS DU CHATAULT",
+          "odds_ref": 2.1,
+          "odds_live": 1.8,
+          "model_prob": 0.50513,
+          "ev": -0.0908,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 11,
+          "name": "JARNAC DE L'ITON",
+          "odds_ref": 24.0,
+          "odds_live": 29.0,
+          "model_prob": 0.02655,
+          "ev": -0.23,
+          "pick": false,
+          "finish": null
+        }
+      ]
+    },
+    {
+      "race_id": "R4C3",
+      "hippodrome": "PORNICHET",
+      "label": "PRIX CHARLES LUART",
+      "start": "2026-12-08T16:42:00Z",
+      "discipline": "PLAT",
+      "distance": 1700,
+      "n_runners": 9,
+      "status": "open",
+      "runners": [
+        {
+          "num": 1,
+          "name": "DUTY",
+          "odds_ref": 5.6,
+          "odds_live": 5.4,
+          "model_prob": 0.15638,
+          "ev": -0.1555,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 2,
+          "name": "RETIRO",
+          "odds_ref": 6.3,
+          "odds_live": 4.6,
+          "model_prob": 0.18884,
+          "ev": -0.1313,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 3,
+          "name": "GRECIAN STAR",
+          "odds_ref": 7.3,
+          "odds_live": 10.0,
+          "model_prob": 0.08093,
+          "ev": -0.1907,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 4,
+          "name": "SHIAWASE",
+          "odds_ref": 7.0,
+          "odds_live": 8.5,
+          "model_prob": 0.0952,
+          "ev": -0.1908,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 5,
+          "name": "CHAUMIERE DE PRE",
+          "odds_ref": 3.6,
+          "odds_live": 3.7,
+          "model_prob": 0.23903,
+          "ev": -0.1156,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 6,
+          "name": "STAR OF ARTABAN",
+          "odds_ref": 6.9,
+          "odds_live": 6.5,
+          "model_prob": 0.13405,
+          "ev": -0.1286,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 7,
+          "name": "MOHYRA",
+          "odds_ref": 10.0,
+          "odds_live": 11.0,
+          "model_prob": 0.07295,
+          "ev": -0.1975,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 8,
+          "name": "MEKTOUB ELMY",
+          "odds_ref": 58.0,
+          "odds_live": 45.0,
+          "model_prob": 0.01619,
+          "ev": -0.2713,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 9,
+          "name": "LYCKAS",
+          "odds_ref": 48.0,
+          "odds_live": 44.0,
+          "model_prob": 0.01641,
+          "ev": -0.278,
+          "pick": false,
+          "finish": null
+        }
+      ]
+    },
+    {
+      "race_id": "R1C8",
+      "hippodrome": "VINCENNES",
+      "label": "PRIX D'ECOUCHE",
+      "start": "2026-12-08T17:00:00Z",
+      "discipline": "ATTELE",
+      "distance": 2100,
+      "n_runners": 17,
+      "status": "open",
+      "runners": [
+        {
+          "num": 1,
+          "name": "MISS DE LA FERME",
+          "odds_ref": 14.0,
+          "odds_live": 15.0,
+          "model_prob": 0.05186,
+          "ev": -0.2221,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 2,
+          "name": "MALICE DE FRECA",
+          "odds_ref": 5.4,
+          "odds_live": 4.7,
+          "model_prob": 0.19185,
+          "ev": -0.0983,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 3,
+          "name": "METALLICA SMART",
+          "odds_ref": 4.2,
+          "odds_live": 4.4,
+          "model_prob": 0.20249,
+          "ev": -0.109,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 4,
+          "name": "MULANE DU BOCAGE",
+          "odds_ref": 23.0,
+          "odds_live": 30.0,
+          "model_prob": 0.025,
+          "ev": -0.2499,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 5,
+          "name": "MENTHE FRAICHE",
+          "odds_ref": 28.0,
+          "odds_live": 33.0,
+          "model_prob": 0.02242,
+          "ev": -0.26,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 6,
+          "name": "MANGUE",
+          "odds_ref": 16.0,
+          "odds_live": 18.0,
+          "model_prob": 0.04534,
+          "ev": -0.1838,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 7,
+          "name": "MELODY MUSIC",
+          "odds_ref": 250.0,
+          "odds_live": 238.0,
+          "model_prob": 0.0028,
+          "ev": -0.3329,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 8,
+          "name": "MANHATTAN FRANCE",
+          "odds_ref": 20.0,
+          "odds_live": 29.0,
+          "model_prob": 0.02598,
+          "ev": -0.2465,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 9,
+          "name": "MY HAPPY STORY",
+          "odds_ref": 13.0,
+          "odds_live": 9.3,
+          "model_prob": 0.08772,
+          "ev": -0.1842,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 10,
+          "name": "MAITIKA DE PEBRISY",
+          "odds_ref": 182.0,
+          "odds_live": 187.0,
+          "model_prob": 0.00366,
+          "ev": -0.3153,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 11,
+          "name": "MA BELLE ATTAQUE",
+          "odds_ref": 12.0,
+          "odds_live": 11.0,
+          "model_prob": 0.07845,
+          "ev": -0.1371,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 12,
+          "name": "MADISON MATIDY",
+          "odds_ref": 40.0,
+          "odds_live": 53.0,
+          "model_prob": 0.01393,
+          "ev": -0.2615,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 13,
+          "name": "MERYTATON",
+          "odds_ref": 100.0,
+          "odds_live": 87.0,
+          "model_prob": 0.00819,
+          "ev": -0.2874,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 14,
+          "name": "MY LOVELY LADY",
+          "odds_ref": 23.0,
+          "odds_live": 15.0,
+          "model_prob": 0.05424,
+          "ev": -0.1863,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 15,
+          "name": "MARVELOUS PIYA",
+          "odds_ref": 22.0,
+          "odds_live": 29.0,
+          "model_prob": 0.02621,
+          "ev": -0.2399,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 16,
+          "name": "MELISSA MATCH",
+          "odds_ref": 6.0,
+          "odds_live": 7.2,
+          "model_prob": 0.13016,
+          "ev": -0.0628,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 17,
+          "name": "METSUYANE ERA",
+          "odds_ref": 28.0,
+          "odds_live": 26.0,
+          "model_prob": 0.02967,
+          "ev": -0.2285,
+          "pick": false,
+          "finish": null
+        }
+      ]
+    },
+    {
+      "race_id": "R5C2",
+      "hippodrome": "PONT DE VIVAUX",
+      "label": "PRIX DE LA SAMBUC",
+      "start": "2026-12-08T17:07:00Z",
+      "discipline": "MONTE",
+      "distance": 2650,
+      "n_runners": 9,
+      "status": "open",
+      "runners": [
+        {
+          "num": 1,
+          "name": "JILOU DU RADON",
+          "odds_ref": 75.0,
+          "odds_live": 70.0,
+          "model_prob": 0.00977,
+          "ev": -0.3162,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 2,
+          "name": "JACK TEJY",
+          "odds_ref": 14.0,
+          "odds_live": 17.0,
+          "model_prob": 0.0446,
+          "ev": -0.2418,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 3,
+          "name": "KISS D'EREVAN",
+          "odds_ref": 6.7,
+          "odds_live": 5.3,
+          "model_prob": 0.15699,
+          "ev": -0.168,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 4,
+          "name": "KRAKITO BELLO",
+          "odds_ref": 5.2,
+          "odds_live": 4.4,
+          "model_prob": 0.19735,
+          "ev": -0.1317,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 5,
+          "name": "KOREDE",
+          "odds_ref": 28.0,
+          "odds_live": 17.0,
+          "model_prob": 0.04537,
+          "ev": -0.2286,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 6,
+          "name": "JOLIKOVA D'ARIANE",
+          "odds_ref": 77.0,
+          "odds_live": 44.0,
+          "model_prob": 0.0163,
+          "ev": -0.2827,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 7,
+          "name": "GAETAN",
+          "odds_ref": 18.0,
+          "odds_live": 14.0,
+          "model_prob": 0.05841,
+          "ev": -0.1822,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 8,
+          "name": "JO DE CAZOULENE",
+          "odds_ref": 11.0,
+          "odds_live": 11.0,
+          "model_prob": 0.07098,
+          "ev": -0.2192,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 9,
+          "name": "JILANZA DU MOULIN",
+          "odds_ref": 1.7,
+          "odds_live": 2.2,
+          "model_prob": 0.40023,
+          "ev": -0.1195,
+          "pick": false,
+          "finish": null
+        }
+      ]
+    },
+    {
+      "race_id": "R4C4",
+      "hippodrome": "PORNICHET",
+      "label": "PRIX \"LE CONSERVATEUR\" (T2K PATRIMOINE)",
+      "start": "2026-12-08T17:20:00Z",
+      "discipline": "PLAT",
+      "distance": 2400,
+      "n_runners": 13,
+      "status": "open",
+      "runners": [
+        {
+          "num": 1,
+          "name": "SHALOHA",
+          "odds_ref": 20.0,
+          "odds_live": 25.0,
+          "model_prob": 0.03146,
+          "ev": -0.2136,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 2,
+          "name": "KINGORI",
+          "odds_ref": 9.7,
+          "odds_live": 5.5,
+          "model_prob": 0.16689,
+          "ev": -0.0821,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 3,
+          "name": "MY SECRET LIGHT",
+          "odds_ref": 11.0,
+          "odds_live": 11.0,
+          "model_prob": 0.07353,
+          "ev": -0.1912,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 4,
+          "name": "LOLLIPOP DES PINS",
+          "odds_ref": 4.4,
+          "odds_live": 7.2,
+          "model_prob": 0.11651,
+          "ev": -0.1611,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 5,
+          "name": "MY EDEN JAMES",
+          "odds_ref": 10.0,
+          "odds_live": 9.8,
+          "model_prob": 0.0853,
+          "ev": -0.164,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 6,
+          "name": "OVER THE CLOUDS",
+          "odds_ref": 18.0,
+          "odds_live": 18.0,
+          "model_prob": 0.04444,
+          "ev": -0.2001,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 7,
+          "name": "BLANCHE EPINE",
+          "odds_ref": 10.0,
+          "odds_live": 12.0,
+          "model_prob": 0.0694,
+          "ev": -0.1673,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 8,
+          "name": "KEEN APPROACH",
+          "odds_ref": 16.0,
+          "odds_live": 13.0,
+          "model_prob": 0.063,
+          "ev": -0.181,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 9,
+          "name": "AMIRAL D'AUMONT",
+          "odds_ref": 12.0,
+          "odds_live": 10.0,
+          "model_prob": 0.08205,
+          "ev": -0.1795,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 10,
+          "name": "RIGEL",
+          "odds_ref": 7.5,
+          "odds_live": 7.4,
+          "model_prob": 0.11322,
+          "ev": -0.1622,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 11,
+          "name": "RHIPPER",
+          "odds_ref": 24.0,
+          "odds_live": 17.0,
+          "model_prob": 0.04756,
+          "ev": -0.1915,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 12,
+          "name": "BYGOUDINE",
+          "odds_ref": 10.0,
+          "odds_live": 11.0,
+          "model_prob": 0.07362,
+          "ev": -0.1902,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 13,
+          "name": "ELAUNEIL",
+          "odds_ref": 24.0,
+          "odds_live": 24.0,
+          "model_prob": 0.03304,
+          "ev": -0.2071,
+          "pick": false,
+          "finish": null
+        }
+      ]
+    },
+    {
+      "race_id": "R5C3",
+      "hippodrome": "PONT DE VIVAUX",
+      "label": "PRIX GERARD PRUDHON",
+      "start": "2026-12-08T17:37:00Z",
+      "discipline": "ATTELE",
+      "distance": 2650,
+      "n_runners": 14,
+      "status": "open",
+      "runners": [
+        {
+          "num": 1,
+          "name": "HORUS DES CHAMPS",
+          "odds_ref": 33.0,
+          "odds_live": 22.0,
+          "model_prob": 0.03604,
+          "ev": -0.2071,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 2,
+          "name": "KLASSE DE BRUZEAU",
+          "odds_ref": 2.8,
+          "odds_live": 3.6,
+          "model_prob": 0.24407,
+          "ev": -0.1213,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 3,
+          "name": "ICARE DUNGY",
+          "odds_ref": 40.0,
+          "odds_live": 15.0,
+          "model_prob": 0.05643,
+          "ev": -0.1536,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 4,
+          "name": "IGGY FAFA",
+          "odds_ref": 38.0,
+          "odds_live": 35.0,
+          "model_prob": 0.02254,
+          "ev": -0.2111,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 5,
+          "name": "KRACKMANIA",
+          "odds_ref": 13.0,
+          "odds_live": 15.0,
+          "model_prob": 0.05421,
+          "ev": -0.1868,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 6,
+          "name": "KANDIE D'ORCO",
+          "odds_ref": 6.4,
+          "odds_live": 5.8,
+          "model_prob": 0.15155,
+          "ev": -0.121,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 7,
+          "name": "GIRLY VICTORY",
+          "odds_ref": 12.0,
+          "odds_live": 15.0,
+          "model_prob": 0.05287,
+          "ev": -0.207,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 8,
+          "name": "JUMANJI SIBEY",
+          "odds_ref": 14.0,
+          "odds_live": 15.0,
+          "model_prob": 0.05422,
+          "ev": -0.1866,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 9,
+          "name": "JOCONDE TURGOT",
+          "odds_ref": 20.0,
+          "odds_live": 29.0,
+          "model_prob": 0.0275,
+          "ev": -0.2025,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 11,
+          "name": "HEYDAY",
+          "odds_ref": 11.0,
+          "odds_live": 8.7,
+          "model_prob": 0.10192,
+          "ev": -0.1133,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 12,
+          "name": "JAVANAISE TURGOT",
+          "odds_ref": 11.0,
+          "odds_live": 9.5,
+          "model_prob": 0.08999,
+          "ev": -0.1451,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 13,
+          "name": "JOUR DE FETE",
+          "odds_ref": 15.0,
+          "odds_live": 15.0,
+          "model_prob": 0.05564,
+          "ev": -0.1654,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 14,
+          "name": "GOLDEN VISAIS",
+          "odds_ref": 26.0,
+          "odds_live": 29.0,
+          "model_prob": 0.02675,
+          "ev": -0.2241,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 15,
+          "name": "IRON MESLOIS",
+          "odds_ref": 27.0,
+          "odds_live": 29.0,
+          "model_prob": 0.02627,
+          "ev": -0.2381,
+          "pick": false,
+          "finish": null
+        }
+      ]
+    },
+    {
+      "race_id": "R4C5",
+      "hippodrome": "PORNICHET",
+      "label": "PRIX JOBIC SEVERE",
+      "start": "2026-12-08T17:55:00Z",
+      "discipline": "PLAT",
+      "distance": 2400,
+      "n_runners": 13,
+      "status": "open",
+      "runners": [
+        {
+          "num": 1,
+          "name": "BAKHCHISARAY",
+          "odds_ref": 10.0,
+          "odds_live": 13.0,
+          "model_prob": 0.06374,
+          "ev": -0.1713,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 2,
+          "name": "SPRINGBOKS",
+          "odds_ref": 18.0,
+          "odds_live": 19.0,
+          "model_prob": 0.04264,
+          "ev": -0.1899,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 3,
+          "name": "RUE DAGUERRE",
+          "odds_ref": 12.0,
+          "odds_live": 10.0,
+          "model_prob": 0.08583,
+          "ev": -0.1417,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 4,
+          "name": "JOLIEPIERRE",
+          "odds_ref": 12.0,
+          "odds_live": 17.0,
+          "model_prob": 0.04762,
+          "ev": -0.1905,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 5,
+          "name": "COCO LIGHT",
+          "odds_ref": 4.6,
+          "odds_live": 4.7,
+          "model_prob": 0.18625,
+          "ev": -0.1246,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 6,
+          "name": "MAVILLA TROIS",
+          "odds_ref": 18.0,
+          "odds_live": 21.0,
+          "model_prob": 0.03796,
+          "ev": -0.2029,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 7,
+          "name": "DIONYSOS FORLONGE",
+          "odds_ref": 9.9,
+          "odds_live": 8.6,
+          "model_prob": 0.10035,
+          "ev": -0.137,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 8,
+          "name": "LELLA DESJY",
+          "odds_ref": 20.0,
+          "odds_live": 17.0,
+          "model_prob": 0.04944,
+          "ev": -0.1596,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 9,
+          "name": "ALREADY QUEEN",
+          "odds_ref": 10.0,
+          "odds_live": 6.7,
+          "model_prob": 0.12948,
+          "ev": -0.1325,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 10,
+          "name": "AMKAR",
+          "odds_ref": 18.0,
+          "odds_live": 22.0,
+          "model_prob": 0.03505,
+          "ev": -0.229,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 11,
+          "name": "PANAY",
+          "odds_ref": 28.0,
+          "odds_live": 45.0,
+          "model_prob": 0.01629,
+          "ev": -0.2672,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 12,
+          "name": "SUPERCLASS",
+          "odds_ref": 5.4,
+          "odds_live": 5.8,
+          "model_prob": 0.1471,
+          "ev": -0.1468,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 13,
+          "name": "PLUIE D'ARAIZE",
+          "odds_ref": 14.0,
+          "odds_live": 14.0,
+          "model_prob": 0.05826,
+          "ev": -0.1844,
+          "pick": false,
+          "finish": null
+        }
+      ]
+    },
+    {
+      "race_id": "R5C4",
+      "hippodrome": "PONT DE VIVAUX",
+      "label": "PRIX DE LAGREMEUSE",
+      "start": "2026-12-08T18:11:00Z",
+      "discipline": "ATTELE",
+      "distance": 2650,
+      "n_runners": 13,
+      "status": "open",
+      "runners": [
+        {
+          "num": 1,
+          "name": "JOYEUX D'OUXY",
+          "odds_ref": 5.7,
+          "odds_live": 5.7,
+          "model_prob": 0.15184,
+          "ev": -0.1345,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 2,
+          "name": "JERICO BADREC",
+          "odds_ref": 39.0,
+          "odds_live": 31.0,
+          "model_prob": 0.02484,
+          "ev": -0.2299,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 3,
+          "name": "JAZZ LINOIS",
+          "odds_ref": 8.6,
+          "odds_live": 10.0,
+          "model_prob": 0.08462,
+          "ev": -0.1538,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 4,
+          "name": "JASTAR",
+          "odds_ref": 10.0,
+          "odds_live": 13.0,
+          "model_prob": 0.06229,
+          "ev": -0.1902,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 5,
+          "name": "JOYAU DU PASSAGE",
+          "odds_ref": 16.0,
+          "odds_live": 18.0,
+          "model_prob": 0.044,
+          "ev": -0.2081,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 6,
+          "name": "JUST PAT",
+          "odds_ref": 24.0,
+          "odds_live": 24.0,
+          "model_prob": 0.03291,
+          "ev": -0.2102,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 7,
+          "name": "JACEE DULYS",
+          "odds_ref": 3.6,
+          "odds_live": 3.3,
+          "model_prob": 0.27439,
+          "ev": -0.0945,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 8,
+          "name": "IGOR DU PLANTIS",
+          "odds_ref": 34.0,
+          "odds_live": 49.0,
+          "model_prob": 0.01518,
+          "ev": -0.2564,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 9,
+          "name": "JOYEUSE D'ATOUT",
+          "odds_ref": 37.0,
+          "odds_live": 53.0,
+          "model_prob": 0.01384,
+          "ev": -0.2664,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 10,
+          "name": "HACH DES CAPELLES",
+          "odds_ref": 14.0,
+          "odds_live": 13.0,
+          "model_prob": 0.06317,
+          "ev": -0.1788,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 11,
+          "name": "JOLAN BOY",
+          "odds_ref": 9.9,
+          "odds_live": 8.9,
+          "model_prob": 0.09267,
+          "ev": -0.1752,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 12,
+          "name": "HUFALO",
+          "odds_ref": 60.0,
+          "odds_live": 50.0,
+          "model_prob": 0.01529,
+          "ev": -0.2353,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 13,
+          "name": "JASMIN BLEU",
+          "odds_ref": 7.2,
+          "odds_live": 7.0,
+          "model_prob": 0.12496,
+          "ev": -0.1253,
+          "pick": false,
+          "finish": null
+        }
+      ]
+    },
+    {
+      "race_id": "R4C6",
+      "hippodrome": "PORNICHET",
+      "label": "PRIX CLAUDE ROUGET",
+      "start": "2026-12-08T18:27:00Z",
+      "discipline": "PLAT",
+      "distance": 1700,
+      "n_runners": 10,
+      "status": "open",
+      "runners": [
+        {
+          "num": 1,
+          "name": "YES OR NO",
+          "odds_ref": 9.2,
+          "odds_live": 7.9,
+          "model_prob": 0.10736,
+          "ev": -0.1518,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 3,
+          "name": "VILAMOURA",
+          "odds_ref": 12.0,
+          "odds_live": 15.0,
+          "model_prob": 0.05354,
+          "ev": -0.197,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 4,
+          "name": "TALIA FAL",
+          "odds_ref": 17.0,
+          "odds_live": 16.0,
+          "model_prob": 0.05052,
+          "ev": -0.1917,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 5,
+          "name": "ASTRAWAY",
+          "odds_ref": 8.6,
+          "odds_live": 8.5,
+          "model_prob": 0.09835,
+          "ev": -0.164,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 6,
+          "name": "FLORENCIA",
+          "odds_ref": 9.6,
+          "odds_live": 7.8,
+          "model_prob": 0.10734,
+          "ev": -0.1628,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 7,
+          "name": "DAWIYA",
+          "odds_ref": 3.5,
+          "odds_live": 4.1,
+          "model_prob": 0.21316,
+          "ev": -0.126,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 8,
+          "name": "ROMANTIQUE",
+          "odds_ref": 5.2,
+          "odds_live": 4.7,
+          "model_prob": 0.18614,
+          "ev": -0.1251,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 9,
+          "name": "SISMIQUE",
+          "odds_ref": 12.0,
+          "odds_live": 12.0,
+          "model_prob": 0.06844,
+          "ev": -0.1787,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 10,
+          "name": "KEN LIFE",
+          "odds_ref": 35.0,
+          "odds_live": 41.0,
+          "model_prob": 0.01854,
+          "ev": -0.2399,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 11,
+          "name": "VISTA ALEGRE",
+          "odds_ref": 7.9,
+          "odds_live": 8.7,
+          "model_prob": 0.09661,
+          "ev": -0.1595,
+          "pick": false,
+          "finish": null
+        }
+      ]
+    },
+    {
+      "race_id": "R5C5",
+      "hippodrome": "PONT DE VIVAUX",
+      "label": "PRIX DU COLLET REDON",
+      "start": "2026-12-08T18:43:00Z",
+      "discipline": "ATTELE",
+      "distance": 2650,
+      "n_runners": 13,
+      "status": "open",
+      "runners": [
+        {
+          "num": 1,
+          "name": "MAMBO JENILOU",
+          "odds_ref": 5.9,
+          "odds_live": 7.3,
+          "model_prob": 0.11432,
+          "ev": -0.1655,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 2,
+          "name": "MAGIC OHEM",
+          "odds_ref": 17.0,
+          "odds_live": 21.0,
+          "model_prob": 0.03683,
+          "ev": -0.2267,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 3,
+          "name": "MON LUCERNAIS",
+          "odds_ref": 42.0,
+          "odds_live": 19.0,
+          "model_prob": 0.04234,
+          "ev": -0.1954,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 4,
+          "name": "MANECH HIGHLAND",
+          "odds_ref": 38.0,
+          "odds_live": 43.0,
+          "model_prob": 0.01794,
+          "ev": -0.2284,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 5,
+          "name": "MATRIX",
+          "odds_ref": 20.0,
+          "odds_live": 23.0,
+          "model_prob": 0.03336,
+          "ev": -0.2328,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 6,
+          "name": "MISTER DE L'ETOILE",
+          "odds_ref": 6.7,
+          "odds_live": 4.1,
+          "model_prob": 0.21732,
+          "ev": -0.109,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 7,
+          "name": "MAGIC SYSTEM",
+          "odds_ref": 6.1,
+          "odds_live": 8.6,
+          "model_prob": 0.09582,
+          "ev": -0.1759,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 8,
+          "name": "MONTPELLIER",
+          "odds_ref": 11.0,
+          "odds_live": 14.0,
+          "model_prob": 0.0563,
+          "ev": -0.2118,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 9,
+          "name": "MIKTYSON DE VIETTE",
+          "odds_ref": 57.0,
+          "odds_live": 29.0,
+          "model_prob": 0.02717,
+          "ev": -0.2122,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 10,
+          "name": "MAGIC DU SAPTEL",
+          "odds_ref": 15.0,
+          "odds_live": 12.0,
+          "model_prob": 0.0676,
+          "ev": -0.1889,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 11,
+          "name": "MONUMENTAL",
+          "odds_ref": 4.5,
+          "odds_live": 5.5,
+          "model_prob": 0.16173,
+          "ev": -0.1105,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 12,
+          "name": "MAFIOSO DRY",
+          "odds_ref": 13.0,
+          "odds_live": 17.0,
+          "model_prob": 0.04666,
+          "ev": -0.2069,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 13,
+          "name": "MADISON ATALANTE",
+          "odds_ref": 15.0,
+          "odds_live": 10.0,
+          "model_prob": 0.08262,
+          "ev": -0.1738,
+          "pick": false,
+          "finish": null
+        }
+      ]
+    },
+    {
+      "race_id": "R4C7",
+      "hippodrome": "PORNICHET",
+      "label": "PRIX JACQUES FRINOT",
+      "start": "2026-12-08T18:59:00Z",
+      "discipline": "PLAT",
+      "distance": 1700,
+      "n_runners": 14,
+      "status": "open",
+      "runners": [
+        {
+          "num": 1,
+          "name": "LE TRIOMPHANT",
+          "odds_ref": 26.0,
+          "odds_live": 23.0,
+          "model_prob": 0.03513,
+          "ev": -0.1919,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 2,
+          "name": "PINS AND NEEDLE",
+          "odds_ref": 16.0,
+          "odds_live": 17.0,
+          "model_prob": 0.04812,
+          "ev": -0.1819,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 3,
+          "name": "HEILIGENSTEIN",
+          "odds_ref": 10.0,
+          "odds_live": 9.6,
+          "model_prob": 0.08731,
+          "ev": -0.1619,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 4,
+          "name": "JISIR",
+          "odds_ref": 17.0,
+          "odds_live": 14.0,
+          "model_prob": 0.05887,
+          "ev": -0.1758,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 5,
+          "name": "MELEKS",
+          "odds_ref": 7.3,
+          "odds_live": 5.0,
+          "model_prob": 0.17974,
+          "ev": -0.1013,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 6,
+          "name": "ZACHARI",
+          "odds_ref": 4.6,
+          "odds_live": 5.5,
+          "model_prob": 0.15782,
+          "ev": -0.132,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 7,
+          "name": "MAXIMUS",
+          "odds_ref": 19.0,
+          "odds_live": 15.0,
+          "model_prob": 0.05489,
+          "ev": -0.1767,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 8,
+          "name": "KUTAY",
+          "odds_ref": 9.7,
+          "odds_live": 9.0,
+          "model_prob": 0.09412,
+          "ev": -0.1529,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 9,
+          "name": "FRENCH STEWBALL",
+          "odds_ref": 23.0,
+          "odds_live": 31.0,
+          "model_prob": 0.02518,
+          "ev": -0.2194,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 10,
+          "name": "SACRED SONG",
+          "odds_ref": 18.0,
+          "odds_live": 28.0,
+          "model_prob": 0.02778,
+          "ev": -0.2221,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 11,
+          "name": "LENDAS",
+          "odds_ref": 6.1,
+          "odds_live": 8.6,
+          "model_prob": 0.09705,
+          "ev": -0.1654,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 12,
+          "name": "PERSIAN MIRAGE",
+          "odds_ref": 12.0,
+          "odds_live": 14.0,
+          "model_prob": 0.05933,
+          "ev": -0.1694,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 13,
+          "name": "O'LYMPIC GAMES",
+          "odds_ref": 26.0,
+          "odds_live": 19.0,
+          "model_prob": 0.04363,
+          "ev": -0.171,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 14,
+          "name": "VICTRO",
+          "odds_ref": 29.0,
+          "odds_live": 26.0,
+          "model_prob": 0.03102,
+          "ev": -0.1935,
+          "pick": false,
+          "finish": null
+        }
+      ]
+    },
+    {
+      "race_id": "R5C6",
+      "hippodrome": "PONT DE VIVAUX",
+      "label": "PRIX DE PONT DE VIVAUX",
+      "start": "2026-12-08T19:15:00Z",
+      "discipline": "ATTELE",
+      "distance": 2650,
+      "n_runners": 10,
+      "status": "open",
+      "runners": [
+        {
+          "num": 1,
+          "name": "NOUBA DU PREY",
+          "odds_ref": 19.0,
+          "odds_live": 24.0,
+          "model_prob": 0.03119,
+          "ev": -0.2513,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 2,
+          "name": "NUMBER ONE CHOC",
+          "odds_ref": 13.0,
+          "odds_live": 5.9,
+          "model_prob": 0.14582,
+          "ev": -0.1397,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 3,
+          "name": "NICE FLASH SEMILLY",
+          "odds_ref": 18.0,
+          "odds_live": 16.0,
+          "model_prob": 0.05021,
+          "ev": -0.1967,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 4,
+          "name": "NEW YORK YANKEES",
+          "odds_ref": 22.0,
+          "odds_live": 17.0,
+          "model_prob": 0.04766,
+          "ev": -0.1897,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 5,
+          "name": "NOVA DE VISAIS",
+          "odds_ref": 8.1,
+          "odds_live": 7.9,
+          "model_prob": 0.1006,
+          "ev": -0.2052,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 6,
+          "name": "NEW BABY DOLLAR",
+          "odds_ref": 20.0,
+          "odds_live": 13.0,
+          "model_prob": 0.06605,
+          "ev": -0.1414,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 7,
+          "name": "NIGHT FASHION",
+          "odds_ref": 44.0,
+          "odds_live": 26.0,
+          "model_prob": 0.03123,
+          "ev": -0.1879,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 8,
+          "name": "NOVELTY",
+          "odds_ref": 16.0,
+          "odds_live": 19.0,
+          "model_prob": 0.04112,
+          "ev": -0.2187,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 9,
+          "name": "NORMAND VILLETOT",
+          "odds_ref": 1.5,
+          "odds_live": 2.0,
+          "model_prob": 0.4443,
+          "ev": -0.1114,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 10,
+          "name": "NEMO DES BROUETS",
+          "odds_ref": 19.0,
+          "odds_live": 18.0,
+          "model_prob": 0.04181,
+          "ev": -0.2474,
+          "pick": false,
+          "finish": null
+        }
+      ]
+    },
+    {
+      "race_id": "R4C8",
+      "hippodrome": "PORNICHET",
+      "label": "PRIX FINALE DU CHALLENGE APGO",
+      "start": "2026-12-08T19:31:00Z",
+      "discipline": "PLAT",
+      "distance": 2400,
+      "n_runners": 9,
+      "status": "open",
+      "runners": [
+        {
+          "num": 1,
+          "name": "LE SAGE",
+          "odds_ref": 7.6,
+          "odds_live": 8.7,
+          "model_prob": 0.09325,
+          "ev": -0.1887,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 2,
+          "name": "NEPALAIS",
+          "odds_ref": 2.6,
+          "odds_live": 2.6,
+          "model_prob": 0.33695,
+          "ev": -0.1239,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 3,
+          "name": "DEVIL IN THE SKY",
+          "odds_ref": 25.0,
+          "odds_live": 14.0,
+          "model_prob": 0.05895,
+          "ev": -0.1747,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 4,
+          "name": "BLACK SAXON",
+          "odds_ref": 6.2,
+          "odds_live": 7.7,
+          "model_prob": 0.10737,
+          "ev": -0.1732,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 5,
+          "name": "I GOT RHYTHM",
+          "odds_ref": 23.0,
+          "odds_live": 9.9,
+          "model_prob": 0.08491,
+          "ev": -0.1594,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 6,
+          "name": "ALWAYS WELCOME",
+          "odds_ref": 4.6,
+          "odds_live": 5.2,
+          "model_prob": 0.16586,
+          "ev": -0.1375,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 7,
+          "name": "SERGENT DU PIN",
+          "odds_ref": 48.0,
+          "odds_live": 29.0,
+          "model_prob": 0.02797,
+          "ev": -0.1889,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 8,
+          "name": "IRISH MAXIMUS",
+          "odds_ref": 26.0,
+          "odds_live": 18.0,
+          "model_prob": 0.04337,
+          "ev": -0.2193,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 9,
+          "name": "LORCAN",
+          "odds_ref": 6.9,
+          "odds_live": 10.0,
+          "model_prob": 0.08136,
+          "ev": -0.1864,
+          "pick": false,
+          "finish": null
+        }
+      ]
+    },
+    {
+      "race_id": "R5C7",
+      "hippodrome": "PONT DE VIVAUX",
+      "label": "PRIX DE PETIT MEJEAN",
+      "start": "2026-12-08T19:47:00Z",
+      "discipline": "ATTELE",
+      "distance": 2650,
+      "n_runners": 13,
+      "status": "open",
+      "runners": [
+        {
+          "num": 1,
+          "name": "KOCKTAIL",
+          "odds_ref": 5.3,
+          "odds_live": 5.3,
+          "model_prob": 0.16212,
+          "ev": -0.1408,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 2,
+          "name": "KHEOPS D'AVA",
+          "odds_ref": 9.5,
+          "odds_live": 11.0,
+          "model_prob": 0.07299,
+          "ev": -0.1971,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 3,
+          "name": "KILL BILL MARGOT",
+          "odds_ref": 21.0,
+          "odds_live": 22.0,
+          "model_prob": 0.03558,
+          "ev": -0.2173,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 4,
+          "name": "KYOTO DES DURIEZ",
+          "odds_ref": 9.6,
+          "odds_live": 11.0,
+          "model_prob": 0.07426,
+          "ev": -0.1832,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 5,
+          "name": "KATY DU CHERISAY",
+          "odds_ref": 11.0,
+          "odds_live": 7.4,
+          "model_prob": 0.11403,
+          "ev": -0.1562,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 6,
+          "name": "KALINE DU PONCHET",
+          "odds_ref": 18.0,
+          "odds_live": 19.0,
+          "model_prob": 0.04068,
+          "ev": -0.2271,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 7,
+          "name": "KILT DU RADON",
+          "odds_ref": 8.9,
+          "odds_live": 14.0,
+          "model_prob": 0.05795,
+          "ev": -0.1887,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 8,
+          "name": "KING DE BASSIERE",
+          "odds_ref": 16.0,
+          "odds_live": 20.0,
+          "model_prob": 0.03952,
+          "ev": -0.2096,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 9,
+          "name": "KABYLIE DES EDEL",
+          "odds_ref": 16.0,
+          "odds_live": 12.0,
+          "model_prob": 0.06843,
+          "ev": -0.1788,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 10,
+          "name": "KALISKO",
+          "odds_ref": 5.2,
+          "odds_live": 6.5,
+          "model_prob": 0.13615,
+          "ev": -0.115,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 11,
+          "name": "KITKO TEJY",
+          "odds_ref": 34.0,
+          "odds_live": 34.0,
+          "model_prob": 0.02246,
+          "ev": -0.2363,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 12,
+          "name": "KANTISSIME WINNER",
+          "odds_ref": 9.9,
+          "odds_live": 5.8,
+          "model_prob": 0.15841,
+          "ev": -0.0812,
+          "pick": false,
+          "finish": null
+        },
+        {
+          "num": 13,
+          "name": "KHALEESI SMART",
+          "odds_ref": 39.0,
+          "odds_live": 43.0,
+          "model_prob": 0.01741,
+          "ev": -0.2513,
+          "pick": false,
+          "finish": null
+        }
+      ]
+    }
+  ],
+  "backtest": {
+    "period": "2026-11-08 → 2026-12-07",
+    "full_period": "2026-10-29 → 2026-12-07",
+    "n_races": 1259,
+    "n_races_total": 1655,
+    "avg_takeout": 0.1555,
+    "n_bets": 0,
+    "roi": 0.0,
+    "hit_rate": 0.0,
+    "avg_odds": 0.0,
+    "max_drawdown": 0.0,
+    "z_score": 0.0,
+    "min_edge": 0.08,
+    "metrics": {
+      "model": {
+        "n_races": 1259,
+        "log_loss": 1.98918,
+        "brier": 0.81931
+      },
+      "market": {
+        "n_races": 1259,
+        "log_loss": 1.98896,
+        "brier": 0.81845
+      }
+    },
+    "params": {
+      "alpha": 1.0634,
+      "beta": 0.03734,
+      "gamma": 0.37992
+    },
+    "sensitivity": [
+      {
+        "min_edge": 0.03,
+        "n_bets": 1,
+        "profit": 2.6,
+        "roi": 2.6,
+        "hit_rate": 1.0,
+        "avg_odds": 3.6,
+        "max_drawdown": 0.0,
+        "z_score": 1.6
+      },
+      {
+        "min_edge": 0.05,
+        "n_bets": 0,
+        "profit": 0.0,
+        "roi": 0.0,
+        "hit_rate": 0.0,
+        "avg_odds": 0.0,
+        "max_drawdown": 0.0,
+        "z_score": 0.0
+      },
+      {
+        "min_edge": 0.08,
+        "n_bets": 0,
+        "profit": 0.0,
+        "roi": 0.0,
+        "hit_rate": 0.0,
+        "avg_odds": 0.0,
+        "max_drawdown": 0.0,
+        "z_score": 0.0
+      },
+      {
+        "min_edge": 0.12,
+        "n_bets": 0,
+        "profit": 0.0,
+        "roi": 0.0,
+        "hit_rate": 0.0,
+        "avg_odds": 0.0,
+        "max_drawdown": 0.0,
+        "z_score": 0.0
+      },
+      {
+        "min_edge": 0.18,
+        "n_bets": 0,
+        "profit": 0.0,
+        "roi": 0.0,
+        "hit_rate": 0.0,
+        "avg_odds": 0.0,
+        "max_drawdown": 0.0,
+        "z_score": 0.0
+      }
+    ],
+    "by_odds_bucket": [
+      {
+        "bucket": "1-3",
+        "n": 619,
+        "roi": -0.2049,
+        "win_rate": 0.353,
+        "implied": 0.3751
+      },
+      {
+        "bucket": "3-6",
+        "n": 2119,
+        "roi": -0.0803,
+        "win_rate": 0.215,
+        "implied": 0.198
+      },
+      {
+        "bucket": "6-12",
+        "n": 3189,
+        "roi": -0.1647,
+        "win_rate": 0.1021,
+        "implied": 0.1026
+      },
+      {
+        "bucket": "12-25",
+        "n": 3543,
+        "roi": -0.1355,
+        "win_rate": 0.0532,
+        "implied": 0.0518
+      },
+      {
+        "bucket": "25+",
+        "n": 5645,
+        "roi": -0.3979,
+        "win_rate": 0.0126,
+        "implied": 0.0171
+      }
+    ],
+    "verdict": "Constat sans appel sur 1259 courses PMU réelles : seulement 0 partant(s) dépassent +8 % d'EV face au prélèvement mutuel de 15.6% (log-loss modèle 1.9892 vs marché 1.9890). Les cotes PMU reflètent déjà l'essentiel de l'information publique : aucune tranche de cote n'est rentable mécaniquement (les gros outsiders ≥25/1 affichent -39.8% de ROI). Module maintenu à titre d'observatoire : concentrez votre bankroll sur les paris sportifs à cote fixe."
+  }
+}

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>EdgeFR — Value Betting France (ANJ &amp; PMU)</title>
+  <meta name="description" content="Radar de value bets pour bookmakers agréés ANJ (Winamax, Betclic, Unibet, PMU, NetBet) avec dévig Pinnacle, suivi CLV, mise Kelly et analyse hippique PMU." />
+  <meta name="theme-color" content="#0B0D12" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <!-- Barre supérieure permanente -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="./icon.svg" alt="" class="brand-logo" width="28" height="28" />
+        <div class="brand-text">
+          <span class="brand-name">Edge<span class="brand-accent">FR</span></span>
+          <span class="brand-sub">ANJ · Sharp vs Soft</span>
+        </div>
+        <span id="demo-badge" class="badge badge-amber hidden" title="Données synthétiques de démonstration (aucune clé API active)">DÉMO</span>
+      </div>
+
+      <nav class="tabs-desktop" role="tablist" aria-label="Navigation principale">
+        <button class="tab-btn" role="tab" data-tab="value-bets" id="tab-value-bets" aria-controls="panel-value-bets" aria-selected="true">
+          <span>Value bets</span>
+          <span class="tab-count" id="count-value-bets">0</span>
+        </button>
+        <button class="tab-btn" role="tab" data-tab="hippique" id="tab-hippique" aria-controls="panel-hippique" aria-selected="false">
+          <span>Hippique</span>
+          <span class="tab-dot-exp" title="Module expérimental">EXP</span>
+        </button>
+        <button class="tab-btn" role="tab" data-tab="performance" id="tab-performance" aria-controls="panel-performance" aria-selected="false">
+          <span>Performance</span>
+        </button>
+        <button class="tab-btn" role="tab" data-tab="journal" id="tab-journal" aria-controls="panel-journal" aria-selected="false">
+          <span>Mon journal</span>
+          <span class="tab-count muted" id="count-journal">0</span>
+        </button>
+        <button class="tab-btn" role="tab" data-tab="methode" id="tab-methode" aria-controls="panel-methode" aria-selected="false">
+          <span>Méthode</span>
+        </button>
+        <button class="tab-btn" role="tab" data-tab="reglages" id="tab-reglages" aria-controls="panel-reglages" aria-selected="false">
+          <span>Réglages</span>
+        </button>
+      </nav>
+
+      <div class="status-cluster">
+        <div class="status-pill" id="freshness-pill" title="Fraîcheur du dernier scan">
+          <span class="pulse-dot" id="freshness-dot"></span>
+          <span id="freshness-text">Chargement…</span>
+        </div>
+        <div class="quota-pill hidden-sm" id="quota-pill" title="Quota mensuel The Odds API restant">
+          <span class="quota-label">API</span>
+          <span class="mono" id="quota-text">—</span>
+        </div>
+        <button class="icon-btn" id="btn-refresh" title="Actualiser maintenant (R)" aria-label="Actualiser les données">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-theme" title="Basculer thème clair/sombre" aria-label="Changer le thème">
+          <svg id="theme-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Zone principale (chaque onglet = un panneau net, sans défilement infini) -->
+  <main class="shell">
+    <!-- 1. VALUE BETS -->
+    <section id="panel-value-bets" class="panel active" role="tabpanel" aria-labelledby="tab-value-bets">
+      <div class="kpi-strip" id="vb-kpis"></div>
+
+      <div class="toolbar">
+        <div class="filter-group" id="filter-sports" aria-label="Filtrer par sport"></div>
+        <div class="filter-sep"></div>
+        <div class="filter-group" id="filter-books" aria-label="Filtrer par bookmaker"></div>
+        <div class="filter-right">
+          <label class="select-wrap" title="Espérance minimale">
+            <span>EV</span>
+            <select id="filter-min-ev">
+              <option value="0.02">≥ 2 %</option>
+              <option value="0.03">≥ 3 %</option>
+              <option value="0.05">≥ 5 %</option>
+              <option value="0.08">≥ 8 %</option>
+            </select>
+          </label>
+          <label class="select-wrap" title="Grade de confiance">
+            <span>Grade</span>
+            <select id="filter-grade">
+              <option value="ALL">Tous</option>
+              <option value="A">A seul</option>
+              <option value="AB">A &amp; B</option>
+            </select>
+          </label>
+          <label class="select-wrap" title="Ordre de tri">
+            <span>Tri</span>
+            <select id="filter-sort">
+              <option value="score">Score</option>
+              <option value="ev">EV ↓</option>
+              <option value="time">Départ ↑</option>
+              <option value="odds">Cote ↑</option>
+            </select>
+          </label>
+          <label class="toggle-chip" title="Masquer les cotes aberrantes potentiellement périmées">
+            <input type="checkbox" id="filter-hide-suspects" checked />
+            <span>Masquer suspects</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <div class="vb-head" aria-hidden="true">
+          <span>Match &amp; Départ</span>
+          <span>Sélection</span>
+          <span>Bookmaker</span>
+          <span class="num">Cote / Juste</span>
+          <span class="num">EV</span>
+          <span class="num">Mise Kelly</span>
+          <span class="num">Actions</span>
+        </div>
+        <div id="vb-list" class="vb-list"></div>
+      </div>
+    </section>
+
+    <!-- 2. HIPPIQUE -->
+    <section id="panel-hippique" class="panel" role="tabpanel" aria-labelledby="tab-hippique" hidden>
+      <div id="turf-root"></div>
+    </section>
+
+    <!-- 3. PERFORMANCE -->
+    <section id="panel-performance" class="panel" role="tabpanel" aria-labelledby="tab-performance" hidden>
+      <div id="perf-root"></div>
+    </section>
+
+    <!-- 4. MON JOURNAL -->
+    <section id="panel-journal" class="panel" role="tabpanel" aria-labelledby="tab-journal" hidden>
+      <div id="journal-root"></div>
+    </section>
+
+    <!-- 5. MÉTHODE -->
+    <section id="panel-methode" class="panel" role="tabpanel" aria-labelledby="tab-methode" hidden>
+      <div id="method-root"></div>
+    </section>
+
+    <!-- 6. RÉGLAGES -->
+    <section id="panel-reglages" class="panel" role="tabpanel" aria-labelledby="tab-reglages" hidden>
+      <div id="settings-root"></div>
+    </section>
+  </main>
+
+  <!-- Navigation mobile fixe en bas -->
+  <nav class="tabs-mobile" role="tablist" aria-label="Navigation mobile">
+    <button class="mtab" data-tab="value-bets" aria-selected="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+      <span>Value</span>
+    </button>
+    <button class="mtab" data-tab="hippique" aria-selected="false">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l4-8 4 4 4-6 6 10H3z"/></svg>
+      <span>Turf</span>
+    </button>
+    <button class="mtab" data-tab="performance" aria-selected="false">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-7"/></svg>
+      <span>Perf</span>
+    </button>
+    <button class="mtab" data-tab="journal" aria-selected="false">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+      <span>Journal</span>
+    </button>
+    <button class="mtab" data-tab="methode" aria-selected="false">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+      <span>Méthode</span>
+    </button>
+    <button class="mtab" data-tab="reglages" aria-selected="false">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Réglages</span>
+    </button>
+  </nav>
+
+  <!-- Drawer latéral de détail d'une opportunité -->
+  <div id="drawer-backdrop" class="backdrop hidden" aria-hidden="true"></div>
+  <aside id="detail-drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-label="Détail de l'opportunité">
+    <div class="drawer-head">
+      <div id="drawer-title-wrap"></div>
+      <button class="icon-btn" id="drawer-close" aria-label="Fermer">✕</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <!-- Modal léger d'enregistrement dans le journal -->
+  <div id="modal-backdrop" class="backdrop hidden" aria-hidden="true"></div>
+  <div id="bet-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Enregistrer un pari">
+    <div class="modal-head">
+      <h3 id="modal-title">Enregistrer dans mon journal</h3>
+      <button class="icon-btn" id="modal-close" aria-label="Fermer">✕</button>
+    </div>
+    <form id="bet-form" class="modal-body">
+      <input type="hidden" id="bf-id" />
+      <div class="form-grid">
+        <label class="field span-2">
+          <span>Match / Course</span>
+          <input type="text" id="bf-event" required placeholder="PSG – Lyon" />
+        </label>
+        <label class="field span-2">
+          <span>Sélection &amp; marché</span>
+          <input type="text" id="bf-selection" required placeholder="PSG gagne (1N2)" />
+        </label>
+        <label class="field">
+          <span>Bookmaker</span>
+          <select id="bf-book">
+            <option value="Winamax">Winamax</option>
+            <option value="Betclic">Betclic</option>
+            <option value="Unibet">Unibet</option>
+            <option value="PMU Sport">PMU Sport</option>
+            <option value="NetBet">NetBet</option>
+            <option value="PMU Turf">PMU Turf</option>
+            <option value="Autre ANJ">Autre ANJ</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Sport</span>
+          <input type="text" id="bf-sport" value="Football" />
+        </label>
+        <label class="field">
+          <span>Cote jouée</span>
+          <input type="number" id="bf-odds" step="0.01" min="1.01" required />
+        </label>
+        <label class="field">
+          <span>Mise (€)</span>
+          <input type="number" id="bf-stake" step="0.5" min="0.5" required />
+        </label>
+        <label class="field">
+          <span>Cote juste estimée</span>
+          <input type="number" id="bf-fair" step="0.01" min="1.01" placeholder="Optionnel" />
+        </label>
+        <label class="field">
+          <span>Statut</span>
+          <select id="bf-status">
+            <option value="pending">En attente</option>
+            <option value="won">Gagné</option>
+            <option value="lost">Perdu</option>
+            <option value="void">Remboursé</option>
+          </select>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="bf-cancel">Annuler</button>
+        <button type="submit" class="btn btn-primary">Enregistrer le pari</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Toast discret -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+# ValueBet FR — Configuration de la stratégie et des collectes
+# Les secrets (ODDS_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, DISCORD_WEBHOOK_URL, NTFY_TOPIC)
+# ne vont JAMAIS dans ce fichier : définissez-les en variables d'environnement ou secrets GitHub.
+
+scan_interval_min = 15.0
+
+[strategy]
+# Espérance minimale (0.02 = +2 %) pour afficher une opportunité sur le site.
+min_ev = 0.02
+# Au-delà de 25 % d'EV : signalé comme « suspect » (cote périmée, erreur de flux, pas d'alerte).
+max_ev = 0.25
+# Plage de cotes décimales ciblées (les grosses cotes > 8 ont une variance extrême et sont très filtrées par les books).
+min_odds = 1.30
+max_odds = 8.00
+# Méthode de dévig principale : "power" | "shin" | "multiplicative" | "additive"
+devig = "power"
+require_robust = false
+# Marge maximale acceptée sur le bookmaker de référence (au-delà, la « cote juste » est trop incertaine).
+max_ref_margin = 0.07
+max_ref_age_min = 30.0
+max_target_age_min = 30.0
+min_minutes_before_start = 2.0
+max_hours_ahead = 72.0
+# Bookmakers « sharp » servant à estimer la vraie probabilité (non joués en France).
+reference_books = ["pinnacle", "betfair_ex_eu"]
+reference_weights = { pinnacle = 1.0, betfair_ex_eu = 0.5 }
+# Bookmakers agréés ANJ jouables en France et couverts par The Odds API.
+target_books = ["winamax_fr", "betclic_fr", "unibet_fr", "pmu_fr", "netbet_fr"]
+# Seuil d'EV relevé si seul un sharp secondaire (ex. Betfair sans Pinnacle) est disponible.
+secondary_ref_min_ev = 0.035
+
+[staking]
+bankroll = 1000.0
+# 1/4 Kelly : ~75 % de la croissance théorique pour une fraction de la volatilité.
+kelly_fraction = 0.25
+# Plafond strict par pari : jamais plus de 2 % de la bankroll.
+max_stake_pct = 0.02
+min_stake = 1.0
+# Arrondi discret (0,50 € ou 1 €) pour éviter les mises suspectes aux yeux des bookmakers.
+round_to = 0.5
+
+[api]
+base_url = "https://api.the-odds-api.com"
+# Un seul marché par défaut ("h2h") pour optimiser le quota gratuit (500 crédits/mois).
+# Avec une offre payante, ajoutez "totals", "spreads".
+markets = ["h2h"]
+monthly_quota = 500
+quota_reset_day = 1
+reserve_pct = 0.05
+timeout_s = 20.0
+max_sports_per_run = 10
+sports = [
+    "soccer_france_ligue_one",
+    "soccer_france_ligue_two",
+    "soccer_epl",
+    "soccer_spain_la_liga",
+    "soccer_italy_serie_a",
+    "soccer_germany_bundesliga",
+    "soccer_uefa_champs_league",
+    "soccer_uefa_europa_league",
+    "basketball_nba",
+    "basketball_euroleague",
+    "tennis_atp_*",
+    "tennis_wta_*",
+    "icehockey_nhl",
+    "rugbyunion_*",
+]
+
+[alerts]
+enabled = true
+# Alertes push réservées aux meilleures opportunités (≥ +3 %, grades A et B).
+min_ev = 0.03
+grades = ["A", "B"]
+books = []
+reping_ev_delta = 0.02
+max_per_run = 15
+
+[paths]
+state_dir = "state"
+web_data_dir = "web/data"

@@ -1,0 +1,121 @@
+{
+  "period": "2026-11-08 → 2026-12-07",
+  "full_period": "2026-10-29 → 2026-12-07",
+  "n_races": 1259,
+  "n_races_total": 1655,
+  "avg_takeout": 0.1555,
+  "n_bets": 0,
+  "roi": 0.0,
+  "hit_rate": 0.0,
+  "avg_odds": 0.0,
+  "max_drawdown": 0.0,
+  "z_score": 0.0,
+  "min_edge": 0.08,
+  "metrics": {
+    "model": {
+      "n_races": 1259,
+      "log_loss": 1.98918,
+      "brier": 0.81931
+    },
+    "market": {
+      "n_races": 1259,
+      "log_loss": 1.98896,
+      "brier": 0.81845
+    }
+  },
+  "params": {
+    "alpha": 1.0634,
+    "beta": 0.03734,
+    "gamma": 0.37992
+  },
+  "sensitivity": [
+    {
+      "min_edge": 0.03,
+      "n_bets": 1,
+      "profit": 2.6,
+      "roi": 2.6,
+      "hit_rate": 1.0,
+      "avg_odds": 3.6,
+      "max_drawdown": 0.0,
+      "z_score": 1.6
+    },
+    {
+      "min_edge": 0.05,
+      "n_bets": 0,
+      "profit": 0.0,
+      "roi": 0.0,
+      "hit_rate": 0.0,
+      "avg_odds": 0.0,
+      "max_drawdown": 0.0,
+      "z_score": 0.0
+    },
+    {
+      "min_edge": 0.08,
+      "n_bets": 0,
+      "profit": 0.0,
+      "roi": 0.0,
+      "hit_rate": 0.0,
+      "avg_odds": 0.0,
+      "max_drawdown": 0.0,
+      "z_score": 0.0
+    },
+    {
+      "min_edge": 0.12,
+      "n_bets": 0,
+      "profit": 0.0,
+      "roi": 0.0,
+      "hit_rate": 0.0,
+      "avg_odds": 0.0,
+      "max_drawdown": 0.0,
+      "z_score": 0.0
+    },
+    {
+      "min_edge": 0.18,
+      "n_bets": 0,
+      "profit": 0.0,
+      "roi": 0.0,
+      "hit_rate": 0.0,
+      "avg_odds": 0.0,
+      "max_drawdown": 0.0,
+      "z_score": 0.0
+    }
+  ],
+  "by_odds_bucket": [
+    {
+      "bucket": "1-3",
+      "n": 619,
+      "roi": -0.2049,
+      "win_rate": 0.353,
+      "implied": 0.3751
+    },
+    {
+      "bucket": "3-6",
+      "n": 2119,
+      "roi": -0.0803,
+      "win_rate": 0.215,
+      "implied": 0.198
+    },
+    {
+      "bucket": "6-12",
+      "n": 3189,
+      "roi": -0.1647,
+      "win_rate": 0.1021,
+      "implied": 0.1026
+    },
+    {
+      "bucket": "12-25",
+      "n": 3543,
+      "roi": -0.1355,
+      "win_rate": 0.0532,
+      "implied": 0.0518
+    },
+    {
+      "bucket": "25+",
+      "n": 5645,
+      "roi": -0.3979,
+      "win_rate": 0.0126,
+      "implied": 0.0171
+    }
+  ],
+  "verdict": "Constat sans appel sur 1259 courses PMU réelles : seulement 0 partant(s) dépassent +8 % d'EV face au prélèvement mutuel de 15.6% (log-loss modèle 1.9892 vs marché 1.9890). Les cotes PMU reflètent déjà l'essentiel de l'information publique : aucune tranche de cote n'est rentable mécaniquement (les gros outsiders ≥25/1 affichent -39.8% de ROI). Module maintenu à titre d'observatoire : concentrez votre bankroll sur les paris sportifs à cote fixe."
+}

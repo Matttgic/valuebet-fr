@@ -1,0 +1,613 @@
+{
+ "opps_cache": {
+  "basketball_nba": {
+   "scanned_at": "2026-12-08T15:46:02Z",
+   "opps": [
+    {
+     "id": "8b6176fcf898",
+     "sport_key": "basketball_nba",
+     "sport_title": "NBA",
+     "sport_group": "Basket",
+     "event_id": "demo0016",
+     "home": "Boston Celtics",
+     "away": "Denver Nuggets",
+     "commence_time": "2026-12-08T18:44:00Z",
+     "market": "h2h",
+     "market_label": "Vainqueur",
+     "selection": "Boston Celtics",
+     "selection_label": "Boston Celtics gagne",
+     "point": null,
+     "bookmaker": "winamax_fr",
+     "bookmaker_title": "Winamax",
+     "bookmaker_url": "https://www.winamax.fr/paris-sportifs",
+     "odds": 1.79,
+     "fair_prob": 0.58716,
+     "fair_odds": 1.703,
+     "ev": 0.05102,
+     "robust": true,
+     "ev_by_method": {
+      "multiplicative": 0.04651,
+      "additive": 0.04957,
+      "power": 0.05102,
+      "shin": 0.04957
+     },
+     "kelly": 0.01615,
+     "stake": 16.0,
+     "grade": "A",
+     "score": 71,
+     "suspect": false,
+     "flags": [
+      "near_kickoff",
+      "best_price"
+     ],
+     "reference": {
+      "books": [
+       "pinnacle",
+       "betfair_ex_eu"
+      ],
+      "odds": {
+       "Boston Celtics": 1.67,
+       "Denver Nuggets": 2.37
+      },
+      "margin": 0.02074,
+      "method": "power",
+      "age_s": 52
+     },
+     "other_books": [
+      {
+       "book": "betclic_fr",
+       "title": "Betclic",
+       "odds": 1.66
+      },
+      {
+       "book": "pmu_fr",
+       "title": "PMU Sport",
+       "odds": 1.62
+      },
+      {
+       "book": "unibet_fr",
+       "title": "Unibet",
+       "odds": 1.58
+      },
+      {
+       "book": "netbet_fr",
+       "title": "NetBet",
+       "odds": 1.55
+      }
+     ],
+     "first_seen": "2026-12-08T15:46:02Z",
+     "odds_updated_at": "2026-12-08T15:45:10Z"
+    }
+   ]
+  },
+  "icehockey_nhl": {
+   "scanned_at": "2026-12-08T15:46:02Z",
+   "opps": [
+    {
+     "id": "675db725aeae",
+     "sport_key": "icehockey_nhl",
+     "sport_title": "NHL",
+     "sport_group": "Hockey",
+     "event_id": "demo0023",
+     "home": "Montréal Canadiens",
+     "away": "Toronto Maple Leafs",
+     "commence_time": "2026-12-08T17:25:00Z",
+     "market": "h2h",
+     "market_label": "Vainqueur",
+     "selection": "Montréal Canadiens",
+     "selection_label": "Montréal Canadiens gagne",
+     "point": null,
+     "bookmaker": "winamax_fr",
+     "bookmaker_title": "Winamax",
+     "bookmaker_url": "https://www.winamax.fr/paris-sportifs",
+     "odds": 2.07,
+     "fair_prob": 0.72675,
+     "fair_odds": 1.376,
+     "ev": 0.50438,
+     "robust": true,
+     "ev_by_method": {
+      "multiplicative": 0.48954,
+      "additive": 0.49946,
+      "power": 0.50438,
+      "shin": 0.49946
+     },
+     "kelly": 0.0,
+     "stake": 0.0,
+     "grade": "A",
+     "score": 0,
+     "suspect": true,
+     "flags": [
+      "near_kickoff",
+      "best_price",
+      "outlier"
+     ],
+     "reference": {
+      "books": [
+       "pinnacle",
+       "betfair_ex_eu"
+      ],
+      "odds": {
+       "Montréal Canadiens": 1.36,
+       "Toronto Maple Leafs": 3.48
+      },
+      "margin": 0.02265,
+      "method": "power",
+      "age_s": 113
+     },
+     "other_books": [
+      {
+       "book": "netbet_fr",
+       "title": "NetBet",
+       "odds": 1.32
+      },
+      {
+       "book": "unibet_fr",
+       "title": "Unibet",
+       "odds": 1.31
+      },
+      {
+       "book": "betclic_fr",
+       "title": "Betclic",
+       "odds": 1.26
+      }
+     ],
+     "first_seen": "2026-12-08T15:46:02Z",
+     "odds_updated_at": "2026-12-08T15:44:09Z"
+    }
+   ]
+  },
+  "rugbyunion_france_top14": {
+   "scanned_at": "2026-12-08T15:46:02Z",
+   "opps": [
+    {
+     "id": "4453e9f4227e",
+     "sport_key": "rugbyunion_france_top14",
+     "sport_title": "Top 14",
+     "sport_group": "Rugby",
+     "event_id": "demo0021",
+     "home": "Stade Toulousain",
+     "away": "Stade Rochelais",
+     "commence_time": "2026-12-09T14:27:00Z",
+     "market": "h2h",
+     "market_label": "Vainqueur",
+     "selection": "Stade Rochelais",
+     "selection_label": "Stade Rochelais gagne",
+     "point": null,
+     "bookmaker": "netbet_fr",
+     "bookmaker_title": "NetBet",
+     "bookmaker_url": "https://www.netbet.fr/",
+     "odds": 1.44,
+     "fair_prob": 0.77206,
+     "fair_odds": 1.295,
+     "ev": 0.11176,
+     "robust": true,
+     "ev_by_method": {
+      "multiplicative": 0.0974,
+      "additive": 0.10689,
+      "power": 0.11176,
+      "shin": 0.10689
+     },
+     "kelly": 0.02,
+     "stake": 20.0,
+     "grade": "A",
+     "score": 85,
+     "suspect": false,
+     "flags": [
+      "best_price"
+     ],
+     "reference": {
+      "books": [
+       "pinnacle"
+      ],
+      "odds": {
+       "Stade Rochelais": 1.28,
+       "Stade Toulousain": 4.1
+      },
+      "margin": 0.02515,
+      "method": "power",
+      "age_s": 82
+     },
+     "other_books": [
+      {
+       "book": "betclic_fr",
+       "title": "Betclic",
+       "odds": 1.2
+      },
+      {
+       "book": "winamax_fr",
+       "title": "Winamax",
+       "odds": 1.17
+      },
+      {
+       "book": "unibet_fr",
+       "title": "Unibet",
+       "odds": 1.15
+      },
+      {
+       "book": "pmu_fr",
+       "title": "PMU Sport",
+       "odds": 1.14
+      }
+     ],
+     "first_seen": "2026-12-08T15:46:02Z",
+     "odds_updated_at": "2026-12-08T15:44:40Z"
+    },
+    {
+     "id": "cbef7d37ebf4",
+     "sport_key": "rugbyunion_france_top14",
+     "sport_title": "Top 14",
+     "sport_group": "Rugby",
+     "event_id": "demo0022",
+     "home": "Racing 92",
+     "away": "Toulon",
+     "commence_time": "2026-12-09T17:21:00Z",
+     "market": "h2h",
+     "market_label": "Vainqueur",
+     "selection": "Toulon",
+     "selection_label": "Toulon gagne",
+     "point": null,
+     "bookmaker": "netbet_fr",
+     "bookmaker_title": "NetBet",
+     "bookmaker_url": "https://www.netbet.fr/",
+     "odds": 1.72,
+     "fair_prob": 0.59982,
+     "fair_odds": 1.667,
+     "ev": 0.0317,
+     "robust": true,
+     "ev_by_method": {
+      "multiplicative": 0.02432,
+      "additive": 0.02927,
+      "power": 0.0317,
+      "shin": 0.02927
+     },
+     "kelly": 0.01101,
+     "stake": 11.0,
+     "grade": "A",
+     "score": 51,
+     "suspect": false,
+     "flags": [
+      "best_price"
+     ],
+     "reference": {
+      "books": [
+       "pinnacle"
+      ],
+      "odds": {
+       "Racing 92": 2.4,
+       "Toulon": 1.63
+      },
+      "margin": 0.03016,
+      "method": "power",
+      "age_s": 85
+     },
+     "other_books": [
+      {
+       "book": "unibet_fr",
+       "title": "Unibet",
+       "odds": 1.63
+      },
+      {
+       "book": "pmu_fr",
+       "title": "PMU Sport",
+       "odds": 1.59
+      },
+      {
+       "book": "betclic_fr",
+       "title": "Betclic",
+       "odds": 1.57
+      },
+      {
+       "book": "winamax_fr",
+       "title": "Winamax",
+       "odds": 1.51
+      }
+     ],
+     "first_seen": "2026-12-08T15:46:02Z",
+     "odds_updated_at": "2026-12-08T15:44:37Z"
+    }
+   ]
+  },
+  "soccer_epl": {
+   "scanned_at": "2026-12-08T15:46:02Z",
+   "opps": [
+    {
+     "id": "30d441595fd9",
+     "sport_key": "soccer_epl",
+     "sport_title": "Premier League",
+     "sport_group": "Football",
+     "event_id": "demo0007",
+     "home": "Arsenal",
+     "away": "Chelsea",
+     "commence_time": "2026-12-10T09:33:00Z",
+     "market": "h2h",
+     "market_label": "1N2",
+     "selection": "Arsenal",
+     "selection_label": "Arsenal gagne",
+     "point": null,
+     "bookmaker": "pmu_fr",
+     "bookmaker_title": "PMU Sport",
+     "bookmaker_url": "https://paris-sportifs.pmu.fr/",
+     "odds": 2.31,
+     "fair_prob": 0.45917,
+     "fair_odds": 2.178,
+     "ev": 0.06067,
+     "robust": true,
+     "ev_by_method": {
+      "multiplicative": 0.05384,
+      "additive": 0.06073,
+      "power": 0.06067,
+      "shin": 0.05899
+     },
+     "kelly": 0.01158,
+     "stake": 11.5,
+     "grade": "A",
+     "score": 65,
+     "suspect": false,
+     "flags": [
+      "best_price"
+     ],
+     "reference": {
+      "books": [
+       "pinnacle"
+      ],
+      "odds": {
+       "Arsenal": 2.14,
+       "Chelsea": 3.47,
+       "Draw": 3.72
+      },
+      "margin": 0.02429,
+      "method": "power",
+      "age_s": 156
+     },
+     "other_books": [
+      {
+       "book": "betclic_fr",
+       "title": "Betclic",
+       "odds": 2.14
+      },
+      {
+       "book": "unibet_fr",
+       "title": "Unibet",
+       "odds": 2.07
+      },
+      {
+       "book": "netbet_fr",
+       "title": "NetBet",
+       "odds": 2.0
+      }
+     ],
+     "first_seen": "2026-12-08T15:46:02Z",
+     "odds_updated_at": "2026-12-08T15:43:26Z"
+    }
+   ]
+  },
+  "soccer_france_ligue_one": {
+   "scanned_at": "2026-12-08T15:46:02Z",
+   "opps": [
+    {
+     "id": "e9475dbf4542",
+     "sport_key": "soccer_france_ligue_one",
+     "sport_title": "Ligue 1",
+     "sport_group": "Football",
+     "event_id": "demo0003",
+     "home": "Monaco",
+     "away": "Nice",
+     "commence_time": "2026-12-11T03:09:00Z",
+     "market": "h2h",
+     "market_label": "1N2",
+     "selection": "Draw",
+     "selection_label": "Match nul",
+     "point": null,
+     "bookmaker": "pmu_fr",
+     "bookmaker_title": "PMU Sport",
+     "bookmaker_url": "https://paris-sportifs.pmu.fr/",
+     "odds": 3.96,
+     "fair_prob": 0.26116,
+     "fair_odds": 3.829,
+     "ev": 0.03421,
+     "robust": true,
+     "ev_by_method": {
+      "multiplicative": 0.04068,
+      "additive": 0.03427,
+      "power": 0.03421,
+      "shin": 0.03589
+     },
+     "kelly": 0.00289,
+     "stake": 2.5,
+     "grade": "A",
+     "score": 52,
+     "suspect": false,
+     "flags": [
+      "best_price"
+     ],
+     "reference": {
+      "books": [
+       "pinnacle",
+       "betfair_ex_eu"
+      ],
+      "odds": {
+       "Draw": 3.71,
+       "Monaco": 2.04,
+       "Nice": 3.75
+      },
+      "margin": 0.0264,
+      "method": "power",
+      "age_s": 194
+     },
+     "other_books": [
+      {
+       "book": "netbet_fr",
+       "title": "NetBet",
+       "odds": 3.58
+      },
+      {
+       "book": "winamax_fr",
+       "title": "Winamax",
+       "odds": 3.53
+      },
+      {
+       "book": "unibet_fr",
+       "title": "Unibet",
+       "odds": 3.41
+      }
+     ],
+     "first_seen": "2026-12-08T15:46:02Z",
+     "odds_updated_at": "2026-12-08T15:42:48Z"
+    },
+    {
+     "id": "fdd002845174",
+     "sport_key": "soccer_france_ligue_one",
+     "sport_title": "Ligue 1",
+     "sport_group": "Football",
+     "event_id": "demo0001",
+     "home": "Paris Saint Germain",
+     "away": "Lyon",
+     "commence_time": "2026-12-09T14:17:00Z",
+     "market": "h2h",
+     "market_label": "1N2",
+     "selection": "Paris Saint Germain",
+     "selection_label": "Paris Saint Germain gagne",
+     "point": null,
+     "bookmaker": "pmu_fr",
+     "bookmaker_title": "PMU Sport",
+     "bookmaker_url": "https://paris-sportifs.pmu.fr/",
+     "odds": 1.5,
+     "fair_prob": 0.68107,
+     "fair_odds": 1.468,
+     "ev": 0.02161,
+     "robust": true,
+     "ev_by_method": {
+      "multiplicative": 0.00962,
+      "additive": 0.02098,
+      "power": 0.02161,
+      "shin": 0.0181
+     },
+     "kelly": 0.01081,
+     "stake": 10.5,
+     "grade": "A",
+     "score": 46,
+     "suspect": false,
+     "flags": [
+      "best_price"
+     ],
+     "reference": {
+      "books": [
+       "pinnacle",
+       "betfair_ex_eu"
+      ],
+      "odds": {
+       "Draw": 4.29,
+       "Lyon": 9.84,
+       "Paris Saint Germain": 1.45
+      },
+      "margin": 0.02438,
+      "method": "power",
+      "age_s": 230
+     },
+     "other_books": [
+      {
+       "book": "netbet_fr",
+       "title": "NetBet",
+       "odds": 1.44
+      },
+      {
+       "book": "unibet_fr",
+       "title": "Unibet",
+       "odds": 1.4
+      },
+      {
+       "book": "betclic_fr",
+       "title": "Betclic",
+       "odds": 1.37
+      },
+      {
+       "book": "winamax_fr",
+       "title": "Winamax",
+       "odds": 1.32
+      }
+     ],
+     "first_seen": "2026-12-08T15:46:02Z",
+     "odds_updated_at": "2026-12-08T15:42:12Z"
+    }
+   ]
+  },
+  "soccer_spain_la_liga": {
+   "scanned_at": "2026-12-08T15:46:02Z",
+   "opps": []
+  },
+  "soccer_uefa_champs_league": {
+   "scanned_at": "2026-12-08T15:46:02Z",
+   "opps": [
+    {
+     "id": "0ca06388988b",
+     "sport_key": "soccer_uefa_champs_league",
+     "sport_title": "UEFA Champions League",
+     "sport_group": "Football",
+     "event_id": "demo0015",
+     "home": "Paris Saint Germain",
+     "away": "Benfica",
+     "commence_time": "2026-12-10T07:23:00Z",
+     "market": "h2h",
+     "market_label": "1N2",
+     "selection": "Paris Saint Germain",
+     "selection_label": "Paris Saint Germain gagne",
+     "point": null,
+     "bookmaker": "winamax_fr",
+     "bookmaker_title": "Winamax",
+     "bookmaker_url": "https://www.winamax.fr/paris-sportifs",
+     "odds": 1.49,
+     "fair_prob": 0.69286,
+     "fair_odds": 1.443,
+     "ev": 0.03236,
+     "robust": true,
+     "ev_by_method": {
+      "multiplicative": 0.02018,
+      "additive": 0.03145,
+      "power": 0.03236,
+      "shin": 0.02859
+     },
+     "kelly": 0.01651,
+     "stake": 16.5,
+     "grade": "A",
+     "score": 51,
+     "suspect": false,
+     "flags": [
+      "best_price"
+     ],
+     "reference": {
+      "books": [
+       "pinnacle",
+       "betfair_ex_eu"
+      ],
+      "odds": {
+       "Benfica": 8.12,
+       "Draw": 4.99,
+       "Paris Saint Germain": 1.42
+      },
+      "margin": 0.02778,
+      "method": "power",
+      "age_s": 181
+     },
+     "other_books": [
+      {
+       "book": "pmu_fr",
+       "title": "PMU Sport",
+       "odds": 1.43
+      },
+      {
+       "book": "netbet_fr",
+       "title": "NetBet",
+       "odds": 1.34
+      }
+     ],
+     "first_seen": "2026-12-08T15:46:02Z",
+     "odds_updated_at": "2026-12-08T15:43:01Z"
+    }
+   ]
+  },
+  "tennis_atp_finals": {
+   "scanned_at": "2026-12-08T15:46:02Z",
+   "opps": []
+  }
+ }
+}

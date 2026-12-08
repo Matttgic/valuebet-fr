@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "valuebet-fr"
+version = "1.0.0"
+description = "Système de value betting (paris sportifs ANJ & analyse hippique PMU) pour parieurs en France"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+valuebet = "valuebet.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["valuebet*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

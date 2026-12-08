@@ -1,0 +1,72 @@
+name: Scan cotes & Déploiement Pages
+
+on:
+  schedule:
+    # Toutes les 30 minutes (le planificateur interne valuebet/budget.py gère le quota gratuit automatiquement)
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - "config.toml"
+      - ".github/workflows/scan.yml"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: scan-and-pages
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Scan paris sportifs (API si clé définie, sinon démo)
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: python3 -m valuebet scan --fallback-demo
+
+      - name: Scan hippique PMU du jour (non bloquant)
+        continue-on-error: true
+        run: python3 -m valuebet.turf scan --date today --out web/data/turf.json
+
+      - name: Sauvegarder l'état et les JSON générés
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "edgefr-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add web/data/ state/ || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(data): mise à jour cotes [skip ci]"
+            git push
+          fi
+
+      - name: Upload artefact GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+  deploy:
+    needs: scan
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Déployer sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
