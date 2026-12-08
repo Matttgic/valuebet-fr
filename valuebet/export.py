@@ -21,6 +21,7 @@ def write_opportunities(
     quota: dict,
     errors: list[str] | None = None,
     plan: list[dict] | None = None,
+    closest: list[dict] | None = None,
 ) -> Path:
     """Écrit `web/data/opportunities.json` selon `docs/DATA_CONTRACT.md`."""
     next_scan = now + timedelta(minutes=cfg.scan_interval_min)
@@ -33,6 +34,7 @@ def write_opportunities(
         "config": cfg.public_dict(),
         "stats": stats,
         "opportunities": opportunities,
+        "closest": closest or [],
         "bookmakers": bookmakers,
         "history": history,
         "errors": errors or [],

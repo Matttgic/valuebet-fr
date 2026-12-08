@@ -804,7 +804,7 @@ details.race-item[open] summary { border-bottom: 1px solid var(--border); backgr
   padding: 36px 20px;
   color: var(--text-2);
 }
-.empty-state strong { display: block; color: var(--text); font-size: 15px; margin-bottom: 5px; }
+.empty-state > strong { display: block; color: var(--text); font-size: 15px; margin-bottom: 5px; }
 
 /* Inline select for journal status */
 .status-select {

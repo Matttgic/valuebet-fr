@@ -1,75 +1,68 @@
-# EdgeFR — Système de Value Betting pour la France (ANJ & PMU)
+# EdgeFR — Système de Value Betting 100 % Gratuit pour la France (ANJ & PMU)
 
-> **Détection automatique de value bets** sur les bookmakers français agréés ANJ (**Winamax**, **Betclic**, **Unibet**, **PMU Sport**, **NetBet**) par comparaison avec les bookmakers *sharp* (**Pinnacle**, **Betfair Exchange**), suivi automatique de la **Closing Line Value (CLV)**, gestion de bankroll **Kelly fractionné**, alertes push gratuites, et **module hippique PMU** avec backtest quantitatif honnête.
+> **Détection automatique de value bets sans clé API ni limite de quota** : compare en direct les cotes *sharp* de **Pinnacle** (API Guest publique) aux bookmakers français agréés ANJ (**Parions Sport FDJ**, **Betclic FR**, **NetBet FR**), avec suivi automatique de la **Closing Line Value (CLV)**, gestion de bankroll **Kelly fractionné**, alertes push gratuites, et **module hippique PMU** backtesté sur données réelles.
 
 ![Interface principale EdgeFR](./docs/screenshots/01-desktop-value-bets.png)
+
+---
+
+## Collecte 100 % directe, gratuite et illimitée (sans The Odds API)
+
+| Source | Rôle | Protocole public utilisé | Coût / Quota |
+| --- | --- | --- | --- |
+| **Pinnacle** | Référence *sharp* (marge ~2–3 %) | API Guest publique Arcadia (`guest.api.arcadia.pinnacle.com`) — *moneyline, totals, spreads* | **0 € · Illimité** |
+| **Parions Sport (FDJ)** | Cible ANJ (**zéro limitation en tabac**) | Base d'offre publique officielle SQLite FDJ (`spdv_mobile_offre.sqlite.zip`) — *1N2, Face-à-Face, Plus/Moins, Handicap* | **0 € · Illimité** |
+| **Betclic FR** | Cible ANJ | Pages SSR publiques (`ng-state` JSON) sur 22 ligues & sports majeurs | **0 € · Illimité** |
+| **NetBet FR** | Cible ANJ | Pages SSR publiques (Football, LDC/UEL, NBA, Tennis, Rugby) | **0 € · Illimité** |
+| **PMU Hippique** | Observatoire Turf | API JSON publique PMU (`online.turfinfo.api.pmu.fr`) | **0 € · Illimité** |
+
+> **Transparence anti-bot** : EdgeFR ne contourne aucun système anti-bot, CAPTCHA ou Cloudflare. Les sites protégés (Winamax, Unibet FR, Betsson, Bwin) ne sont pas collectés directement ; le moteur reste toutefois compatible avec `--source the-odds-api` si vous souhaitez un jour les ajouter via une clé tierce.
 
 ---
 
 ## Ce qui est livré
 
 - **Moteur Python 3.12 sans aucune dépendance externe** (`valuebet/`) :
-  - **4 méthodes de dévig** (`valuebet/devig.py`) : *Power*, *Shin*, *Multiplicative*, *Additive* + contrôle de robustesse multi-méthode et fusion log-odds de plusieurs références.
-  - **8 garde-fous anti-pièges** (`valuebet/engine.py`) : filtre sur la marge sharp, fraîcheur des cotes, intégrité 1N2 vs 2 issues, détection des cotes suspectes/outliers, plage de cotes et fenêtre horaire.
-  - **Planificateur de quota intelligent** (`valuebet/budget.py`) : exploite les endpoints gratuits `/sports` et `/events` de The Odds API pour concentrer les **500 crédits gratuits/mois** sur les matchs imminents (là où l'edge et la précision Pinnacle sont maximaux).
-  - **Suivi automatique CLV & paper trading** (`valuebet/tracker.py`) : capture la cote juste juste avant le coup d'envoi et règle automatiquement les résultats (1N2, vainqueur, totaux, handicaps asiatiques inclus).
-  - **Alertes temps réel gratuites** (`valuebet/alerts.py`) : **Telegram**, **Discord** et **ntfy.sh** (push mobile sans compte), avec dédoublonnage et ré-alerte si l'EV progresse nettement.
-- **Module hippique PMU** (`valuebet/turf/`) : client PMU avec cache disque, modèle logit conditionnel calibré par maximum de vraisemblance (Newton-Raphson pur Python), backtest walk-forward sans fuite sur **1 655 courses PMU françaises réelles** et **verdict 100 % honnête** (voir [`docs/HIPPIQUE.md`](./docs/HIPPIQUE.md)).
-- **Site web statique en onglets** (`web/`) : zéro build, zéro dépendance, thème sombre *Obsidian* & clair *Editorial*, raccourcis clavier `1–6`, graphiques SVG faits main, tiroir d'analyse détaillé, notifications navigateur + son, journal personnel en `localStorage` (export/import CSV & JSON) et PWA installable sur mobile.
-- **Automatisation 100 % gratuite** (`.github/workflows/scan.yml`) : scan automatique via GitHub Actions + hébergement gratuit sur GitHub Pages.
-- **Suite de tests complète hors-ligne** (`tests/`) : > 70 tests couvrant les maths de dévig, tous les garde-fous du moteur, le quota, la CLV, les alertes, le client API et le module hippique.
+  - **Appariement cross-bookmaker bilingue strict** (`valuebet/sources/matcher.py`) : normalisation FR/EN, aliases clubs/NBA/tennis, garde-fous anti-faux-positifs (rejet des écarts Femmes/U21/Réserves, écart horaire > 90 min, contrôle anti-inversion de favori).
+  - **4 méthodes de dévig** (`valuebet/devig.py`) : *Power*, *Shin*, *Multiplicative*, *Additive* + contrôle de robustesse multi-méthode.
+  - **8 garde-fous anti-pièges** (`valuebet/engine.py`) : EV bornée (`2 %` → `25 %`), détection automatique des cotes aberrantes / *outliers* classées **suspectes**, marge max de la référence (`≤ 7 %`), fraîcheur des cotes, intégrité 1N2 vs 2 issues.
+  - **Suivi automatique CLV & paper trading** (`valuebet/tracker.py`) + **alertes push gratuites** (`valuebet/alerts.py` : **ntfy.sh**, **Telegram**, **Discord**).
+- **Module hippique PMU** (`valuebet/turf/`) : backtest walk-forward sans fuite sur **1 655 courses PMU françaises réelles** et **verdict 100 % honnête** ([`docs/HIPPIQUE.md`](./docs/HIPPIQUE.md)).
+- **Site web statique en 6 onglets** (`web/`) : zéro build, thème sombre *Obsidian* & clair *Editorial*, radar temps réel des cotes ANJ les plus proches de la value, tiroir d'analyse détaillé, notifications navigateur + son, journal personnel en `localStorage` (export/import CSV & JSON) et PWA installable.
+- **Automatisation 100 % gratuite** (`.github/workflows/scan.yml`) : scan direct automatique **toutes les 15 minutes** sur GitHub Actions + hébergement gratuit sur GitHub Pages.
 
 ---
 
 ## Démarrage rapide en local (30 secondes)
 
 ```bash
-# 1. Vérifier la configuration
-python3 -m valuebet check
+# 1. Lancer un scan RÉEL gratuit (Pinnacle + Parions Sport FDJ + Betclic + NetBet)
+python3 -m valuebet scan --turf
 
-# 2. Générer un jeu de données complet en mode démo (aucune clé requise)
-python3 -m valuebet demo
+# 2. Ou lancer une surveillance continue en local toutes les 3 minutes (zéro quota !)
+python3 -m valuebet watch --interval 180
 
-# 3. (Optionnel) Scanner les vraies courses PMU du jour
-python3 -m valuebet.turf scan --date today --out web/data/turf.json
-
-# 4. Ouvrir le site en local
+# 3. Ouvrir le tableau de bord en local
 python3 -m valuebet serve --port 8765
 # → http://127.0.0.1:8765
-```
 
-### Lancer les tests et la validation Monte Carlo
-
-```bash
-pip install pytest
-pytest -v
+# 4. (Optionnel) Mode démo hors-ligne ou validation Monte Carlo
+python3 -m valuebet demo
 python3 -m valuebet backtest --days 60
+pytest -v
 ```
 
 ---
 
-## Passer en production 100 % gratuite (GitHub Actions + GitHub Pages)
+## Activer les alertes push gratuites sur téléphone (2 minutes)
 
-1. **Obtenir une clé gratuite The Odds API** (500 crédits/mois, sans carte bancaire) :
-   inscrivez-vous sur [the-odds-api.com](https://the-odds-api.com/).
-2. **Configurer les secrets du dépôt** (*Settings → Secrets and variables → Actions*) :
-   - `ODDS_API_KEY` : votre clé The Odds API.
-   - *(Optionnel — choisissez un ou plusieurs canaux d'alerte gratuits)* :
-     - **ntfy.sh** (le plus simple sur téléphone) : installez l'app gratuite *ntfy*, abonnez-vous à un sujet secret (ex. `edgefr-moncode987`) et ajoutez le secret `NTFY_TOPIC`.
-     - **Telegram** : créez un bot via `@BotFather`, puis renseignez `TELEGRAM_BOT_TOKEN` et `TELEGRAM_CHAT_ID`.
-     - **Discord** : créez un webhook dans un salon privé et renseignez `DISCORD_WEBHOOK_URL`.
-3. **Activer GitHub Pages** (*Settings → Pages → Source : GitHub Actions*).
-4. **Lancer le premier scan** (*Actions → Scan cotes & Déploiement Pages → Run workflow*). Le workflow tournera ensuite automatiquement toutes les 30 minutes, en pilotant votre budget de crédits au plus juste.
+Le site et la collecte directe tournent déjà **sans aucune clé API** sur GitHub Actions toutes les 15 minutes. Pour recevoir une alerte sur téléphone dès qu'une value bet `≥ +3 %` (Grade A/B) apparaît :
 
----
-
-## Coûts : 100 % gratuit vs options payantes pertinentes
-
-| Option | Coût | Ce que vous obtenez | Pertinence |
-| --- | ---: | --- | --- |
-| **Stack actuelle** (The Odds API Free + PMU API + GitHub Actions/Pages + ntfy/Telegram) | **0 €/mois** | 500 crédits/mois (~16/jour), 5 bookmakers ANJ (`Winamax`, `Betclic`, `Unibet`, `PMU`, `NetBet`), Pinnacle + Betfair, alertes push | Idéal pour démarrer, valider sa CLV et tester la discipline sans frais. |
-| **The Odds API Starter** (20 000 crédits/mois) | **~30 $/mois** | Scans toutes les 5–10 min sur toutes les ligues + marchés `totals` et `spreads` | Très pertinent dès que votre bankroll dépasse ~1 500–2 000 € (l'edge supplémentaire couvre largement l'abonnement). |
-| **Odds-API.io / OddsPapi** (APIs spécialisées) | **~50–100 $/mois** | Latence plus faible, marchés secondaires (buteurs, props, plus de bookmakers FR) | Pertinent uniquement pour un volume élevé avant limitation des comptes ANJ. |
+1. **Méthode la plus simple (ntfy.sh, gratuit, sans compte)** :
+   - Installez l'application gratuite **ntfy** (iOS / Android) et abonnez-vous à un sujet secret (ex. `edgefr-moncode987`).
+   - Dans le dépôt GitHub → *Settings → Secrets and variables → Actions*, ajoutez le secret `NTFY_TOPIC` = `edgefr-moncode987`.
+2. **Ou Telegram** : créez un bot via `@BotFather` puis ajoutez `TELEGRAM_BOT_TOKEN` et `TELEGRAM_CHAT_ID`.
+3. **Ou Discord** : ajoutez `DISCORD_WEBHOOK_URL` d'un salon privé.
 
 ---
 

@@ -19,12 +19,20 @@ class Bookmaker:
 # Les 5 opérateurs ANJ couverts par l'API au moment de la rédaction. Les autres sites agréés
 # (ParionsSport, ZEbet, Bwin, Vbet, Bet365.fr, PokerStars…) ne sont pas fournis par l'API.
 BOOKMAKERS: dict[str, Bookmaker] = {
+    "parionssport_fr": Bookmaker(
+        "parionssport_fr",
+        "Parions Sport",
+        "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
+        "target",
+        "#0ea5e9",
+        "FDJ Parions Sport Point de Vente : offre publique officielle SQLite, aucune limitation de compte en point de vente.",
+    ),
     "winamax_fr": Bookmaker("winamax_fr", "Winamax", "https://www.winamax.fr/paris-sportifs", "target", "#e3001b"),
     "betclic_fr": Bookmaker("betclic_fr", "Betclic", "https://www.betclic.fr/", "target", "#e4002b"),
     "unibet_fr": Bookmaker("unibet_fr", "Unibet", "https://www.unibet.fr/sport", "target", "#14805e"),
     "pmu_fr": Bookmaker("pmu_fr", "PMU Sport", "https://paris-sportifs.pmu.fr/", "target", "#0a8a3c"),
     "netbet_fr": Bookmaker(
-        "netbet_fr", "NetBet", "https://www.netbet.fr/", "target", "#ff6a00", "région « fr » uniquement"
+        "netbet_fr", "NetBet", "https://www.netbet.fr/", "target", "#ff6a00", "Collecte directe SSR ou API"
     ),
     "pinnacle": Bookmaker(
         "pinnacle",

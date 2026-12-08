@@ -43,6 +43,20 @@ def _cmd_scan(args: argparse.Namespace) -> int:
     cfg = cfg_mod.load(args.config)
     if args.no_alerts:
         cfg.alerts.enabled = False
+    mode = args.source or cfg.source
+
+    if mode == "direct":
+        report = runner.run_direct(cfg, send_alerts=not args.no_alerts)
+        print(report.summary())
+        if args.turf:
+            _run_turf_optional(Path(cfg.paths.web_data_dir) / "turf.json")
+        return 0 if report.sports_scanned or not report.errors else 1
+
+    if mode == "demo":
+        report = runner.run_demo(cfg, seed=args.seed)
+        print(report.summary())
+        return 0
+
     if not cfg.api.api_key:
         if args.fallback_demo:
             logging.info("ODDS_API_KEY absent : bascule en mode démo (--fallback-demo).")
@@ -50,8 +64,8 @@ def _cmd_scan(args: argparse.Namespace) -> int:
             print(report.summary())
             return 0
         print(
-            "Erreur : ODDS_API_KEY non défini. Créez une clé gratuite sur https://the-odds-api.com/ "
-            "ou utilisez `python3 -m valuebet demo`.",
+            "Erreur : ODDS_API_KEY non défini. Utilisez `--source direct` (gratuit sans clé) "
+            "ou définissez ODDS_API_KEY.",
             file=sys.stderr,
         )
         return 2
@@ -62,6 +76,25 @@ def _cmd_scan(args: argparse.Namespace) -> int:
     if args.turf:
         _run_turf_optional(Path(cfg.paths.web_data_dir) / "turf.json")
     return 0 if not report.errors or report.sports_scanned else 1
+
+
+def _cmd_watch(args: argparse.Namespace) -> int:
+    """Boucle locale continue en mode direct (sans quota : ex. toutes les 3–5 min)."""
+    import time
+
+    cfg = cfg_mod.load(args.config)
+    if args.no_alerts:
+        cfg.alerts.enabled = False
+    interval = max(60, int(args.interval))
+    logging.info("Surveillance continue en mode direct toutes les %d s (Ctrl+C pour arrêter).", interval)
+    try:
+        while True:
+            report = runner.run_direct(cfg, send_alerts=not args.no_alerts)
+            print(report.summary(), flush=True)
+            time.sleep(interval)
+    except KeyboardInterrupt:
+        print("\nArrêt propre.")
+        return 0
 
 
 def _run_turf_optional(out_path: Path) -> None:
@@ -96,13 +129,14 @@ def _cmd_check(args: argparse.Namespace) -> int:
         return 2
     channels = al.channels_configured(cfg)
     print("Configuration valide.")
+    print(f"  Mode       : {cfg.source} ({'gratuit sans clé ni quota' if cfg.source == 'direct' else cfg.source})")
     print(f"  Références : {', '.join(cfg.strategy.reference_books)} (dévig : {cfg.strategy.devig})")
     print(f"  Cibles ANJ : {', '.join(cfg.strategy.target_books)}")
     print(f"  Seuils     : EV [{cfg.strategy.min_ev:.1%}, {cfg.strategy.max_ev:.1%}] | "
           f"cotes [{cfg.strategy.min_odds:.2f}, {cfg.strategy.max_odds:.2f}]")
     print(f"  Kelly      : {cfg.staking.kelly_fraction:.0%} Kelly, cap {cfg.staking.max_stake_pct:.1%}, "
           f"bankroll {cfg.staking.bankroll:.0f} €")
-    print(f"  Clé API    : {'définie' if cfg.api.api_key else 'NON définie (mode démo uniquement)'}")
+    print(f"  Clé API    : {'définie' if cfg.api.api_key else 'non requise en mode direct'}")
     print(f"  Alertes    : {', '.join(channels) if channels else 'aucun canal configuré'}")
     return 0
 
@@ -191,13 +225,20 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("-v", "--verbose", action="store_true", help="Logs détaillés")
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    sc = sub.add_parser("scan", help="Scan réel via The Odds API")
-    sc.add_argument("--fallback-demo", action="store_true", help="Utilise le mode démo si ODDS_API_KEY est absent")
+    sc = sub.add_parser("scan", help="Scan réel (mode direct gratuit sans clé par défaut, ou the-odds-api)")
+    sc.add_argument("--source", choices=("direct", "the-odds-api", "demo"), default=None,
+                    help="Source de cotes (défaut : config.toml → direct)")
+    sc.add_argument("--fallback-demo", action="store_true", help="Bascule démo si mode API sans ODDS_API_KEY")
     sc.add_argument("--no-alerts", action="store_true", help="Ne pas envoyer d'alertes")
-    sc.add_argument("--sport", action="append", help="Forcer un ou plusieurs sport_key précis")
-    sc.add_argument("--seed", type=int, default=None, help="Graine (si bascule démo)")
+    sc.add_argument("--sport", action="append", help="Forcer un ou plusieurs sport_key (mode API)")
+    sc.add_argument("--seed", type=int, default=None, help="Graine (si mode démo)")
     sc.add_argument("--turf", action="store_true", help="Exécute aussi le scan hippique PMU")
     sc.set_defaults(func=_cmd_scan)
+
+    wt = sub.add_parser("watch", help="Surveillance continue locale en mode direct (sans quota)")
+    wt.add_argument("--interval", type=int, default=180, help="Secondes entre deux scans (défaut : 180 s)")
+    wt.add_argument("--no-alerts", action="store_true", help="Ne pas envoyer d'alertes")
+    wt.set_defaults(func=_cmd_watch)
 
     dm = sub.add_parser("demo", help="Génère des données synthétiques complètes (sans clé API)")
     dm.add_argument("--seed", type=int, default=7, help="Graine déterministe")

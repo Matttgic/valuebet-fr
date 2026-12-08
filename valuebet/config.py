@@ -42,7 +42,9 @@ class StrategyConfig:
     reference_books: list[str] = field(default_factory=lambda: ["pinnacle", "betfair_ex_eu"])
     reference_weights: dict[str, float] = field(default_factory=lambda: {"pinnacle": 1.0, "betfair_ex_eu": 0.5})
     target_books: list[str] = field(
-        default_factory=lambda: ["winamax_fr", "betclic_fr", "unibet_fr", "pmu_fr", "netbet_fr"]
+        default_factory=lambda: [
+            "parionssport_fr", "betclic_fr", "netbet_fr", "winamax_fr", "unibet_fr", "pmu_fr"
+        ]
     )
     # Seuil d'EV plus exigeant si la référence n'est pas Pinnacle (moins fiable).
     secondary_ref_min_ev: float = 0.035
@@ -100,12 +102,14 @@ class Config:
     api: ApiConfig = field(default_factory=ApiConfig)
     alerts: AlertConfig = field(default_factory=AlertConfig)
     paths: PathsConfig = field(default_factory=PathsConfig)
+    source: str = "direct"  # "direct" (gratuit sans clé) | "the-odds-api" | "demo"
     scan_interval_min: float = 15.0
 
     def public_dict(self) -> dict[str, Any]:
         """Sous-ensemble non sensible exporté vers le site."""
         s, k = self.strategy, self.staking
         return {
+            "source_mode": self.source,
             "min_ev": s.min_ev,
             "max_ev": s.max_ev,
             "min_odds": s.min_odds,
@@ -165,6 +169,10 @@ def validate(cfg: Config) -> None:
         raise ConfigError("un bookmaker ne peut pas être à la fois référence et cible")
 
 
+    if cfg.source not in ("direct", "the-odds-api", "demo"):
+        raise ConfigError("source doit être 'direct', 'the-odds-api' ou 'demo'")
+
+
 def load(path: str | os.PathLike[str] | None = None) -> Config:
     cfg = Config()
     p = Path(path) if path else Path(os.environ.get("VALUEBET_CONFIG", "config.toml"))
@@ -176,6 +184,8 @@ def load(path: str | os.PathLike[str] | None = None) -> Config:
                 _apply(getattr(cfg, section), data.pop(section), section)
         if "scan_interval_min" in data:
             cfg.scan_interval_min = float(data.pop("scan_interval_min"))
+        if "source" in data:
+            cfg.source = str(data.pop("source"))
         if data:
             raise ConfigError(f"sections inconnues: {', '.join(data)}")
     elif path:

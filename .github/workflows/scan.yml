@@ -2,8 +2,8 @@ name: Scan cotes & Déploiement Pages
 
 on:
   schedule:
-    # Toutes les 30 minutes (le planificateur interne valuebet/budget.py gère le quota gratuit automatiquement)
-    - cron: "*/30 * * * *"
+    # Toutes les 15 minutes (collecte directe gratuite sans clé API ni limite de quota !)
+    - cron: "*/15 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -30,15 +30,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Scan paris sportifs (API si clé définie, sinon démo)
+      - name: Scan paris sportifs (collecte directe gratuite Pinnacle + FDJ + Betclic + NetBet)
         env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           SITE_URL: ${{ vars.SITE_URL }}
-        run: python3 -m valuebet scan --fallback-demo
+        run: python3 -m valuebet scan --source direct
 
       - name: Scan hippique PMU du jour (non bloquant)
         continue-on-error: true

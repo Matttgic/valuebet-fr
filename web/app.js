@@ -11,11 +11,12 @@ const REFRESH_MS = 60_000;
 const TABS = ['value-bets', 'hippique', 'performance', 'journal', 'methode', 'reglages'];
 
 const BOOK_META = {
-  winamax_fr: { title: 'Winamax', color: '#ef4444' },
+  parionssport_fr: { title: 'Parions Sport', color: '#0ea5e9' },
   betclic_fr: { title: 'Betclic', color: '#f97316' },
+  netbet_fr: { title: 'NetBet', color: '#f59e0b' },
+  winamax_fr: { title: 'Winamax', color: '#ef4444' },
   unibet_fr: { title: 'Unibet', color: '#10b981' },
   pmu_fr: { title: 'PMU Sport', color: '#22c55e' },
-  netbet_fr: { title: 'NetBet', color: '#f59e0b' },
   pinnacle: { title: 'Pinnacle', color: '#eab308' },
   betfair_ex_eu: { title: 'Betfair Ex.', color: '#fbbf24' },
 };
@@ -34,7 +35,7 @@ const DEFAULT_SETTINGS = {
   kellyFraction: 0.25,
   maxStakePct: 0.02,
   minEv: 0.02,
-  books: ['winamax_fr', 'betclic_fr', 'unibet_fr', 'pmu_fr', 'netbet_fr'],
+  books: ['parionssport_fr', 'betclic_fr', 'netbet_fr', 'winamax_fr', 'unibet_fr', 'pmu_fr'],
   notifications: false,
   sound: false,
   theme: 'dark',
@@ -275,10 +276,17 @@ function renderStatusBar() {
   pill.title = `Dernier scan : ${fmtParisTime(opps.generated_at)} · Prochain : ${fmtParisHour(opps.next_scan_at)}`;
 
   const q = opps.quota || {};
-  if (q.remaining != null) {
+  const qLbl = quotaPill.querySelector('.quota-label');
+  if (opps.source === 'direct') {
+    if (qLbl) qLbl.textContent = 'DIRECT';
+    quotaText.textContent = 'Illimité · 0 €';
+    quotaPill.title = 'Collecte directe gratuite sans clé API : Pinnacle vs Parions Sport FDJ, Betclic FR et NetBet FR';
+  } else if (q.remaining != null) {
+    if (qLbl) qLbl.textContent = 'API';
     quotaText.textContent = `${q.remaining} cr.`;
     quotaPill.title = `Crédits API restants : ${q.remaining} · Utilisés : ${q.used ?? '?'} · Budget/jour : ${q.daily_budget ?? '?'}`;
   } else {
+    if (qLbl) qLbl.textContent = 'MODE';
     quotaText.textContent = opps.source === 'demo' ? 'Démo' : '—';
   }
 
@@ -450,7 +458,7 @@ function renderValueBets() {
     </div>`;
 
   // Filtres dynamiques (sports + bookmakers)
-  const sports = ['ALL', ...new Set(all.map((o) => o.sport_group))];
+  const sports = ['ALL', ...new Set([...all, ...(payload.closest || [])].map((o) => o.sport_group))];
   const sportsEl = document.getElementById('filter-sports');
   sportsEl.innerHTML = sports.map((sp) => `
     <button class="chip ${state.filters.sport === sp ? 'active' : ''}" data-sport="${esc(sp)}">${sp === 'ALL' ? 'Tous sports' : esc(sp)}</button>
@@ -496,75 +504,130 @@ function renderValueBets() {
     }
   });
 
+  const closestEl = document.getElementById('vb-closest');
+  const closest = payload.closest || [];
+
   if (!filtered.length) {
+    const isDirect = payload.source === 'direct';
     listEl.innerHTML = `
-      <div class="empty-state">
-        <strong>Aucune opportunité avec ces filtres</strong>
-        Essayez d’abaisser le seuil EV ou d’activer davantage de bookmakers ANJ.
+      <div class="empty-state" style="padding:26px 20px">
+        <strong>${isDirect ? 'Aucune value bet ≥ ' + fmtPct(minEv, 1, false) + ' à cet instant précis' : 'Aucune opportunité avec ces filtres'}</strong>
+        ${isDirect
+          ? `Le scanner direct surveille en continu <strong>${payload.stats?.events_scanned ?? 0} matchs ANJ</strong> (${payload.stats?.markets_scanned ?? 0} marchés) face à Pinnacle. Dès qu’une cote française décroche, elle apparaît ici et déclenche vos alertes.`
+          : 'Essayez d’abaisser le seuil EV ou d’activer davantage de bookmakers ANJ.'}
       </div>`;
-    return;
+  } else {
+    listEl.innerHTML = filtered.map((o) => {
+      const meta = BOOK_META[o.bookmaker] || { title: o.bookmaker_title, color: '#888' };
+      const { frac, stake } = computeStake(o);
+      const flagsHtml = (o.flags || []).slice(0, 2).map((f) => {
+        const fm = FLAG_META[f] || { label: f, cls: '', tip: f };
+        return `<span class="flag-mini ${fm.cls}" title="${esc(fm.tip)}">${esc(fm.label)}</span>`;
+      }).join('');
+      const suspectTag = o.suspect ? `<span class="flag-mini danger" title="Cote probablement périmée ou erronée">Suspect</span>` : '';
+      const robustTag = o.robust && !o.suspect ? `<span class="flag-mini" title="EV > 0 avec les 4 méthodes de dévig">Robuste</span>` : '';
+
+      return `
+        <div class="vb-row ${o.suspect ? 'suspect' : ''}" data-opp-id="${esc(o.id)}" tabindex="0" role="button" aria-label="Détail ${esc(o.selection_label)}">
+          <div class="vb-col-match">
+            <div class="vb-match-top">
+              <span class="grade grade-${esc(o.grade)}" title="Grade de fiabilité ${esc(o.grade)} (score ${o.score}/100)">${esc(o.grade)}</span>
+              <span>${esc(o.sport_group)} · ${esc(o.sport_title)}</span>
+            </div>
+            <div class="vb-match-name">${esc(o.home)} – ${esc(o.away)}</div>
+            <div class="vb-time">${esc(fmtParisTime(o.commence_time))} · <span class="muted">${esc(fmtCountdown(o.commence_time))}</span></div>
+          </div>
+          <div class="vb-col-sel">
+            <div class="vb-sel">${esc(o.selection_label)}</div>
+            <div class="vb-mkt"><span>${esc(o.market_label)}</span>${robustTag}${suspectTag}${flagsHtml}</div>
+          </div>
+          <div class="vb-col-book">
+            <span class="book-pill"><span class="book-dot" style="background:${meta.color}"></span>${esc(o.bookmaker_title)}</span>
+          </div>
+          <div class="vb-col-odds num">
+            <div class="odds-main">${fmtDec(o.odds)}</div>
+            <div class="odds-fair">juste ${fmtDec(o.fair_odds)}</div>
+          </div>
+          <div class="vb-col-ev num">
+            <span class="ev-big ${o.suspect ? 'suspect' : ''}">${fmtPct(o.ev)}</span>
+          </div>
+          <div class="vb-col-stake num">
+            <div class="stake-val">${o.suspect ? '0,00 €' : fmtEur(stake)}</div>
+            <div class="stake-pct">${o.suspect ? 'à vérifier' : `${fmtPct(frac, 2, false)} BR`}</div>
+          </div>
+          <div class="vb-col-actions vb-actions">
+            <a class="btn btn-primary btn-sm" href="${esc(safeUrl(o.bookmaker_url))}" target="_blank" rel="noopener noreferrer" data-stop>Parier ↗</a>
+            <button class="btn btn-sm" data-log-opp="${esc(o.id)}" data-stop title="Enregistrer ce pari dans mon journal">+ Journal</button>
+          </div>
+        </div>`;
+    }).join('');
+
+    listEl.querySelectorAll('[data-stop]').forEach((el) => el.addEventListener('click', (e) => e.stopPropagation()));
+    listEl.querySelectorAll('[data-log-opp]').forEach((btn) => btn.addEventListener('click', () => {
+      const opp = all.find((x) => x.id === btn.dataset.logOpp);
+      if (opp) openBetModalFromOpp(opp);
+    }));
+    listEl.querySelectorAll('.vb-row').forEach((row) => {
+      const open = () => openDrawer(row.dataset.oppId);
+      row.addEventListener('click', open);
+      row.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
   }
 
-  listEl.innerHTML = filtered.map((o) => {
-    const meta = BOOK_META[o.bookmaker] || { title: o.bookmaker_title, color: '#888' };
-    const { frac, stake } = computeStake(o);
-    const flagsHtml = (o.flags || []).slice(0, 2).map((f) => {
-      const fm = FLAG_META[f] || { label: f, cls: '', tip: f };
-      return `<span class="flag-mini ${fm.cls}" title="${esc(fm.tip)}">${esc(fm.label)}</span>`;
-    }).join('');
-    const suspectTag = o.suspect ? `<span class="flag-mini danger" title="Cote probablement périmée ou erronée">Suspect</span>` : '';
-    const robustTag = o.robust && !o.suspect ? `<span class="flag-mini" title="EV > 0 avec les 4 méthodes de dévig">Robuste</span>` : '';
-
-    return `
-      <div class="vb-row ${o.suspect ? 'suspect' : ''}" data-opp-id="${esc(o.id)}" tabindex="0" role="button" aria-label="Détail ${esc(o.selection_label)}">
-        <div class="vb-col-match">
-          <div class="vb-match-top">
-            <span class="grade grade-${esc(o.grade)}" title="Grade de fiabilité ${esc(o.grade)} (score ${o.score}/100)">${esc(o.grade)}</span>
-            <span>${esc(o.sport_group)} · ${esc(o.sport_title)}</span>
+  // Radar en direct : cotes ANJ les plus proches de basculer en value (preuve de collecte temps réel)
+  if (closestEl) {
+    const filteredClosest = closest.filter((o) => {
+      if (state.filters.sport !== 'ALL' && o.sport_group !== state.filters.sport) return false;
+      if (state.filters.books.size > 0 && !state.filters.books.has(o.bookmaker)) return false;
+      return true;
+    });
+    if (!filteredClosest.length) {
+      closestEl.classList.add('hidden');
+      closestEl.innerHTML = '';
+    } else {
+      closestEl.classList.remove('hidden');
+      closestEl.innerHTML = `
+        <div class="card section-card">
+          <div class="section-head">
+            <div>
+              <h3 class="section-title">Radar marché en direct — Cotes ANJ les plus proches de la value</h3>
+              <p class="section-sub">Comparaison temps réel Pinnacle (dévigé) vs bookmakers français — à surveiller avant coup d’envoi (ne pas miser tant que EV &lt; +2 %)</p>
+            </div>
+            <span class="badge badge-sky">${filteredClosest.length} marchés suivis</span>
           </div>
-          <div class="vb-match-name">${esc(o.home)} – ${esc(o.away)}</div>
-          <div class="vb-time">${esc(fmtParisTime(o.commence_time))} · <span class="muted">${esc(fmtCountdown(o.commence_time))}</span></div>
-        </div>
-        <div class="vb-col-sel">
-          <div class="vb-sel">${esc(o.selection_label)}</div>
-          <div class="vb-mkt"><span>${esc(o.market_label)}</span>${robustTag}${suspectTag}${flagsHtml}</div>
-        </div>
-        <div class="vb-col-book">
-          <span class="book-pill"><span class="book-dot" style="background:${meta.color}"></span>${esc(o.bookmaker_title)}</span>
-        </div>
-        <div class="vb-col-odds num">
-          <div class="odds-main">${fmtDec(o.odds)}</div>
-          <div class="odds-fair">juste ${fmtDec(o.fair_odds)}</div>
-        </div>
-        <div class="vb-col-ev num">
-          <span class="ev-big ${o.suspect ? 'suspect' : ''}">${fmtPct(o.ev)}</span>
-        </div>
-        <div class="vb-col-stake num">
-          <div class="stake-val">${o.suspect ? '0,00 €' : fmtEur(stake)}</div>
-          <div class="stake-pct">${o.suspect ? 'à vérifier' : `${fmtPct(frac, 2, false)} BR`}</div>
-        </div>
-        <div class="vb-col-actions vb-actions">
-          <a class="btn btn-primary btn-sm" href="${esc(safeUrl(o.bookmaker_url))}" target="_blank" rel="noopener noreferrer" data-stop>Parier ↗</a>
-          <button class="btn btn-sm" data-log-opp="${esc(o.id)}" data-stop title="Enregistrer ce pari dans mon journal">+ Journal</button>
-        </div>
-      </div>`;
-  }).join('');
-
-  listEl.querySelectorAll('[data-stop]').forEach((el) => el.addEventListener('click', (e) => e.stopPropagation()));
-  listEl.querySelectorAll('[data-log-opp]').forEach((btn) => btn.addEventListener('click', () => {
-    const opp = all.find((x) => x.id === btn.dataset.logOpp);
-    if (opp) openBetModalFromOpp(opp);
-  }));
-  listEl.querySelectorAll('.vb-row').forEach((row) => {
-    const open = () => openDrawer(row.dataset.oppId);
-    row.addEventListener('click', open);
-    row.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
-  });
+          <div class="data-table-wrap" style="max-height:280px">
+            <table class="data-table">
+              <thead><tr><th>Match</th><th>Sélection</th><th>Bookmaker</th><th class="num">Cote ANJ</th><th class="num">Juste (Pin.)</th><th class="num">EV actuelle</th></tr></thead>
+              <tbody>
+                ${filteredClosest.map((o) => {
+                  const meta = BOOK_META[o.bookmaker] || { title: o.bookmaker_title, color: '#888' };
+                  return `
+                    <tr data-closest-id="${esc(o.id)}" style="cursor:pointer">
+                      <td><strong>${esc(o.home)} – ${esc(o.away)}</strong> <span class="faint">${esc(o.sport_title)} · ${esc(fmtCountdown(o.commence_time))}</span></td>
+                      <td>${esc(o.selection_label)} <span class="faint">(${esc(o.market_label)})</span></td>
+                      <td><span class="book-pill" style="padding:2px 7px;font-size:11.5px"><span class="book-dot" style="background:${meta.color}"></span>${esc(o.bookmaker_title)}</span></td>
+                      <td class="num"><strong>${fmtDec(o.odds)}</strong></td>
+                      <td class="num muted">${fmtDec(o.fair_odds)}</td>
+                      <td class="num ${o.ev >= 0 ? 'pos' : 'warn'}" style="font-weight:700">${fmtPct(o.ev, 2)}</td>
+                    </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+      closestEl.querySelectorAll('[data-closest-id]').forEach((row) => {
+        row.addEventListener('click', () => openDrawer(row.dataset.closestId));
+      });
+    }
+  }
 }
 
 // ---- Detail Drawer --------------------------------------------------------
 function openDrawer(oppId) {
-  const opps = state.data.opportunities?.opportunities || [];
+  const opps = [
+    ...(state.data.opportunities?.opportunities || []),
+    ...(state.data.opportunities?.closest || []),
+  ];
   const o = opps.find((x) => x.id === oppId);
   if (!o) return;
   state.activeOppId = oppId;
@@ -1118,9 +1181,9 @@ function renderMethod() {
   root.innerHTML = `
     <div class="grid-4" style="margin-bottom:14px">
       <div class="step-card">
-        <span class="step-num">01 · COLLECTE</span>
-        <h3>Flux cotes multi-marchés</h3>
-        <p>Récupère automatiquement les cotes des bookmakers « sharp » (Pinnacle, Betfair) et des 5 opérateurs français ANJ couverts, en gérant intelligemment le budget de crédits API.</p>
+        <span class="step-num">01 · COLLECTE DIRECTE</span>
+        <h3>Flux gratuit sans clé API</h3>
+        <p>Collecte en direct les cotes publiques de <strong>Pinnacle</strong> (API Guest), <strong>Parions Sport FDJ</strong> (base publique officielle SQLite), <strong>Betclic FR</strong> et <strong>NetBet FR</strong> — sans quota ni contournement anti-bot.</p>
       </div>
       <div class="step-card">
         <span class="step-num">02 · DÉVIG</span>
@@ -1128,9 +1191,9 @@ function renderMethod() {
         <p>Retire la faible marge de Pinnacle (~2,5 %) par 4 modèles mathématiques (Power, Shin, Multiplicative, Additive) pour isoler la probabilité réelle de chaque issue.</p>
       </div>
       <div class="step-card">
-        <span class="step-num">03 · FILTRAGE</span>
-        <h3>Chasse aux retards ANJ</h3>
-        <p>Compare cette probabilité juste aux cotes Winamax, Betclic, Unibet, PMU et NetBet. Filtre les cotes périmées, les erreurs aberrantes (« suspects ») et les références trop larges.</p>
+        <span class="step-num">03 · APPARIEMENT &amp; FILTRES</span>
+        <h3>Zéro faux positif ANJ</h3>
+        <p>Appariement bilingue strict FR/EN (garde U21/Femmes/Réserves, écart horaire ≤ 90 min, contrôle anti-inversion) + filtrage des cotes périmées ou suspectes.</p>
       </div>
       <div class="step-card">
         <span class="step-num">04 · KELLY &amp; CLV</span>
@@ -1144,8 +1207,9 @@ function renderMethod() {
         <h3 class="section-title" style="margin-bottom:10px">Règles actives du moteur</h3>
         <table class="data-table">
           <tbody>
-            <tr><td class="muted">Références « sharp »</td><td class="num"><strong>${esc((cfg.reference_books || ['pinnacle', 'betfair_ex_eu']).join(', '))}</strong></td></tr>
-            <tr><td class="muted">Bookmakers cibles (ANJ)</td><td class="num"><strong>${esc((cfg.target_books || []).map((k) => BOOK_META[k]?.title || k).join(', ') || '5 ANJ')}</strong></td></tr>
+            <tr><td class="muted">Mode de collecte</td><td class="num"><strong>${esc(state.data.opportunities?.source === 'direct' ? 'Direct gratuit (0 €, sans clé)' : (state.data.opportunities?.source || 'direct'))}</strong></td></tr>
+            <tr><td class="muted">Références « sharp »</td><td class="num"><strong>${esc((cfg.reference_books || ['pinnacle']).join(', '))}</strong></td></tr>
+            <tr><td class="muted">Bookmakers cibles (ANJ)</td><td class="num"><strong>${esc((cfg.target_books || []).map((k) => BOOK_META[k]?.title || k).join(', ') || 'ANJ')}</strong></td></tr>
             <tr><td class="muted">Méthode de dévig</td><td class="num"><strong>${esc(cfg.devig || 'power')}</strong></td></tr>
             <tr><td class="muted">Plage EV (normal / suspect)</td><td class="num"><strong>${fmtPct(cfg.min_ev ?? 0.02, 1, false)} → ${fmtPct(cfg.max_ev ?? 0.25, 0, false)}</strong></td></tr>
             <tr><td class="muted">Plage de cotes</td><td class="num"><strong>${fmtDec(cfg.min_odds ?? 1.3)} – ${fmtDec(cfg.max_odds ?? 8.0)}</strong></td></tr>
@@ -1161,16 +1225,15 @@ function renderMethod() {
           <div class="gloss-item"><dt>EV (Expected Value)</dt><dd>Espérance par euro misé : <code>p × cote − 1</code>. Une EV de +5 % rapporte en moyenne +5 € pour 100 € joués sur un grand volume.</dd></div>
           <div class="gloss-item"><dt>CLV (Closing Line Value)</dt><dd>Rapport entre votre cote et la cote juste au coup d’envoi. Battre la clôture est le seul signal fiable à court terme.</dd></div>
           <div class="gloss-item"><dt>Dévig (Power / Shin)</dt><dd>Retire la commission du bookmaker tout en corrigeant le biais favori-outsider (les outsiders sont sur-taxés).</dd></div>
-          <div class="gloss-item"><dt>Kelly fractionné</dt><dd>Adapte la mise à l’avantage et à la cote. Le 1/4 Kelly capture ~75 % de la croissance en réduisant drastiquement les drawdowns.</dd></div>
+          <div class="gloss-item"><dt>Parions Sport Point de Vente</dt><dd>Offre publique officielle FDJ jouable par QR code en bureau de tabac : aucune limitation de compte possible.</dd></div>
         </dl>
       </div>
     </div>
 
     <div class="warning-box">
       <strong>Réalité du marché français &amp; jeu responsable :</strong>
-      Les bookmakers « soft » agréés ANJ limitent fréquemment les mises des comptes gagnants à long terme (arrondissez vos mises à l’euro ou 5 € près, répartissez votre bankroll sur 4 à 5 sites agréés et évitez les marchés ultra-exotiques).
-      <strong>Les jeux d’argent et de hasard sont interdits aux mineurs (-18 ans)</strong> et comportent des risques (endettement, isolement, dépendance).
-      Aide gratuite et anonyme : <strong>Joueurs Info Service — 09 74 75 13 13</strong> (appel non surtaxé) · <code>anj.fr</code>.
+      Les bookmakers en ligne agréés ANJ limitent les comptes gagnants à long terme (arrondissez vos mises, multipliez les comptes ou utilisez Parions Sport en point de vente). Winamax et Unibet FR étant protégés par des systèmes anti-bot, ils ne sont pas collectés directement (disponibles uniquement via API tierce optionnelle).
+      <strong>Les jeux d’argent sont interdits aux mineurs (-18 ans)</strong>. Aide : <strong>Joueurs Info Service — 09 74 75 13 13</strong> · <code>anj.fr</code>.
     </div>`;
 }
 
@@ -1178,7 +1241,7 @@ function renderMethod() {
 function renderSettings() {
   const root = document.getElementById('settings-root');
   const s = state.settings;
-  const targetKeys = ['winamax_fr', 'betclic_fr', 'unibet_fr', 'pmu_fr', 'netbet_fr'];
+  const targetKeys = ['parionssport_fr', 'betclic_fr', 'netbet_fr', 'winamax_fr', 'unibet_fr', 'pmu_fr'];
   const notifPerm = 'Notification' in window ? Notification.permission : 'unsupported';
 
   root.innerHTML = `

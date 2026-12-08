@@ -11,16 +11,17 @@ fractions (`0.054` = +5,4 %).
 {
   "schema": 1,
   "generated_at": "2026-12-07T20:45:00Z",
-  "source": "the-odds-api",            // ou "demo"
+  "source": "direct",                  // "direct" (sans clé) | "the-odds-api" | "demo"
   "next_scan_at": "2026-12-07T21:00:00Z",
-  "quota": { "remaining": 412, "used": 88, "last_cost": 6, "daily_budget": 14.2 },
+  "quota": { "remaining": null, "used": 0, "last_cost": 0, "daily_budget": null, "mode": "direct-unlimited" },
   "config": {
     "min_ev": 0.02, "max_ev": 0.25, "min_odds": 1.3, "max_odds": 8.0,
     "devig": "power", "kelly_fraction": 0.25, "max_stake_pct": 0.02, "bankroll": 1000,
     "reference_books": ["pinnacle", "betfair_ex_eu"],
-    "target_books": ["winamax_fr", "betclic_fr", "unibet_fr", "pmu_fr", "netbet_fr"]
+    "target_books": ["parionssport_fr", "betclic_fr", "netbet_fr", "winamax_fr", "unibet_fr", "pmu_fr"]
   },
-  "stats": { "events_scanned": 120, "markets_scanned": 300, "opportunities": 7, "suspects": 1, "sports_scanned": 6 },
+  "stats": { "events_scanned": 248, "markets_scanned": 4700, "opportunities": 7, "suspects": 0, "sports_scanned": 30 },
+  "closest": [ /* jusqu'à 15 marchés réels les plus proches du seuil min_ev (même schéma qu'opportunities) */ ],
   "opportunities": [
     {
       "id": "a1b2c3d4e5",                 // stable: hash(event_id, market, selection, point, bookmaker)

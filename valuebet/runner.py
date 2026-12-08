@@ -135,8 +135,31 @@ def _process(events: list[Event], cfg: Config, state: State, now: datetime, repo
     return res, merged
 
 
+def _compute_closest(events: list[Event], cfg: Config, now: datetime, limit: int = 15) -> list[dict]:
+    """Calcule les marchés réels les plus proches du seuil de value (EV dans [-5 %, min_ev[)."""
+    from dataclasses import replace
+
+    probe_cfg = replace(cfg, strategy=replace(cfg.strategy, min_ev=-0.05))
+    probe = scan_events(events, probe_cfg, now)
+    cands = [o for o in probe.opportunities if not o.suspect and o.ev < cfg.strategy.min_ev]
+    cands.sort(key=lambda o: -o.ev)
+    return [o.to_dict() for o in cands[:limit]]
+
+
+def _strip_demo_state(state: State) -> None:
+    """Nettoie les entrées synthétiques si le dossier state contenait une exécution démo précédente."""
+    for k in [k for k, v in state.tracked.items() if k.startswith("demo_") or str(v.get("event_id", "")).startswith("demo")]:
+        del state.tracked[k]
+    cache = state.scheduler.get("opps_cache")
+    if isinstance(cache, dict):
+        for sk in list(cache):
+            cache[sk]["opps"] = [o for o in cache[sk].get("opps", []) if not str(o.get("event_id", "")).startswith("demo")]
+            if not cache[sk]["opps"]:
+                del cache[sk]
+
+
 def _finish(cfg: Config, state: State, res: ScanResult, merged: list[dict], report: RunReport, now: datetime,
-            quota: dict) -> None:
+            quota: dict, closest: list[dict] | None = None) -> None:
     tr.expire_stale(state.tracked, now)
     tr.prune(state.tracked)
     books_meta = []
@@ -157,9 +180,37 @@ def _finish(cfg: Config, state: State, res: ScanResult, merged: list[dict], repo
         "rejected": res.rejected,
     }
     write_opportunities(cfg, now, report.source, merged, stats, books_meta, state.history[-200:], quota,
-                        report.errors, report.plan)
+                        report.errors, report.plan, closest=closest)
     write_performance(cfg, now, tr.performance(state.tracked, cfg.staking.bankroll, now))
     state.save()
+
+
+def run_direct(cfg: Config, now: datetime | None = None, send_alerts: bool = True,
+               poster: al.Poster | None = None, events_override: list[Event] | None = None) -> RunReport:
+    """Cycle complet 100 % gratuit, sans clé API ni quota (Pinnacle + Parions Sport FDJ + Betclic + NetBet)."""
+    from .sources import direct
+
+    now = now or utcnow()
+    state = State(cfg.paths.state_dir)
+    _strip_demo_state(state)
+    report = RunReport(source="direct")
+
+    if events_override is not None:
+        events = events_override
+    else:
+        fetched = direct.collect(target_books=cfg.strategy.target_books, timeout=cfg.api.timeout_s, now=now)
+        events = fetched.events
+        report.errors.extend(fetched.errors)
+
+    sports = sorted({e.sport_key for e in events})
+    report.sports_scanned = sports
+    # En collecte directe tous les matchs sont frais : on remplace le cache pour éviter les vieux résidus
+    state.scheduler["opps_cache"] = {}
+    res, merged = _process(events, cfg, state, now, report, sports, send_alerts=send_alerts, poster=poster)
+    closest = _compute_closest(events, cfg, now)
+    quota = {"remaining": None, "used": 0, "last_cost": 0, "daily_budget": None, "mode": "direct-unlimited"}
+    _finish(cfg, state, res, merged, report, now, quota, closest=closest)
+    return report
 
 
 def run_demo(cfg: Config, now: datetime | None = None, seed: int | None = None) -> RunReport:

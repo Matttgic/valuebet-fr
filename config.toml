@@ -2,6 +2,11 @@
 # Les secrets (ODDS_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, DISCORD_WEBHOOK_URL, NTFY_TOPIC)
 # ne vont JAMAIS dans ce fichier : définissez-les en variables d'environnement ou secrets GitHub.
 
+# Mode de collecte :
+#   "direct"       -> 100 % gratuit, sans clé API ni quota (Pinnacle Guest + Parions Sport FDJ + Betclic FR + NetBet FR)
+#   "the-odds-api" -> optionnel avec clé ODDS_API_KEY (ajoute Winamax, Unibet, PMU Sport)
+#   "demo"         -> données synthétiques locales
+source = "direct"
 scan_interval_min = 15.0
 
 [strategy]
@@ -24,8 +29,8 @@ max_hours_ahead = 72.0
 # Bookmakers « sharp » servant à estimer la vraie probabilité (non joués en France).
 reference_books = ["pinnacle", "betfair_ex_eu"]
 reference_weights = { pinnacle = 1.0, betfair_ex_eu = 0.5 }
-# Bookmakers agréés ANJ jouables en France et couverts par The Odds API.
-target_books = ["winamax_fr", "betclic_fr", "unibet_fr", "pmu_fr", "netbet_fr"]
+# Bookmakers agréés ANJ jouables en France (collecte directe : Parions Sport FDJ, Betclic, NetBet).
+target_books = ["parionssport_fr", "betclic_fr", "netbet_fr", "winamax_fr", "unibet_fr", "pmu_fr"]
 # Seuil d'EV relevé si seul un sharp secondaire (ex. Betfair sans Pinnacle) est disponible.
 secondary_ref_min_ev = 0.035
 
