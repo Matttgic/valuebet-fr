@@ -14,5 +14,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pytest
-      - run: pytest -v
+      - run: python3 -m pytest -v
       - run: python3 -m valuebet check
