@@ -1,22 +1,84 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-08T21:29:44Z",
+  "generated_at": "2026-12-09T06:13:38Z",
   "summary": {
-    "n_alerts": 0,
+    "n_alerts": 2,
     "n_settled": 0,
-    "n_with_clv": 0,
-    "avg_clv": null,
-    "pct_beat_close": null,
+    "n_with_clv": 2,
+    "avg_clv": 0.0528,
+    "pct_beat_close": 1.0,
     "flat_profit": 0,
     "flat_roi": null,
     "kelly_profit": 0,
     "expected_profit": 0,
     "hit_rate": null,
-    "avg_odds": null,
+    "avg_odds": 2.8,
     "luck_sd": null
   },
-  "by_bookmaker": [],
-  "by_sport": [],
+  "by_bookmaker": [
+    {
+      "key": "netbet_fr",
+      "title": "NetBet",
+      "n": 1,
+      "avg_clv": 0.09264,
+      "roi": null
+    },
+    {
+      "key": "parionssport_fr",
+      "title": "Parions Sport",
+      "n": 1,
+      "avg_clv": 0.01295,
+      "roi": null
+    }
+  ],
+  "by_sport": [
+    {
+      "key": "Football",
+      "title": "Football",
+      "n": 2,
+      "avg_clv": 0.0528,
+      "roi": null
+    }
+  ],
   "equity": [],
-  "bets": []
+  "bets": [
+    {
+      "id": "273aa3e03dca",
+      "alerted_at": "2026-12-09T06:13:38Z",
+      "commence_time": "2026-12-09T20:00:00Z",
+      "sport_group": "Football",
+      "sport_title": "UEFA - Champions League",
+      "event": "Arsenal – Real Madrid",
+      "market_label": "1N2",
+      "selection_label": "Match nul",
+      "bookmaker": "parionssport_fr",
+      "bookmaker_title": "Parions Sport",
+      "odds": 4.0,
+      "fair_odds": 3.949,
+      "ev": 0.01295,
+      "closing_fair_odds": 3.949,
+      "clv": 0.01295,
+      "result": "pending",
+      "profit": null
+    },
+    {
+      "id": "4b3f04f4f26a",
+      "alerted_at": "2026-12-09T06:13:38Z",
+      "commence_time": "2026-12-09T20:00:00Z",
+      "sport_group": "Football",
+      "sport_title": "UEFA - Champions League",
+      "event": "Arsenal – Real Madrid",
+      "market_label": "Plus/Moins 3,5",
+      "selection_label": "Moins de 3,5",
+      "bookmaker": "netbet_fr",
+      "bookmaker_title": "NetBet",
+      "odds": 1.6,
+      "fair_odds": 1.464,
+      "ev": 0.09264,
+      "closing_fair_odds": 1.464,
+      "clv": 0.09264,
+      "result": "pending",
+      "profit": null
+    }
+  ]
 }

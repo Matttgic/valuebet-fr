@@ -1,159 +1,302 @@
 {
  "opps_cache": {
   "americanfootball_nfl": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "basketball_australia_nbl": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "basketball_europe_champions_league": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "basketball_europe_eurocup": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "basketball_fiba_europe_cup": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "basketball_france_ligue_f_minine_de_basketball": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "basketball_italy_lega_a1_women": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
-  "basketball_nba": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+  "handball_europe_champions_league": {
+   "scanned_at": "2026-12-09T06:13:38Z",
+   "opps": []
+  },
+  "handball_european_championships_women": {
+   "scanned_at": "2026-12-09T06:13:38Z",
+   "opps": []
+  },
+  "handball_france_division_1": {
+   "scanned_at": "2026-12-09T06:13:38Z",
+   "opps": []
+  },
+  "handball_france_pro_league": {
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "icehockey_austria_ehl": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "icehockey_finland_sm_liiga": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "icehockey_germany_del": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "icehockey_nhl": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "icehockey_usa_american_hockey_league": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "mma_ufc": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
+   "opps": []
+  },
+  "soccer_algeria_ligue_1": {
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "soccer_belgium_pro_league": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "soccer_colombia_primera_a": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "soccer_england_championship": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "soccer_england_premier_league": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "soccer_fifa_intercontinental_cup": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "soccer_france_ligue_1": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "soccer_france_ligue_2": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "soccer_germany_bundesliga": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "soccer_italy_serie_a": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "soccer_italy_serie_b": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "soccer_korea_republic_k_league_1": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "soccer_luxembourg_national_division": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "soccer_mexico_liga_mx": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "soccer_morocco_botola_pro": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "soccer_netherlands_eredivisie": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "soccer_poland_cup": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "soccer_portugal_primeira_liga": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "soccer_saudi_arabia_pro_league": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "soccer_spain_la_liga": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "soccer_spain_segunda_division": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
+   "opps": []
+  },
+  "soccer_turkey_super_league": {
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "soccer_uefa_champions_league": {
-   "scanned_at": "2026-12-08T21:29:44Z",
-   "opps": []
+   "scanned_at": "2026-12-09T06:13:38Z",
+   "opps": [
+    {
+     "id": "4b3f04f4f26a",
+     "sport_key": "soccer_uefa_champions_league",
+     "sport_title": "UEFA - Champions League",
+     "sport_group": "Football",
+     "event_id": "pin_1641136065",
+     "home": "Arsenal",
+     "away": "Real Madrid",
+     "commence_time": "2026-12-09T20:00:00Z",
+     "market": "totals",
+     "market_label": "Plus/Moins 3,5",
+     "selection": "Under",
+     "selection_label": "Moins de 3,5",
+     "point": 3.5,
+     "bookmaker": "netbet_fr",
+     "bookmaker_title": "NetBet",
+     "bookmaker_url": "https://www.netbet.fr/",
+     "odds": 1.6,
+     "fair_prob": 0.6829,
+     "fair_odds": 1.464,
+     "ev": 0.09264,
+     "robust": true,
+     "ev_by_method": {
+      "multiplicative": 0.07467,
+      "additive": 0.08649,
+      "power": 0.09264,
+      "shin": 0.08649
+     },
+     "kelly": 0.02,
+     "stake": 20.0,
+     "grade": "A",
+     "score": 81,
+     "suspect": false,
+     "flags": [
+      "best_price"
+     ],
+     "reference": {
+      "books": [
+       "pinnacle"
+      ],
+      "odds": {
+       "Over": 2.92,
+       "Under": 1.4274
+      },
+      "margin": 0.04304,
+      "method": "power",
+      "age_s": 0
+     },
+     "other_books": [
+      {
+       "book": "parionssport_fr",
+       "title": "Parions Sport",
+       "odds": 1.37
+      }
+     ],
+     "first_seen": "2026-12-09T06:13:38Z",
+     "odds_updated_at": "2026-12-09T06:13:38Z"
+    },
+    {
+     "id": "273aa3e03dca",
+     "sport_key": "soccer_uefa_champions_league",
+     "sport_title": "UEFA - Champions League",
+     "sport_group": "Football",
+     "event_id": "pin_1641136065",
+     "home": "Arsenal",
+     "away": "Real Madrid",
+     "commence_time": "2026-12-09T20:00:00Z",
+     "market": "h2h",
+     "market_label": "1N2",
+     "selection": "Draw",
+     "selection_label": "Match nul",
+     "point": null,
+     "bookmaker": "parionssport_fr",
+     "bookmaker_title": "Parions Sport",
+     "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
+     "odds": 4.0,
+     "fair_prob": 0.25324,
+     "fair_odds": 3.949,
+     "ev": 0.01295,
+     "robust": true,
+     "ev_by_method": {
+      "multiplicative": 0.02133,
+      "additive": 0.01177,
+      "power": 0.01295,
+      "shin": 0.01423
+     },
+     "kelly": 0.00108,
+     "stake": 1.0,
+     "grade": "A",
+     "score": 41,
+     "suspect": false,
+     "flags": [
+      "best_price",
+      "high_odds"
+     ],
+     "reference": {
+      "books": [
+       "pinnacle"
+      ],
+      "odds": {
+       "Arsenal": 2.34,
+       "Draw": 3.8,
+       "Real Madrid": 2.94
+      },
+      "margin": 0.03064,
+      "method": "power",
+      "age_s": 0
+     },
+     "other_books": [
+      {
+       "book": "netbet_fr",
+       "title": "NetBet",
+       "odds": 3.55
+      }
+     ],
+     "first_seen": "2026-12-09T06:13:38Z",
+     "odds_updated_at": "2026-12-09T06:09:20Z"
+    }
+   ]
   },
   "soccer_uefa_conference_league": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "soccer_uefa_europa_league": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "soccer_ukraine_premier_league": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   },
   "soccer_wales_premier_league": {
-   "scanned_at": "2026-12-08T21:29:44Z",
+   "scanned_at": "2026-12-09T06:13:38Z",
+   "opps": []
+  },
+  "tennis_next_generation_atp_finals_round_robin": {
+   "scanned_at": "2026-12-09T06:13:38Z",
    "opps": []
   }
  }
