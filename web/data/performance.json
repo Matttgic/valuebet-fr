@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-13T16:12:41Z",
+  "generated_at": "2026-12-14T06:32:06Z",
   "summary": {
     "n_alerts": 2,
-    "n_settled": 0,
+    "n_settled": 2,
     "n_with_clv": 2,
     "avg_clv": 0.0528,
     "pct_beat_close": 1.0,
@@ -58,8 +58,8 @@
       "ev": 0.01295,
       "closing_fair_odds": 3.949,
       "clv": 0.01295,
-      "result": "pending",
-      "profit": null
+      "result": "void",
+      "profit": 0.0
     },
     {
       "id": "4b3f04f4f26a",
@@ -77,8 +77,8 @@
       "ev": 0.09264,
       "closing_fair_odds": 1.464,
       "clv": 0.09264,
-      "result": "pending",
-      "profit": null
+      "result": "void",
+      "profit": 0.0
     }
   ]
 }
