@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-14T06:32:06Z",
+  "generated_at": "2026-12-15T02:36:19Z",
   "source": "direct",
-  "next_scan_at": "2026-12-14T06:47:06Z",
+  "next_scan_at": "2026-12-15T02:51:19Z",
   "quota": {
     "remaining": null,
     "used": 0,
@@ -40,29 +40,494 @@
     ]
   },
   "stats": {
-    "events_scanned": 259,
-    "markets_scanned": 4448,
+    "events_scanned": 282,
+    "markets_scanned": 4630,
     "opportunities": 0,
     "suspects": 0,
-    "sports_scanned": 47,
+    "sports_scanned": 44,
     "rejected": {
-      "outside_time_window": 209,
-      "ref_margin_too_high": 276,
-      "no_reference": 401,
-      "selection_mismatch": 33
+      "outside_time_window": 129,
+      "ref_margin_too_high": 238,
+      "no_reference": 315,
+      "selection_mismatch": 41
     }
   },
   "opportunities": [],
   "closest": [
     {
-      "id": "5f9ec8b7922c",
-      "sport_key": "soccer_spain_la_liga",
-      "sport_title": "Spain - La Liga",
+      "id": "2a1003eb80fc",
+      "sport_key": "soccer_uefa_conference_league",
+      "sport_title": "UEFA - Conference League",
       "sport_group": "Football",
-      "event_id": "pin_1641392668",
-      "home": "Espanyol",
-      "away": "Celta Vigo",
-      "commence_time": "2026-12-14T20:00:00Z",
+      "event_id": "pin_1641978781",
+      "home": "Kauno Zalgiris",
+      "away": "Freiburg",
+      "commence_time": "2026-12-17T20:00:00Z",
+      "market": "h2h",
+      "market_label": "1N2",
+      "selection": "Freiburg",
+      "selection_label": "Freiburg gagne",
+      "point": null,
+      "bookmaker": "parionssport_fr",
+      "bookmaker_title": "Parions Sport",
+      "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
+      "odds": 1.2,
+      "fair_prob": 0.80138,
+      "fair_odds": 1.248,
+      "ev": -0.03834,
+      "robust": false,
+      "ev_by_method": {
+        "multiplicative": -0.0779,
+        "additive": -0.04385,
+        "power": -0.03834,
+        "shin": -0.05262
+      },
+      "kelly": 0.0,
+      "stake": 0.0,
+      "grade": "B",
+      "score": 0,
+      "suspect": false,
+      "flags": [
+        "best_price"
+      ],
+      "reference": {
+        "books": [
+          "pinnacle"
+        ],
+        "odds": {
+          "Draw": 6.35,
+          "Freiburg": 1.2217,
+          "Kauno Zalgiris": 11.21
+        },
+        "margin": 0.06522,
+        "method": "power",
+        "age_s": 0
+      },
+      "other_books": [
+        {
+          "book": "netbet_fr",
+          "title": "NetBet",
+          "odds": 1.14
+        }
+      ],
+      "first_seen": "2026-12-15T02:36:19Z",
+      "odds_updated_at": "2026-12-15T02:29:28Z"
+    },
+    {
+      "id": "0f705d00d28a",
+      "sport_key": "soccer_saudi_arabia_pro_league",
+      "sport_title": "Saudi Arabia - Pro League",
+      "sport_group": "Football",
+      "event_id": "pin_1641876627",
+      "home": "Al-Ahli",
+      "away": "Al-Ettifaq",
+      "commence_time": "2026-12-15T17:00:00Z",
+      "market": "totals",
+      "market_label": "Plus/Moins 4,5",
+      "selection": "Under",
+      "selection_label": "Moins de 4,5",
+      "point": 4.5,
+      "bookmaker": "parionssport_fr",
+      "bookmaker_title": "Parions Sport",
+      "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
+      "odds": 1.28,
+      "fair_prob": 0.74916,
+      "fair_odds": 1.335,
+      "ev": -0.04108,
+      "robust": false,
+      "ev_by_method": {
+        "multiplicative": -0.0682,
+        "additive": -0.05088,
+        "power": -0.04108,
+        "shin": -0.05088
+      },
+      "kelly": 0.0,
+      "stake": 0.0,
+      "grade": "B",
+      "score": 0,
+      "suspect": false,
+      "flags": [],
+      "reference": {
+        "books": [
+          "pinnacle"
+        ],
+        "odds": {
+          "Over": 3.47,
+          "Under": 1.2967
+        },
+        "margin": 0.05937,
+        "method": "power",
+        "age_s": 0
+      },
+      "other_books": [],
+      "first_seen": "2026-12-15T02:36:19Z",
+      "odds_updated_at": "2026-12-15T02:29:28Z"
+    },
+    {
+      "id": "74acea7b3ca3",
+      "sport_key": "soccer_england_efl_cup",
+      "sport_title": "England - EFL Cup",
+      "sport_group": "Football",
+      "event_id": "pin_1639488953",
+      "home": "Manchester City",
+      "away": "Bradford City",
+      "commence_time": "2026-12-15T20:00:00Z",
+      "market": "totals",
+      "market_label": "Plus/Moins 2,5",
+      "selection": "Over",
+      "selection_label": "Plus de 2,5",
+      "point": 2.5,
+      "bookmaker": "parionssport_fr",
+      "bookmaker_title": "Parions Sport",
+      "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
+      "odds": 1.2,
+      "fair_prob": 0.79482,
+      "fair_odds": 1.258,
+      "ev": -0.04622,
+      "robust": false,
+      "ev_by_method": {
+        "multiplicative": -0.07774,
+        "additive": -0.0579,
+        "power": -0.04622,
+        "shin": -0.0579
+      },
+      "kelly": 0.0,
+      "stake": 0.0,
+      "grade": "B",
+      "score": 0,
+      "suspect": false,
+      "flags": [],
+      "reference": {
+        "books": [
+          "pinnacle"
+        ],
+        "odds": {
+          "Over": 1.2257,
+          "Under": 4.07
+        },
+        "margin": 0.06156,
+        "method": "power",
+        "age_s": 0
+      },
+      "other_books": [],
+      "first_seen": "2026-12-15T02:36:19Z",
+      "odds_updated_at": "2026-12-15T02:29:28Z"
+    },
+    {
+      "id": "88462be8c211",
+      "sport_key": "soccer_greece_super_league",
+      "sport_title": "Greece - Super League",
+      "sport_group": "Football",
+      "event_id": "pin_1641837519",
+      "home": "Atromitos",
+      "away": "AEK Athens",
+      "commence_time": "2026-12-16T17:00:00Z",
+      "market": "h2h",
+      "market_label": "1N2",
+      "selection": "AEK Athens",
+      "selection_label": "AEK Athens gagne",
+      "point": null,
+      "bookmaker": "parionssport_fr",
+      "bookmaker_title": "Parions Sport",
+      "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
+      "odds": 1.44,
+      "fair_prob": 0.66234,
+      "fair_odds": 1.51,
+      "ev": -0.04623,
+      "robust": false,
+      "ev_by_method": {
+        "multiplicative": -0.07514,
+        "additive": -0.04866,
+        "power": -0.04623,
+        "shin": -0.05547
+      },
+      "kelly": 0.0,
+      "stake": 0.0,
+      "grade": "B",
+      "score": 0,
+      "suspect": false,
+      "flags": [
+        "best_price"
+      ],
+      "reference": {
+        "books": [
+          "pinnacle"
+        ],
+        "odds": {
+          "AEK Athens": 1.4695,
+          "Atromitos": 6.48,
+          "Draw": 4.45
+        },
+        "margin": 0.05954,
+        "method": "power",
+        "age_s": 0
+      },
+      "other_books": [
+        {
+          "book": "unibet_fr",
+          "title": "Unibet",
+          "odds": 1.44
+        },
+        {
+          "book": "netbet_fr",
+          "title": "NetBet",
+          "odds": 1.4
+        }
+      ],
+      "first_seen": "2026-12-15T02:36:19Z",
+      "odds_updated_at": "2026-12-15T02:29:28Z"
+    },
+    {
+      "id": "638c3cc329b0",
+      "sport_key": "soccer_greece_super_league",
+      "sport_title": "Greece - Super League",
+      "sport_group": "Football",
+      "event_id": "pin_1641837519",
+      "home": "Atromitos",
+      "away": "AEK Athens",
+      "commence_time": "2026-12-16T17:00:00Z",
+      "market": "h2h",
+      "market_label": "1N2",
+      "selection": "AEK Athens",
+      "selection_label": "AEK Athens gagne",
+      "point": null,
+      "bookmaker": "unibet_fr",
+      "bookmaker_title": "Unibet",
+      "bookmaker_url": "https://www.unibet.fr/paris-football",
+      "odds": 1.44,
+      "fair_prob": 0.66234,
+      "fair_odds": 1.51,
+      "ev": -0.04623,
+      "robust": false,
+      "ev_by_method": {
+        "multiplicative": -0.07514,
+        "additive": -0.04866,
+        "power": -0.04623,
+        "shin": -0.05547
+      },
+      "kelly": 0.0,
+      "stake": 0.0,
+      "grade": "B",
+      "score": 0,
+      "suspect": false,
+      "flags": [
+        "best_price"
+      ],
+      "reference": {
+        "books": [
+          "pinnacle"
+        ],
+        "odds": {
+          "AEK Athens": 1.4695,
+          "Atromitos": 6.48,
+          "Draw": 4.45
+        },
+        "margin": 0.05954,
+        "method": "power",
+        "age_s": 0
+      },
+      "other_books": [
+        {
+          "book": "parionssport_fr",
+          "title": "Parions Sport",
+          "odds": 1.44
+        },
+        {
+          "book": "netbet_fr",
+          "title": "NetBet",
+          "odds": 1.4
+        }
+      ],
+      "first_seen": "2026-12-15T02:36:19Z",
+      "odds_updated_at": "2026-12-15T02:36:19Z"
+    },
+    {
+      "id": "ce32233ca7de",
+      "sport_key": "soccer_italy_serie_a",
+      "sport_title": "Italy - Serie A",
+      "sport_group": "Football",
+      "event_id": "pin_1641690290",
+      "home": "Lecce",
+      "away": "Internazionale",
+      "commence_time": "2026-12-18T19:45:00Z",
+      "market": "h2h",
+      "market_label": "1N2",
+      "selection": "Internazionale",
+      "selection_label": "Internazionale gagne",
+      "point": null,
+      "bookmaker": "parionssport_fr",
+      "bookmaker_title": "Parions Sport",
+      "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
+      "odds": 1.26,
+      "fair_prob": 0.75692,
+      "fair_odds": 1.321,
+      "ev": -0.04629,
+      "robust": false,
+      "ev_by_method": {
+        "multiplicative": -0.06642,
+        "additive": -0.04844,
+        "power": -0.04629,
+        "shin": -0.05301
+      },
+      "kelly": 0.0,
+      "stake": 0.0,
+      "grade": "B",
+      "score": 0,
+      "suspect": false,
+      "flags": [
+        "best_price"
+      ],
+      "reference": {
+        "books": [
+          "pinnacle"
+        ],
+        "odds": {
+          "Draw": 6.31,
+          "Internazionale": 1.304,
+          "Lecce": 9.12
+        },
+        "margin": 0.035,
+        "method": "power",
+        "age_s": 0
+      },
+      "other_books": [
+        {
+          "book": "unibet_fr",
+          "title": "Unibet",
+          "odds": 1.26
+        },
+        {
+          "book": "netbet_fr",
+          "title": "NetBet",
+          "odds": 1.25
+        }
+      ],
+      "first_seen": "2026-12-15T02:36:19Z",
+      "odds_updated_at": "2026-12-15T02:29:28Z"
+    },
+    {
+      "id": "bc55bda73688",
+      "sport_key": "soccer_italy_serie_a",
+      "sport_title": "Italy - Serie A",
+      "sport_group": "Football",
+      "event_id": "pin_1641690290",
+      "home": "Lecce",
+      "away": "Internazionale",
+      "commence_time": "2026-12-18T19:45:00Z",
+      "market": "h2h",
+      "market_label": "1N2",
+      "selection": "Internazionale",
+      "selection_label": "Internazionale gagne",
+      "point": null,
+      "bookmaker": "unibet_fr",
+      "bookmaker_title": "Unibet",
+      "bookmaker_url": "https://www.unibet.fr/paris-football",
+      "odds": 1.26,
+      "fair_prob": 0.75692,
+      "fair_odds": 1.321,
+      "ev": -0.04629,
+      "robust": false,
+      "ev_by_method": {
+        "multiplicative": -0.06642,
+        "additive": -0.04844,
+        "power": -0.04629,
+        "shin": -0.05301
+      },
+      "kelly": 0.0,
+      "stake": 0.0,
+      "grade": "B",
+      "score": 0,
+      "suspect": false,
+      "flags": [
+        "best_price"
+      ],
+      "reference": {
+        "books": [
+          "pinnacle"
+        ],
+        "odds": {
+          "Draw": 6.31,
+          "Internazionale": 1.304,
+          "Lecce": 9.12
+        },
+        "margin": 0.035,
+        "method": "power",
+        "age_s": 0
+      },
+      "other_books": [
+        {
+          "book": "parionssport_fr",
+          "title": "Parions Sport",
+          "odds": 1.26
+        },
+        {
+          "book": "netbet_fr",
+          "title": "NetBet",
+          "odds": 1.25
+        }
+      ],
+      "first_seen": "2026-12-15T02:36:19Z",
+      "odds_updated_at": "2026-12-15T02:36:19Z"
+    },
+    {
+      "id": "05245ebcb29d",
+      "sport_key": "soccer_saudi_arabia_pro_league",
+      "sport_title": "Saudi Arabia - Pro League",
+      "sport_group": "Football",
+      "event_id": "pin_1641876626",
+      "home": "Al-Hazem",
+      "away": "Al-Qadisiyah",
+      "commence_time": "2026-12-15T14:50:00Z",
+      "market": "totals",
+      "market_label": "Plus/Moins 2,5",
+      "selection": "Over",
+      "selection_label": "Plus de 2,5",
+      "point": 2.5,
+      "bookmaker": "parionssport_fr",
+      "bookmaker_title": "Parions Sport",
+      "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
+      "odds": 1.35,
+      "fair_prob": 0.70473,
+      "fair_odds": 1.419,
+      "ev": -0.04862,
+      "robust": false,
+      "ev_by_method": {
+        "multiplicative": -0.07195,
+        "additive": -0.05692,
+        "power": -0.04862,
+        "shin": -0.05692
+      },
+      "kelly": 0.0,
+      "stake": 0.0,
+      "grade": "B",
+      "score": 0,
+      "suspect": false,
+      "flags": [],
+      "reference": {
+        "books": [
+          "pinnacle"
+        ],
+        "odds": {
+          "Over": 1.3731,
+          "Under": 3.02
+        },
+        "margin": 0.0594,
+        "method": "power",
+        "age_s": 0
+      },
+      "other_books": [],
+      "first_seen": "2026-12-15T02:36:19Z",
+      "odds_updated_at": "2026-12-15T02:29:28Z"
+    },
+    {
+      "id": "7ac8f597132a",
+      "sport_key": "soccer_italy_serie_a",
+      "sport_title": "Italy - Serie A",
+      "sport_group": "Football",
+      "event_id": "pin_1641819768",
+      "home": "Torino",
+      "away": "Cagliari",
+      "commence_time": "2026-12-20T14:00:00Z",
       "market": "h2h",
       "market_label": "1N2",
       "selection": "Draw",
@@ -72,74 +537,15 @@
       "bookmaker_title": "Parions Sport",
       "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
       "odds": 3.2,
-      "fair_prob": 0.30662,
-      "fair_odds": 3.261,
-      "ev": -0.01881,
+      "fair_prob": 0.29697,
+      "fair_odds": 3.367,
+      "ev": -0.04971,
       "robust": false,
       "ev_by_method": {
-        "multiplicative": -0.01654,
-        "additive": -0.01901,
-        "power": -0.01881,
-        "shin": -0.01838
-      },
-      "kelly": 0.0,
-      "stake": 0.0,
-      "grade": "B",
-      "score": 6,
-      "suspect": false,
-      "flags": [
-        "best_price"
-      ],
-      "reference": {
-        "books": [
-          "pinnacle"
-        ],
-        "odds": {
-          "Celta Vigo": 2.99,
-          "Draw": 3.16,
-          "Espanyol": 2.64
-        },
-        "margin": 0.02969,
-        "method": "power",
-        "age_s": 0
-      },
-      "other_books": [
-        {
-          "book": "netbet_fr",
-          "title": "NetBet",
-          "odds": 3.0
-        }
-      ],
-      "first_seen": "2026-12-14T06:32:06Z",
-      "odds_updated_at": "2026-12-14T06:28:00Z"
-    },
-    {
-      "id": "dbeea83f17f8",
-      "sport_key": "basketball_nba",
-      "sport_title": "NBA",
-      "sport_group": "Basket",
-      "event_id": "pin_1641415912",
-      "home": "Boston Celtics",
-      "away": "Washington Wizards",
-      "commence_time": "2026-12-15T00:40:00Z",
-      "market": "h2h",
-      "market_label": "Vainqueur",
-      "selection": "Boston Celtics",
-      "selection_label": "Boston Celtics gagne",
-      "point": null,
-      "bookmaker": "unibet_fr",
-      "bookmaker_title": "Unibet",
-      "bookmaker_url": "https://www.unibet.fr/paris-football",
-      "odds": 1.2,
-      "fair_prob": 0.80212,
-      "fair_odds": 1.247,
-      "ev": -0.03746,
-      "robust": false,
-      "ev_by_method": {
-        "multiplicative": -0.05751,
-        "additive": -0.04455,
-        "power": -0.03746,
-        "shin": -0.04455
+        "multiplicative": -0.0449,
+        "additive": -0.04835,
+        "power": -0.04971,
+        "shin": -0.0475
       },
       "kelly": 0.0,
       "stake": 0.0,
@@ -154,109 +560,56 @@
           "pinnacle"
         ],
         "odds": {
-          "Boston Celtics": 1.2268,
-          "Washington Wizards": 4.49
+          "Cagliari": 4.48,
+          "Draw": 3.25,
+          "Torino": 2.0
         },
-        "margin": 0.03785,
+        "margin": 0.03091,
         "method": "power",
         "age_s": 0
       },
       "other_books": [
         {
+          "book": "unibet_fr",
+          "title": "Unibet",
+          "odds": 3.2
+        },
+        {
           "book": "netbet_fr",
           "title": "NetBet",
-          "odds": 1.19
+          "odds": 3.1
         }
       ],
-      "first_seen": "2026-12-14T06:32:06Z",
-      "odds_updated_at": "2026-12-14T06:32:06Z"
+      "first_seen": "2026-12-15T02:36:19Z",
+      "odds_updated_at": "2026-12-15T02:29:28Z"
     },
     {
-      "id": "391f7ad59b4f",
+      "id": "e2010a66feec",
       "sport_key": "soccer_italy_serie_a",
       "sport_title": "Italy - Serie A",
       "sport_group": "Football",
-      "event_id": "pin_1641395972",
-      "home": "Juventus",
-      "away": "Monza",
-      "commence_time": "2026-12-14T19:45:00Z",
+      "event_id": "pin_1641819768",
+      "home": "Torino",
+      "away": "Cagliari",
+      "commence_time": "2026-12-20T14:00:00Z",
       "market": "h2h",
       "market_label": "1N2",
-      "selection": "Juventus",
-      "selection_label": "Juventus gagne",
-      "point": null,
-      "bookmaker": "parionssport_fr",
-      "bookmaker_title": "Parions Sport",
-      "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
-      "odds": 1.34,
-      "fair_prob": 0.71568,
-      "fair_odds": 1.397,
-      "ev": -0.04098,
-      "robust": false,
-      "ev_by_method": {
-        "multiplicative": -0.05972,
-        "additive": -0.04262,
-        "power": -0.04098,
-        "shin": -0.04697
-      },
-      "kelly": 0.0,
-      "stake": 0.0,
-      "grade": "B",
-      "score": 0,
-      "suspect": false,
-      "flags": [
-        "best_price"
-      ],
-      "reference": {
-        "books": [
-          "pinnacle"
-        ],
-        "odds": {
-          "Draw": 5.17,
-          "Juventus": 1.3774,
-          "Monza": 8.68
-        },
-        "margin": 0.03464,
-        "method": "power",
-        "age_s": 0
-      },
-      "other_books": [
-        {
-          "book": "netbet_fr",
-          "title": "NetBet",
-          "odds": 1.31
-        }
-      ],
-      "first_seen": "2026-12-14T06:32:06Z",
-      "odds_updated_at": "2026-12-14T06:28:00Z"
-    },
-    {
-      "id": "387bcae57ef1",
-      "sport_key": "basketball_nba",
-      "sport_title": "NBA",
-      "sport_group": "Basket",
-      "event_id": "pin_1641423803",
-      "home": "Los Angeles Lakers",
-      "away": "New Orleans Pelicans",
-      "commence_time": "2026-12-15T03:10:00Z",
-      "market": "h2h",
-      "market_label": "Vainqueur",
-      "selection": "Los Angeles Lakers",
-      "selection_label": "Los Angeles Lakers gagne",
+      "selection": "Draw",
+      "selection_label": "Match nul",
       "point": null,
       "bookmaker": "unibet_fr",
       "bookmaker_title": "Unibet",
       "bookmaker_url": "https://www.unibet.fr/paris-football",
-      "odds": 1.34,
-      "fair_prob": 0.71097,
-      "fair_odds": 1.407,
-      "ev": -0.0473,
+      "odds": 3.2,
+      "fair_prob": 0.29697,
+      "fair_odds": 3.367,
+      "ev": -0.04971,
       "robust": false,
       "ev_by_method": {
-        "multiplicative": -0.06117,
-        "additive": -0.05199,
-        "power": -0.0473,
-        "shin": -0.05199
+        "multiplicative": -0.0449,
+        "additive": -0.04835,
+        "power": -0.04971,
+        "shin": -0.0475
       },
       "kelly": 0.0,
       "stake": 0.0,
@@ -271,22 +624,28 @@
           "pinnacle"
         ],
         "odds": {
-          "Los Angeles Lakers": 1.3802,
-          "New Orleans Pelicans": 3.23
+          "Cagliari": 4.48,
+          "Draw": 3.25,
+          "Torino": 2.0
         },
-        "margin": 0.03413,
+        "margin": 0.03091,
         "method": "power",
         "age_s": 0
       },
       "other_books": [
         {
+          "book": "parionssport_fr",
+          "title": "Parions Sport",
+          "odds": 3.2
+        },
+        {
           "book": "netbet_fr",
           "title": "NetBet",
-          "odds": 1.32
+          "odds": 3.1
         }
       ],
-      "first_seen": "2026-12-14T06:32:06Z",
-      "odds_updated_at": "2026-12-14T06:32:06Z"
+      "first_seen": "2026-12-15T02:36:19Z",
+      "odds_updated_at": "2026-12-15T02:36:19Z"
     }
   ],
   "bookmakers": [
@@ -296,8 +655,8 @@
       "role": "target",
       "url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
       "color": "#0ea5e9",
-      "events": 120,
-      "avg_margin": 0.15701,
+      "events": 159,
+      "avg_margin": 0.1406,
       "opportunities": 0
     },
     {
@@ -306,8 +665,8 @@
       "role": "target",
       "url": "https://www.unibet.fr/paris-football",
       "color": "#14805e",
-      "events": 126,
-      "avg_margin": 0.14342,
+      "events": 122,
+      "avg_margin": 0.13774,
       "opportunities": 0
     },
     {
@@ -316,8 +675,8 @@
       "role": "target",
       "url": "https://www.netbet.fr/",
       "color": "#ff6a00",
-      "events": 159,
-      "avg_margin": 0.12844,
+      "events": 167,
+      "avg_margin": 0.13753,
       "opportunities": 0
     },
     {
@@ -501,9 +860,15 @@
       "ts": "2026-12-14T06:32:06Z",
       "count": 0,
       "avg_ev": 0.0
+    },
+    {
+      "ts": "2026-12-15T02:36:19Z",
+      "count": 0,
+      "avg_ev": 0.0
     }
   ],
   "errors": [
+    "pinnacle Handball: HTTP 200/401",
     "betclic_fr: accès bloqué (HTTP 403), arrêt propre"
   ],
   "plan": []

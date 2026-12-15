@@ -1,191 +1,179 @@
 {
  "opps_cache": {
   "americanfootball_nfl": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
+   "opps": []
+  },
+  "basketball_europe_champions_league": {
+   "scanned_at": "2026-12-15T02:36:19Z",
+   "opps": []
+  },
+  "basketball_europe_eurocup": {
+   "scanned_at": "2026-12-15T02:36:19Z",
+   "opps": []
+  },
+  "basketball_europe_euroleague": {
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "basketball_france_championnat_pro_b": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "basketball_nba": {
-   "scanned_at": "2026-12-14T06:32:06Z",
-   "opps": []
-  },
-  "handball_european_championships_women": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "icehockey_austria_ehl": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "icehockey_czech_republic_extraliga": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "icehockey_finland_sm_liiga": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
+   "opps": []
+  },
+  "icehockey_germany_del": {
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "icehockey_nhl": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
+   "opps": []
+  },
+  "icehockey_norway_eliteserien": {
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "icehockey_russia_kontinental_hockey_league": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "icehockey_slovakia_extraliga": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
+   "opps": []
+  },
+  "icehockey_sweden_shl": {
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "icehockey_switzerland_nationalliga_a": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "icehockey_usa_american_hockey_league": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "soccer_algeria_ligue_1": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "soccer_australia_a_league": {
-   "scanned_at": "2026-12-14T06:32:06Z",
-   "opps": []
-  },
-  "soccer_azerbaijan_premier_league": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "soccer_belgium_pro_league": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
-  "soccer_croatia_hnl": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+  "soccer_colombia_primera_a": {
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "soccer_cyprus_1st_division": {
-   "scanned_at": "2026-12-14T06:32:06Z",
-   "opps": []
-  },
-  "soccer_czech_republic_first_liga": {
-   "scanned_at": "2026-12-14T06:32:06Z",
-   "opps": []
-  },
-  "soccer_denmark_cup": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "soccer_england_championship": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "soccer_england_efl_cup": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "soccer_england_premier_league": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "soccer_fifa_intercontinental_cup": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "soccer_france_cup": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "soccer_france_ligue_1": {
-   "scanned_at": "2026-12-14T06:32:06Z",
-   "opps": []
-  },
-  "soccer_france_ligue_2": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "soccer_germany_bundesliga": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "soccer_greece_super_league": {
-   "scanned_at": "2026-12-14T06:32:06Z",
-   "opps": []
-  },
-  "soccer_hungary_nb_1": {
-   "scanned_at": "2026-12-14T06:32:06Z",
-   "opps": []
-  },
-  "soccer_israel_premier_league": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "soccer_italy_cup": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "soccer_italy_serie_a": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "soccer_italy_super_cup": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "soccer_japan_j_league": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
+   "opps": []
+  },
+  "soccer_netherlands_cup": {
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "soccer_netherlands_eredivisie": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "soccer_poland_ekstraklasa": {
-   "scanned_at": "2026-12-14T06:32:06Z",
-   "opps": []
-  },
-  "soccer_portugal_liga_2": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "soccer_portugal_primeira_liga": {
-   "scanned_at": "2026-12-14T06:32:06Z",
-   "opps": []
-  },
-  "soccer_romania_liga_1": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "soccer_saudi_arabia_pro_league": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
+   "opps": []
+  },
+  "soccer_south_africa_psl": {
+   "scanned_at": "2026-12-15T02:36:19Z",
+   "opps": []
+  },
+  "soccer_spain_copa_del_rey": {
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "soccer_spain_la_liga": {
-   "scanned_at": "2026-12-14T06:32:06Z",
-   "opps": []
-  },
-  "soccer_spain_segunda_division": {
-   "scanned_at": "2026-12-14T06:32:06Z",
-   "opps": []
-  },
-  "soccer_turkey_super_league": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "soccer_uefa_champions_league": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   },
   "soccer_uefa_conference_league": {
-   "scanned_at": "2026-12-14T06:32:06Z",
-   "opps": []
-  },
-  "soccer_ukraine_premier_league": {
-   "scanned_at": "2026-12-14T06:32:06Z",
+   "scanned_at": "2026-12-15T02:36:19Z",
    "opps": []
   }
  },
