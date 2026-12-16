@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-15T22:14:37Z",
+  "generated_at": "2026-12-16T09:53:13Z",
   "source": "direct",
-  "next_scan_at": "2026-12-15T22:29:37Z",
+  "next_scan_at": "2026-12-16T10:08:13Z",
   "quota": {
     "remaining": null,
     "used": 0,
@@ -40,47 +40,47 @@
     ]
   },
   "stats": {
-    "events_scanned": 237,
-    "markets_scanned": 3774,
+    "events_scanned": 268,
+    "markets_scanned": 4530,
     "opportunities": 0,
     "suspects": 0,
-    "sports_scanned": 42,
+    "sports_scanned": 45,
     "rejected": {
-      "outside_time_window": 62,
-      "no_reference": 324,
-      "ref_margin_too_high": 258,
-      "selection_mismatch": 49
+      "outside_time_window": 61,
+      "no_reference": 554,
+      "ref_margin_too_high": 277,
+      "selection_mismatch": 65
     }
   },
   "opportunities": [],
   "closest": [
     {
-      "id": "65132ea50e8d",
-      "sport_key": "soccer_italy_serie_a",
-      "sport_title": "Italy - Serie A",
-      "sport_group": "Football",
-      "event_id": "pin_1641837533",
-      "home": "Genoa",
-      "away": "Udinese",
-      "commence_time": "2026-12-20T17:00:00Z",
+      "id": "e4234a162cc9",
+      "sport_key": "basketball_nba",
+      "sport_title": "NBA",
+      "sport_group": "Basket",
+      "event_id": "pin_1641985789",
+      "home": "Memphis Grizzlies",
+      "away": "Miami Heat",
+      "commence_time": "2026-12-17T01:10:00Z",
       "market": "h2h",
-      "market_label": "1N2",
-      "selection": "Draw",
-      "selection_label": "Match nul",
+      "market_label": "Vainqueur",
+      "selection": "Memphis Grizzlies",
+      "selection_label": "Memphis Grizzlies gagne",
       "point": null,
       "bookmaker": "parionssport_fr",
       "bookmaker_title": "Parions Sport",
       "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
-      "odds": 3.1,
-      "fair_prob": 0.31402,
-      "fair_odds": 3.184,
-      "ev": -0.02653,
+      "odds": 2.05,
+      "fair_prob": 0.47517,
+      "fair_odds": 2.104,
+      "ev": -0.02589,
       "robust": false,
       "ev_by_method": {
-        "multiplicative": -0.02437,
-        "additive": -0.0262,
-        "power": -0.02653,
-        "shin": -0.02574
+        "multiplicative": -0.02377,
+        "additive": -0.0252,
+        "power": -0.02589,
+        "shin": -0.0252
       },
       "kelly": 0.0,
       "stake": 0.0,
@@ -95,11 +95,10 @@
           "pinnacle"
         ],
         "odds": {
-          "Draw": 3.08,
-          "Genoa": 2.33,
-          "Udinese": 3.6
+          "Memphis Grizzlies": 2.04,
+          "Miami Heat": 1.8547
         },
-        "margin": 0.03164,
+        "margin": 0.02937,
         "method": "power",
         "age_s": 0
       },
@@ -107,39 +106,39 @@
         {
           "book": "unibet_fr",
           "title": "Unibet",
-          "odds": 3.1
+          "odds": 2.05
         }
       ],
-      "first_seen": "2026-12-15T22:14:37Z",
-      "odds_updated_at": "2026-12-15T22:10:51Z"
+      "first_seen": "2026-12-16T09:53:13Z",
+      "odds_updated_at": "2026-12-16T09:47:36Z"
     },
     {
-      "id": "b86e73c28c46",
-      "sport_key": "soccer_italy_serie_a",
-      "sport_title": "Italy - Serie A",
-      "sport_group": "Football",
-      "event_id": "pin_1641837533",
-      "home": "Genoa",
-      "away": "Udinese",
-      "commence_time": "2026-12-20T17:00:00Z",
+      "id": "b34fa17d49a0",
+      "sport_key": "basketball_nba",
+      "sport_title": "NBA",
+      "sport_group": "Basket",
+      "event_id": "pin_1641985789",
+      "home": "Memphis Grizzlies",
+      "away": "Miami Heat",
+      "commence_time": "2026-12-17T01:10:00Z",
       "market": "h2h",
-      "market_label": "1N2",
-      "selection": "Draw",
-      "selection_label": "Match nul",
+      "market_label": "Vainqueur",
+      "selection": "Memphis Grizzlies",
+      "selection_label": "Memphis Grizzlies gagne",
       "point": null,
       "bookmaker": "unibet_fr",
       "bookmaker_title": "Unibet",
       "bookmaker_url": "https://www.unibet.fr/paris-football",
-      "odds": 3.1,
-      "fair_prob": 0.31402,
-      "fair_odds": 3.184,
-      "ev": -0.02653,
+      "odds": 2.05,
+      "fair_prob": 0.47517,
+      "fair_odds": 2.104,
+      "ev": -0.02589,
       "robust": false,
       "ev_by_method": {
-        "multiplicative": -0.02437,
-        "additive": -0.0262,
-        "power": -0.02653,
-        "shin": -0.02574
+        "multiplicative": -0.02377,
+        "additive": -0.0252,
+        "power": -0.02589,
+        "shin": -0.0252
       },
       "kelly": 0.0,
       "stake": 0.0,
@@ -154,11 +153,10 @@
           "pinnacle"
         ],
         "odds": {
-          "Draw": 3.08,
-          "Genoa": 2.33,
-          "Udinese": 3.6
+          "Memphis Grizzlies": 2.04,
+          "Miami Heat": 1.8547
         },
-        "margin": 0.03164,
+        "margin": 0.02937,
         "method": "power",
         "age_s": 0
       },
@@ -166,11 +164,61 @@
         {
           "book": "parionssport_fr",
           "title": "Parions Sport",
-          "odds": 3.1
+          "odds": 2.05
         }
       ],
-      "first_seen": "2026-12-15T22:14:37Z",
-      "odds_updated_at": "2026-12-15T22:14:37Z"
+      "first_seen": "2026-12-16T09:53:13Z",
+      "odds_updated_at": "2026-12-16T09:53:13Z"
+    },
+    {
+      "id": "d605d4e38b69",
+      "sport_key": "basketball_nba",
+      "sport_title": "NBA",
+      "sport_group": "Basket",
+      "event_id": "pin_1641985905",
+      "home": "Chicago Bulls",
+      "away": "Utah Jazz",
+      "commence_time": "2026-12-17T01:10:00Z",
+      "market": "h2h",
+      "market_label": "Vainqueur",
+      "selection": "Utah Jazz",
+      "selection_label": "Utah Jazz gagne",
+      "point": null,
+      "bookmaker": "unibet_fr",
+      "bookmaker_title": "Unibet",
+      "bookmaker_url": "https://www.unibet.fr/paris-football",
+      "odds": 2.05,
+      "fair_prob": 0.47517,
+      "fair_odds": 2.104,
+      "ev": -0.02589,
+      "robust": false,
+      "ev_by_method": {
+        "multiplicative": -0.02377,
+        "additive": -0.0252,
+        "power": -0.02589,
+        "shin": -0.0252
+      },
+      "kelly": 0.0,
+      "stake": 0.0,
+      "grade": "B",
+      "score": 2,
+      "suspect": false,
+      "flags": [],
+      "reference": {
+        "books": [
+          "pinnacle"
+        ],
+        "odds": {
+          "Chicago Bulls": 1.8547,
+          "Utah Jazz": 2.04
+        },
+        "margin": 0.02937,
+        "method": "power",
+        "age_s": 0
+      },
+      "other_books": [],
+      "first_seen": "2026-12-16T09:53:13Z",
+      "odds_updated_at": "2026-12-16T09:53:13Z"
     },
     {
       "id": "7ac8f597132a",
@@ -228,8 +276,8 @@
           "odds": 3.2
         }
       ],
-      "first_seen": "2026-12-15T22:14:37Z",
-      "odds_updated_at": "2026-12-15T22:10:51Z"
+      "first_seen": "2026-12-16T09:53:13Z",
+      "odds_updated_at": "2026-12-16T09:47:36Z"
     },
     {
       "id": "e2010a66feec",
@@ -287,8 +335,58 @@
           "odds": 3.2
         }
       ],
-      "first_seen": "2026-12-15T22:14:37Z",
-      "odds_updated_at": "2026-12-15T22:14:37Z"
+      "first_seen": "2026-12-16T09:53:13Z",
+      "odds_updated_at": "2026-12-16T09:53:13Z"
+    },
+    {
+      "id": "8d6a03b7c96e",
+      "sport_key": "basketball_fiba_europe_cup",
+      "sport_title": "FIBA - Europe Cup",
+      "sport_group": "Basket",
+      "event_id": "pin_1641978740",
+      "home": "Basquet Girona",
+      "away": "Szolnoki Olaj",
+      "commence_time": "2026-12-16T19:00:00Z",
+      "market": "spreads",
+      "market_label": "Handicap",
+      "selection": "Szolnoki Olaj",
+      "selection_label": "Szolnoki Olaj (+24,5)",
+      "point": 24.5,
+      "bookmaker": "parionssport_fr",
+      "bookmaker_title": "Parions Sport",
+      "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
+      "odds": 1.65,
+      "fair_prob": 0.58729,
+      "fair_odds": 1.703,
+      "ev": -0.03097,
+      "robust": false,
+      "ev_by_method": {
+        "multiplicative": -0.0421,
+        "additive": -0.03481,
+        "power": -0.03097,
+        "shin": -0.03481
+      },
+      "kelly": 0.0,
+      "stake": 0.0,
+      "grade": "B",
+      "score": 0,
+      "suspect": false,
+      "flags": [],
+      "reference": {
+        "books": [
+          "pinnacle"
+        ],
+        "odds": {
+          "Basquet Girona": 2.26,
+          "Szolnoki Olaj": 1.6329
+        },
+        "margin": 0.05489,
+        "method": "power",
+        "age_s": 0
+      },
+      "other_books": [],
+      "first_seen": "2026-12-16T09:53:13Z",
+      "odds_updated_at": "2026-12-16T09:47:36Z"
     },
     {
       "id": "cdc48eec0e10",
@@ -307,16 +405,16 @@
       "bookmaker": "parionssport_fr",
       "bookmaker_title": "Parions Sport",
       "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
-      "odds": 1.94,
-      "fair_prob": 0.49889,
-      "fair_odds": 2.004,
-      "ev": -0.03216,
+      "odds": 1.9,
+      "fair_prob": 0.5099,
+      "fair_odds": 1.961,
+      "ev": -0.03118,
       "robust": false,
       "ev_by_method": {
-        "multiplicative": -0.0492,
-        "additive": -0.03257,
-        "power": -0.03216,
-        "shin": -0.03685
+        "multiplicative": -0.04949,
+        "additive": -0.03172,
+        "power": -0.03118,
+        "shin": -0.0363
       },
       "kelly": 0.0,
       "stake": 0.0,
@@ -329,17 +427,118 @@
           "pinnacle"
         ],
         "odds": {
-          "Borac Banja Luka": 1.9346,
-          "Draw": 3.78,
-          "Riga FC": 3.66
+          "Borac Banja Luka": 1.8929,
+          "Draw": 3.81,
+          "Riga FC": 3.77
         },
-        "margin": 0.05468,
+        "margin": 0.05601,
         "method": "power",
         "age_s": 0
       },
       "other_books": [],
-      "first_seen": "2026-12-15T22:14:37Z",
-      "odds_updated_at": "2026-12-15T22:10:51Z"
+      "first_seen": "2026-12-16T09:53:13Z",
+      "odds_updated_at": "2026-12-16T09:47:36Z"
+    },
+    {
+      "id": "ad6546e64195",
+      "sport_key": "soccer_spain_copa_del_rey",
+      "sport_title": "Spain - Copa del Rey",
+      "sport_group": "Football",
+      "event_id": "pin_1641978876",
+      "home": "Cadiz",
+      "away": "Sporting Gijon",
+      "commence_time": "2026-12-17T18:00:00Z",
+      "market": "h2h",
+      "market_label": "1N2",
+      "selection": "Sporting Gijon",
+      "selection_label": "Sporting Gijon gagne",
+      "point": null,
+      "bookmaker": "parionssport_fr",
+      "bookmaker_title": "Parions Sport",
+      "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
+      "odds": 2.6,
+      "fair_prob": 0.37102,
+      "fair_odds": 2.695,
+      "ev": -0.03536,
+      "robust": false,
+      "ev_by_method": {
+        "multiplicative": -0.04118,
+        "additive": -0.03495,
+        "power": -0.03536,
+        "shin": -0.03659
+      },
+      "kelly": 0.0,
+      "stake": 0.0,
+      "grade": "B",
+      "score": 0,
+      "suspect": false,
+      "flags": [],
+      "reference": {
+        "books": [
+          "pinnacle"
+        ],
+        "odds": {
+          "Cadiz": 2.71,
+          "Draw": 3.28,
+          "Sporting Gijon": 2.54
+        },
+        "margin": 0.06758,
+        "method": "power",
+        "age_s": 0
+      },
+      "other_books": [],
+      "first_seen": "2026-12-16T09:53:13Z",
+      "odds_updated_at": "2026-12-16T09:47:36Z"
+    },
+    {
+      "id": "aa51a77a97ee",
+      "sport_key": "basketball_fiba_europe_cup",
+      "sport_title": "FIBA - Europe Cup",
+      "sport_group": "Basket",
+      "event_id": "pin_1641978740",
+      "home": "Basquet Girona",
+      "away": "Szolnoki Olaj",
+      "commence_time": "2026-12-16T19:00:00Z",
+      "market": "spreads",
+      "market_label": "Handicap",
+      "selection": "Szolnoki Olaj",
+      "selection_label": "Szolnoki Olaj (+23,5)",
+      "point": 23.5,
+      "bookmaker": "parionssport_fr",
+      "bookmaker_title": "Parions Sport",
+      "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
+      "odds": 1.75,
+      "fair_prob": 0.54926,
+      "fair_odds": 1.821,
+      "ev": -0.03879,
+      "robust": false,
+      "ev_by_method": {
+        "multiplicative": -0.04521,
+        "additive": -0.04099,
+        "power": -0.03879,
+        "shin": -0.04099
+      },
+      "kelly": 0.0,
+      "stake": 0.0,
+      "grade": "B",
+      "score": 0,
+      "suspect": false,
+      "flags": [],
+      "reference": {
+        "books": [
+          "pinnacle"
+        ],
+        "odds": {
+          "Basquet Girona": 2.09,
+          "Szolnoki Olaj": 1.7407
+        },
+        "margin": 0.05295,
+        "method": "power",
+        "age_s": 0
+      },
+      "other_books": [],
+      "first_seen": "2026-12-16T09:53:13Z",
+      "odds_updated_at": "2026-12-16T09:47:36Z"
     },
     {
       "id": "8aaac4ddf7e5",
@@ -359,15 +558,15 @@
       "bookmaker_title": "Parions Sport",
       "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
       "odds": 1.28,
-      "fair_prob": 0.75037,
-      "fair_odds": 1.333,
-      "ev": -0.03953,
+      "fair_prob": 0.74866,
+      "fair_odds": 1.336,
+      "ev": -0.04171,
       "robust": false,
       "ev_by_method": {
-        "multiplicative": -0.07112,
-        "additive": -0.05117,
-        "power": -0.03953,
-        "shin": -0.05117
+        "multiplicative": -0.06672,
+        "additive": -0.05066,
+        "power": -0.04171,
+        "shin": -0.05066
       },
       "kelly": 0.0,
       "stake": 0.0,
@@ -380,196 +579,76 @@
           "pinnacle"
         ],
         "odds": {
-          "Over": 1.289,
-          "Under": 3.41
+          "Over": 1.3003,
+          "Under": 3.5
         },
-        "margin": 0.06905,
+        "margin": 0.05477,
         "method": "power",
         "age_s": 0
       },
       "other_books": [],
-      "first_seen": "2026-12-15T22:14:37Z",
-      "odds_updated_at": "2026-12-15T22:10:51Z"
+      "first_seen": "2026-12-16T09:53:13Z",
+      "odds_updated_at": "2026-12-16T09:47:36Z"
     },
     {
-      "id": "06851ab07184",
-      "sport_key": "basketball_nba",
-      "sport_title": "NBA",
-      "sport_group": "Basket",
-      "event_id": "pin_1641919736",
-      "home": "Cleveland Cavaliers",
-      "away": "San Antonio Spurs",
-      "commence_time": "2026-12-16T01:10:00Z",
+      "id": "33ac45ae2f43",
+      "sport_key": "icehockey_finland_sm_liiga",
+      "sport_title": "Finland - SM Liiga",
+      "sport_group": "Hockey",
+      "event_id": "pin_1642077229",
+      "home": "Tappara",
+      "away": "Kalpa",
+      "commence_time": "2026-12-18T17:30:00Z",
       "market": "h2h",
       "market_label": "Vainqueur",
-      "selection": "San Antonio Spurs",
-      "selection_label": "San Antonio Spurs gagne",
-      "point": null,
-      "bookmaker": "unibet_fr",
-      "bookmaker_title": "Unibet",
-      "bookmaker_url": "https://www.unibet.fr/paris-football",
-      "odds": 1.42,
-      "fair_prob": 0.6751,
-      "fair_odds": 1.481,
-      "ev": -0.04135,
-      "robust": false,
-      "ev_by_method": {
-        "multiplicative": -0.05279,
-        "additive": -0.04517,
-        "power": -0.04135,
-        "shin": -0.04517
-      },
-      "kelly": 0.0,
-      "stake": 0.0,
-      "grade": "B",
-      "score": 4,
-      "suspect": false,
-      "flags": [
-        "near_kickoff"
-      ],
-      "reference": {
-        "books": [
-          "pinnacle"
-        ],
-        "odds": {
-          "Cleveland Cavaliers": 2.91,
-          "San Antonio Spurs": 1.4525
-        },
-        "margin": 0.03211,
-        "method": "power",
-        "age_s": 0
-      },
-      "other_books": [],
-      "first_seen": "2026-12-15T22:14:37Z",
-      "odds_updated_at": "2026-12-15T22:14:37Z"
-    },
-    {
-      "id": "bb8e8892611d",
-      "sport_key": "soccer_germany_bundesliga",
-      "sport_title": "Germany - Bundesliga",
-      "sport_group": "Football",
-      "event_id": "pin_1641837530",
-      "home": "Union Berlin",
-      "away": "Hoffenheim",
-      "commence_time": "2026-12-20T16:30:00Z",
-      "market": "h2h",
-      "market_label": "1N2",
-      "selection": "Hoffenheim",
-      "selection_label": "Hoffenheim gagne",
+      "selection": "Tappara",
+      "selection_label": "Tappara gagne",
       "point": null,
       "bookmaker": "parionssport_fr",
       "bookmaker_title": "Parions Sport",
       "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
-      "odds": 1.75,
-      "fair_prob": 0.54475,
-      "fair_odds": 1.836,
-      "ev": -0.04668,
+      "odds": 1.3,
+      "fair_prob": 0.73677,
+      "fair_odds": 1.357,
+      "ev": -0.0422,
       "robust": false,
       "ev_by_method": {
-        "multiplicative": -0.0589,
-        "additive": -0.04707,
-        "power": -0.04668,
-        "shin": -0.05008
+        "multiplicative": -0.07214,
+        "additive": -0.05316,
+        "power": -0.0422,
+        "shin": -0.05316
       },
       "kelly": 0.0,
       "stake": 0.0,
       "grade": "B",
       "score": 0,
       "suspect": false,
-      "flags": [
-        "best_price"
-      ],
+      "flags": [],
       "reference": {
         "books": [
           "pinnacle"
         ],
         "odds": {
-          "Draw": 4.55,
-          "Hoffenheim": 1.8,
-          "Union Berlin": 3.88
+          "Kalpa": 3.27,
+          "Tappara": 1.3115
         },
-        "margin": 0.03307,
+        "margin": 0.0683,
         "method": "power",
         "age_s": 0
       },
-      "other_books": [
-        {
-          "book": "unibet_fr",
-          "title": "Unibet",
-          "odds": 1.75
-        }
-      ],
-      "first_seen": "2026-12-15T22:14:37Z",
-      "odds_updated_at": "2026-12-15T22:10:51Z"
+      "other_books": [],
+      "first_seen": "2026-12-16T09:53:13Z",
+      "odds_updated_at": "2026-12-16T09:47:36Z"
     },
     {
-      "id": "454f2ce89723",
-      "sport_key": "soccer_germany_bundesliga",
-      "sport_title": "Germany - Bundesliga",
+      "id": "ce4c9e02b3b8",
+      "sport_key": "soccer_saudi_arabia_pro_league",
+      "sport_title": "Saudi Arabia - Pro League",
       "sport_group": "Football",
-      "event_id": "pin_1641837530",
-      "home": "Union Berlin",
-      "away": "Hoffenheim",
-      "commence_time": "2026-12-20T16:30:00Z",
-      "market": "h2h",
-      "market_label": "1N2",
-      "selection": "Hoffenheim",
-      "selection_label": "Hoffenheim gagne",
-      "point": null,
-      "bookmaker": "unibet_fr",
-      "bookmaker_title": "Unibet",
-      "bookmaker_url": "https://www.unibet.fr/paris-football",
-      "odds": 1.75,
-      "fair_prob": 0.54475,
-      "fair_odds": 1.836,
-      "ev": -0.04668,
-      "robust": false,
-      "ev_by_method": {
-        "multiplicative": -0.0589,
-        "additive": -0.04707,
-        "power": -0.04668,
-        "shin": -0.05008
-      },
-      "kelly": 0.0,
-      "stake": 0.0,
-      "grade": "B",
-      "score": 0,
-      "suspect": false,
-      "flags": [
-        "best_price"
-      ],
-      "reference": {
-        "books": [
-          "pinnacle"
-        ],
-        "odds": {
-          "Draw": 4.55,
-          "Hoffenheim": 1.8,
-          "Union Berlin": 3.88
-        },
-        "margin": 0.03307,
-        "method": "power",
-        "age_s": 0
-      },
-      "other_books": [
-        {
-          "book": "parionssport_fr",
-          "title": "Parions Sport",
-          "odds": 1.75
-        }
-      ],
-      "first_seen": "2026-12-15T22:14:37Z",
-      "odds_updated_at": "2026-12-15T22:14:37Z"
-    },
-    {
-      "id": "27ab7a2f5868",
-      "sport_key": "soccer_spain_copa_del_rey",
-      "sport_title": "Spain - Copa del Rey",
-      "sport_group": "Football",
-      "event_id": "pin_1641915978",
-      "home": "Arosa",
-      "away": "Atletico Madrid",
-      "commence_time": "2026-12-16T20:00:00Z",
+      "event_id": "pin_1641979935",
+      "home": "Al-Riyadh",
+      "away": "Al-Ittihad",
+      "commence_time": "2026-12-17T14:45:00Z",
       "market": "totals",
       "market_label": "Plus/Moins 4,5",
       "selection": "Under",
@@ -578,16 +657,16 @@
       "bookmaker": "parionssport_fr",
       "bookmaker_title": "Parions Sport",
       "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
-      "odds": 1.35,
-      "fair_prob": 0.70469,
-      "fair_odds": 1.419,
-      "ev": -0.04866,
+      "odds": 1.2,
+      "fair_prob": 0.79777,
+      "fair_odds": 1.253,
+      "ev": -0.04267,
       "robust": false,
       "ev_by_method": {
-        "multiplicative": -0.07129,
-        "additive": -0.05668,
-        "power": -0.04866,
-        "shin": -0.05668
+        "multiplicative": -0.07576,
+        "additive": -0.05502,
+        "power": -0.04267,
+        "shin": -0.05502
       },
       "kelly": 0.0,
       "stake": 0.0,
@@ -600,44 +679,44 @@
           "pinnacle"
         ],
         "odds": {
-          "Over": 3.03,
-          "Under": 1.3745
+          "Over": 4.09,
+          "Under": 1.2203
         },
-        "margin": 0.05757,
+        "margin": 0.06397,
         "method": "power",
         "age_s": 0
       },
       "other_books": [],
-      "first_seen": "2026-12-15T22:14:37Z",
-      "odds_updated_at": "2026-12-15T22:10:51Z"
+      "first_seen": "2026-12-16T09:53:13Z",
+      "odds_updated_at": "2026-12-16T09:47:36Z"
     },
     {
-      "id": "19fa5c7a2cf6",
-      "sport_key": "soccer_uefa_conference_league",
-      "sport_title": "UEFA - Conference League",
-      "sport_group": "Football",
-      "event_id": "pin_1641978778",
-      "home": "Panathinaikos",
-      "away": "Brighton",
-      "commence_time": "2026-12-17T20:00:00Z",
+      "id": "e4082ba1b662",
+      "sport_key": "basketball_nba",
+      "sport_title": "NBA",
+      "sport_group": "Basket",
+      "event_id": "pin_1641979928",
+      "home": "Toronto Raptors",
+      "away": "San Antonio Spurs",
+      "commence_time": "2026-12-17T00:40:00Z",
       "market": "h2h",
-      "market_label": "1N2",
-      "selection": "Brighton",
-      "selection_label": "Brighton gagne",
+      "market_label": "Vainqueur",
+      "selection": "Toronto Raptors",
+      "selection_label": "Toronto Raptors gagne",
       "point": null,
-      "bookmaker": "parionssport_fr",
-      "bookmaker_title": "Parions Sport",
-      "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
-      "odds": 1.77,
-      "fair_prob": 0.53743,
-      "fair_odds": 1.861,
-      "ev": -0.04874,
+      "bookmaker": "unibet_fr",
+      "bookmaker_title": "Unibet",
+      "bookmaker_url": "https://www.unibet.fr/paris-football",
+      "odds": 1.96,
+      "fair_prob": 0.48805,
+      "fair_odds": 2.049,
+      "ev": -0.04342,
       "robust": false,
       "ev_by_method": {
-        "multiplicative": -0.06852,
-        "additive": -0.04951,
-        "power": -0.04874,
-        "shin": -0.05441
+        "multiplicative": -0.04247,
+        "additive": -0.04311,
+        "power": -0.04342,
+        "shin": -0.04311
       },
       "kelly": 0.0,
       "stake": 0.0,
@@ -650,45 +729,94 @@
           "pinnacle"
         ],
         "odds": {
-          "Brighton": 1.8,
-          "Draw": 3.73,
-          "Panathinaikos": 4.31
+          "San Antonio Spurs": 1.9009,
+          "Toronto Raptors": 1.9901
         },
-        "margin": 0.05567,
+        "margin": 0.02855,
         "method": "power",
         "age_s": 0
       },
       "other_books": [],
-      "first_seen": "2026-12-15T22:14:37Z",
-      "odds_updated_at": "2026-12-15T22:10:51Z"
+      "first_seen": "2026-12-16T09:53:13Z",
+      "odds_updated_at": "2026-12-16T09:53:13Z"
     },
     {
-      "id": "453e7ff2e505",
-      "sport_key": "soccer_italy_serie_a",
-      "sport_title": "Italy - Serie A",
-      "sport_group": "Football",
-      "event_id": "pin_1641834776",
-      "home": "Atalanta",
-      "away": "Napoli",
-      "commence_time": "2026-12-20T19:45:00Z",
+      "id": "5d162ceafaf1",
+      "sport_key": "basketball_nba",
+      "sport_title": "NBA",
+      "sport_group": "Basket",
+      "event_id": "pin_1641978882",
+      "home": "Detroit Pistons",
+      "away": "Phoenix Suns",
+      "commence_time": "2026-12-17T00:10:00Z",
       "market": "h2h",
-      "market_label": "1N2",
-      "selection": "Atalanta",
-      "selection_label": "Atalanta gagne",
+      "market_label": "Vainqueur",
+      "selection": "Detroit Pistons",
+      "selection_label": "Detroit Pistons gagne",
+      "point": null,
+      "bookmaker": "unibet_fr",
+      "bookmaker_title": "Unibet",
+      "bookmaker_url": "https://www.unibet.fr/paris-football",
+      "odds": 1.47,
+      "fair_prob": 0.65067,
+      "fair_odds": 1.537,
+      "ev": -0.04351,
+      "robust": false,
+      "ev_by_method": {
+        "multiplicative": -0.05366,
+        "additive": -0.04688,
+        "power": -0.04351,
+        "shin": -0.04688
+      },
+      "kelly": 0.0,
+      "stake": 0.0,
+      "grade": "B",
+      "score": 0,
+      "suspect": false,
+      "flags": [],
+      "reference": {
+        "books": [
+          "pinnacle"
+        ],
+        "odds": {
+          "Detroit Pistons": 1.5051,
+          "Phoenix Suns": 2.72
+        },
+        "margin": 0.03205,
+        "method": "power",
+        "age_s": 0
+      },
+      "other_books": [],
+      "first_seen": "2026-12-16T09:53:13Z",
+      "odds_updated_at": "2026-12-16T09:53:13Z"
+    },
+    {
+      "id": "33339ee8c896",
+      "sport_key": "basketball_nba",
+      "sport_title": "NBA",
+      "sport_group": "Basket",
+      "event_id": "pin_1641979878",
+      "home": "Orlando Magic",
+      "away": "Cleveland Cavaliers",
+      "commence_time": "2026-12-17T00:00:00Z",
+      "market": "h2h",
+      "market_label": "Vainqueur",
+      "selection": "Orlando Magic",
+      "selection_label": "Orlando Magic gagne",
       "point": null,
       "bookmaker": "parionssport_fr",
       "bookmaker_title": "Parions Sport",
       "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
-      "odds": 2.7,
-      "fair_prob": 0.35204,
-      "fair_odds": 2.841,
-      "ev": -0.04948,
+      "odds": 1.59,
+      "fair_prob": 0.60006,
+      "fair_odds": 1.667,
+      "ev": -0.04591,
       "robust": false,
       "ev_by_method": {
-        "multiplicative": -0.05033,
-        "additive": -0.04883,
-        "power": -0.04948,
-        "shin": -0.04923
+        "multiplicative": -0.05284,
+        "additive": -0.04819,
+        "power": -0.04591,
+        "shin": -0.04819
       },
       "kelly": 0.0,
       "stake": 0.0,
@@ -703,11 +831,10 @@
           "pinnacle"
         ],
         "odds": {
-          "Atalanta": 2.76,
-          "Draw": 4.01,
-          "Napoli": 2.39
+          "Cleveland Cavaliers": 2.4,
+          "Orlando Magic": 1.6289
         },
-        "margin": 0.03011,
+        "margin": 0.03058,
         "method": "power",
         "age_s": 0
       },
@@ -715,70 +842,11 @@
         {
           "book": "unibet_fr",
           "title": "Unibet",
-          "odds": 2.7
+          "odds": 1.59
         }
       ],
-      "first_seen": "2026-12-15T22:14:37Z",
-      "odds_updated_at": "2026-12-15T22:10:51Z"
-    },
-    {
-      "id": "47824e1260ff",
-      "sport_key": "soccer_italy_serie_a",
-      "sport_title": "Italy - Serie A",
-      "sport_group": "Football",
-      "event_id": "pin_1641834776",
-      "home": "Atalanta",
-      "away": "Napoli",
-      "commence_time": "2026-12-20T19:45:00Z",
-      "market": "h2h",
-      "market_label": "1N2",
-      "selection": "Atalanta",
-      "selection_label": "Atalanta gagne",
-      "point": null,
-      "bookmaker": "unibet_fr",
-      "bookmaker_title": "Unibet",
-      "bookmaker_url": "https://www.unibet.fr/paris-football",
-      "odds": 2.7,
-      "fair_prob": 0.35204,
-      "fair_odds": 2.841,
-      "ev": -0.04948,
-      "robust": false,
-      "ev_by_method": {
-        "multiplicative": -0.05033,
-        "additive": -0.04883,
-        "power": -0.04948,
-        "shin": -0.04923
-      },
-      "kelly": 0.0,
-      "stake": 0.0,
-      "grade": "B",
-      "score": 0,
-      "suspect": false,
-      "flags": [
-        "best_price"
-      ],
-      "reference": {
-        "books": [
-          "pinnacle"
-        ],
-        "odds": {
-          "Atalanta": 2.76,
-          "Draw": 4.01,
-          "Napoli": 2.39
-        },
-        "margin": 0.03011,
-        "method": "power",
-        "age_s": 0
-      },
-      "other_books": [
-        {
-          "book": "parionssport_fr",
-          "title": "Parions Sport",
-          "odds": 2.7
-        }
-      ],
-      "first_seen": "2026-12-15T22:14:37Z",
-      "odds_updated_at": "2026-12-15T22:14:37Z"
+      "first_seen": "2026-12-16T09:53:13Z",
+      "odds_updated_at": "2026-12-16T09:47:36Z"
     }
   ],
   "bookmakers": [
@@ -788,8 +856,8 @@
       "role": "target",
       "url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
       "color": "#0ea5e9",
-      "events": 164,
-      "avg_margin": 0.14178,
+      "events": 187,
+      "avg_margin": 0.13615,
       "opportunities": 0
     },
     {
@@ -798,8 +866,8 @@
       "role": "target",
       "url": "https://www.unibet.fr/paris-football",
       "color": "#14805e",
-      "events": 159,
-      "avg_margin": 0.13737,
+      "events": 122,
+      "avg_margin": 0.12723,
       "opportunities": 0
     },
     {
@@ -1001,6 +1069,11 @@
     },
     {
       "ts": "2026-12-15T22:14:37Z",
+      "count": 0,
+      "avg_ev": 0.0
+    },
+    {
+      "ts": "2026-12-16T09:53:13Z",
       "count": 0,
       "avg_ev": 0.0
     }
