@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T23:00:51Z",
+  "generated_at": "2026-12-18T02:07:52Z",
   "source": "direct",
-  "next_scan_at": "2026-12-17T23:15:51Z",
+  "next_scan_at": "2026-12-18T02:22:52Z",
   "quota": {
     "remaining": null,
     "used": 0,
@@ -40,70 +40,20 @@
     ]
   },
   "stats": {
-    "events_scanned": 267,
-    "markets_scanned": 4445,
+    "events_scanned": 308,
+    "markets_scanned": 5138,
     "opportunities": 0,
     "suspects": 0,
-    "sports_scanned": 44,
+    "sports_scanned": 52,
     "rejected": {
-      "ref_margin_too_high": 267,
-      "no_reference": 321,
+      "no_reference": 530,
+      "ref_margin_too_high": 355,
       "outside_time_window": 60,
-      "selection_mismatch": 10
+      "selection_mismatch": 54
     }
   },
   "opportunities": [],
   "closest": [
-    {
-      "id": "33ac45ae2f43",
-      "sport_key": "icehockey_finland_sm_liiga",
-      "sport_title": "Finland - SM Liiga",
-      "sport_group": "Hockey",
-      "event_id": "pin_1642077229",
-      "home": "Tappara",
-      "away": "Kalpa",
-      "commence_time": "2026-12-18T17:30:00Z",
-      "market": "h2h",
-      "market_label": "Vainqueur",
-      "selection": "Tappara",
-      "selection_label": "Tappara gagne",
-      "point": null,
-      "bookmaker": "parionssport_fr",
-      "bookmaker_title": "Parions Sport",
-      "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
-      "odds": 1.29,
-      "fair_prob": 0.74904,
-      "fair_odds": 1.335,
-      "ev": -0.03374,
-      "robust": false,
-      "ev_by_method": {
-        "multiplicative": -0.06572,
-        "additive": -0.04554,
-        "power": -0.03374,
-        "shin": -0.04554
-      },
-      "kelly": 0.0,
-      "stake": 0.0,
-      "grade": "B",
-      "score": 0,
-      "suspect": false,
-      "flags": [],
-      "reference": {
-        "books": [
-          "pinnacle"
-        ],
-        "odds": {
-          "Kalpa": 3.39,
-          "Tappara": 1.2907
-        },
-        "margin": 0.06976,
-        "method": "power",
-        "age_s": 0
-      },
-      "other_books": [],
-      "first_seen": "2026-12-17T23:00:51Z",
-      "odds_updated_at": "2026-12-17T22:58:08Z"
-    },
     {
       "id": "125e58132451",
       "sport_key": "soccer_germany_bundesliga",
@@ -122,15 +72,66 @@
       "bookmaker_title": "Parions Sport",
       "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
       "odds": 1.32,
-      "fair_prob": 0.72374,
-      "fair_odds": 1.382,
-      "ev": -0.04466,
+      "fair_prob": 0.73799,
+      "fair_odds": 1.355,
+      "ev": -0.02586,
       "robust": false,
       "ev_by_method": {
-        "multiplicative": -0.06402,
-        "additive": -0.04655,
-        "power": -0.04466,
-        "shin": -0.05099
+        "multiplicative": -0.04591,
+        "additive": -0.02791,
+        "power": -0.02586,
+        "shin": -0.03248
+      },
+      "kelly": 0.0,
+      "stake": 0.0,
+      "grade": "B",
+      "score": 2,
+      "suspect": false,
+      "flags": [],
+      "reference": {
+        "books": [
+          "pinnacle"
+        ],
+        "odds": {
+          "Bayern Munich": 1.3367,
+          "Draw": 6.2,
+          "Werder Bremen": 7.96
+        },
+        "margin": 0.03503,
+        "method": "power",
+        "age_s": 0
+      },
+      "other_books": [],
+      "first_seen": "2026-12-18T02:07:52Z",
+      "odds_updated_at": "2026-12-18T02:02:29Z"
+    },
+    {
+      "id": "86c586ce2053",
+      "sport_key": "soccer_spain_la_liga",
+      "sport_title": "Spain - La Liga",
+      "sport_group": "Football",
+      "event_id": "pin_1641795263",
+      "home": "Barcelona",
+      "away": "Real Sociedad",
+      "commence_time": "2026-12-19T20:00:00Z",
+      "market": "totals",
+      "market_label": "Plus/Moins 3,5",
+      "selection": "Over",
+      "selection_label": "Plus de 3,5",
+      "point": 3.5,
+      "bookmaker": "parionssport_fr",
+      "bookmaker_title": "Parions Sport",
+      "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
+      "odds": 1.35,
+      "fair_prob": 0.7073,
+      "fair_odds": 1.414,
+      "ev": -0.04514,
+      "robust": false,
+      "ev_by_method": {
+        "multiplicative": -0.06627,
+        "additive": -0.05257,
+        "power": -0.04514,
+        "shin": -0.05257
       },
       "kelly": 0.0,
       "stake": 0.0,
@@ -143,17 +144,16 @@
           "pinnacle"
         ],
         "odds": {
-          "Bayern Munich": 1.3623,
-          "Draw": 5.99,
-          "Werder Bremen": 7.45
+          "Over": 1.3731,
+          "Under": 3.08
         },
-        "margin": 0.03523,
+        "margin": 0.05295,
         "method": "power",
         "age_s": 0
       },
       "other_books": [],
-      "first_seen": "2026-12-17T23:00:51Z",
-      "odds_updated_at": "2026-12-17T22:58:08Z"
+      "first_seen": "2026-12-18T02:07:52Z",
+      "odds_updated_at": "2026-12-18T02:02:29Z"
     },
     {
       "id": "648f8b18ff09",
@@ -211,8 +211,8 @@
           "odds": 3.1
         }
       ],
-      "first_seen": "2026-12-17T23:00:51Z",
-      "odds_updated_at": "2026-12-17T22:58:08Z"
+      "first_seen": "2026-12-18T02:07:52Z",
+      "odds_updated_at": "2026-12-18T02:02:29Z"
     },
     {
       "id": "a32969307ad9",
@@ -270,8 +270,8 @@
           "odds": 3.1
         }
       ],
-      "first_seen": "2026-12-17T23:00:51Z",
-      "odds_updated_at": "2026-12-17T23:00:51Z"
+      "first_seen": "2026-12-18T02:07:52Z",
+      "odds_updated_at": "2026-12-18T02:07:52Z"
     },
     {
       "id": "b18ddc2ec043",
@@ -329,8 +329,8 @@
           "odds": 1.33
         }
       ],
-      "first_seen": "2026-12-17T23:00:51Z",
-      "odds_updated_at": "2026-12-17T22:58:08Z"
+      "first_seen": "2026-12-18T02:07:52Z",
+      "odds_updated_at": "2026-12-18T02:02:29Z"
     },
     {
       "id": "3bc9ad6684f7",
@@ -388,8 +388,8 @@
           "odds": 1.33
         }
       ],
-      "first_seen": "2026-12-17T23:00:51Z",
-      "odds_updated_at": "2026-12-17T23:00:51Z"
+      "first_seen": "2026-12-18T02:07:52Z",
+      "odds_updated_at": "2026-12-18T02:07:52Z"
     },
     {
       "id": "12eb6b06da5c",
@@ -439,8 +439,8 @@
         "age_s": 0
       },
       "other_books": [],
-      "first_seen": "2026-12-17T23:00:51Z",
-      "odds_updated_at": "2026-12-17T22:58:08Z"
+      "first_seen": "2026-12-18T02:07:52Z",
+      "odds_updated_at": "2026-12-18T02:02:29Z"
     }
   ],
   "bookmakers": [
@@ -450,8 +450,8 @@
       "role": "target",
       "url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
       "color": "#0ea5e9",
-      "events": 190,
-      "avg_margin": 0.14483,
+      "events": 226,
+      "avg_margin": 0.14432,
       "opportunities": 0
     },
     {
@@ -460,8 +460,8 @@
       "role": "target",
       "url": "https://www.unibet.fr/paris-football",
       "color": "#14805e",
-      "events": 96,
-      "avg_margin": 0.13564,
+      "events": 108,
+      "avg_margin": 0.13195,
       "opportunities": 0
     },
     {
@@ -698,6 +698,11 @@
     },
     {
       "ts": "2026-12-17T23:00:51Z",
+      "count": 0,
+      "avg_ev": 0.0
+    },
+    {
+      "ts": "2026-12-18T02:07:52Z",
       "count": 0,
       "avg_ev": 0.0
     }
