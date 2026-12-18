@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T02:07:52Z",
+  "generated_at": "2026-12-18T08:28:02Z",
   "source": "direct",
-  "next_scan_at": "2026-12-18T02:22:52Z",
+  "next_scan_at": "2026-12-18T08:43:02Z",
   "quota": {
     "remaining": null,
     "used": 0,
@@ -40,16 +40,16 @@
     ]
   },
   "stats": {
-    "events_scanned": 308,
-    "markets_scanned": 5138,
+    "events_scanned": 313,
+    "markets_scanned": 5351,
     "opportunities": 0,
     "suspects": 0,
-    "sports_scanned": 52,
+    "sports_scanned": 53,
     "rejected": {
-      "no_reference": 530,
-      "ref_margin_too_high": 355,
       "outside_time_window": 60,
-      "selection_mismatch": 54
+      "no_reference": 684,
+      "ref_margin_too_high": 359,
+      "selection_mismatch": 60
     }
   },
   "opportunities": [],
@@ -71,21 +71,21 @@
       "bookmaker": "parionssport_fr",
       "bookmaker_title": "Parions Sport",
       "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
-      "odds": 1.32,
-      "fair_prob": 0.73799,
-      "fair_odds": 1.355,
-      "ev": -0.02586,
+      "odds": 1.33,
+      "fair_prob": 0.73406,
+      "fair_odds": 1.362,
+      "ev": -0.0237,
       "robust": false,
       "ev_by_method": {
-        "multiplicative": -0.04591,
-        "additive": -0.02791,
-        "power": -0.02586,
-        "shin": -0.03248
+        "multiplicative": -0.04379,
+        "additive": -0.02573,
+        "power": -0.0237,
+        "shin": -0.03032
       },
       "kelly": 0.0,
       "stake": 0.0,
       "grade": "B",
-      "score": 2,
+      "score": 3,
       "suspect": false,
       "flags": [],
       "reference": {
@@ -93,17 +93,118 @@
           "pinnacle"
         ],
         "odds": {
-          "Bayern Munich": 1.3367,
-          "Draw": 6.2,
-          "Werder Bremen": 7.96
+          "Bayern Munich": 1.3436,
+          "Draw": 6.17,
+          "Werder Bremen": 7.76
         },
-        "margin": 0.03503,
+        "margin": 0.03521,
         "method": "power",
         "age_s": 0
       },
       "other_books": [],
-      "first_seen": "2026-12-18T02:07:52Z",
-      "odds_updated_at": "2026-12-18T02:02:29Z"
+      "first_seen": "2026-12-18T08:28:02Z",
+      "odds_updated_at": "2026-12-18T08:19:36Z"
+    },
+    {
+      "id": "0f05b5a76445",
+      "sport_key": "basketball_nba",
+      "sport_title": "NBA",
+      "sport_group": "Basket",
+      "event_id": "pin_1642095607",
+      "home": "Memphis Grizzlies",
+      "away": "Houston Rockets",
+      "commence_time": "2026-12-19T01:10:00Z",
+      "market": "h2h",
+      "market_label": "Vainqueur",
+      "selection": "Houston Rockets",
+      "selection_label": "Houston Rockets gagne",
+      "point": null,
+      "bookmaker": "unibet_fr",
+      "bookmaker_title": "Unibet",
+      "bookmaker_url": "https://www.unibet.fr/paris-football",
+      "odds": 1.56,
+      "fair_prob": 0.61721,
+      "fair_odds": 1.62,
+      "ev": -0.03716,
+      "robust": false,
+      "ev_by_method": {
+        "multiplicative": -0.04524,
+        "additive": -0.03982,
+        "power": -0.03716,
+        "shin": -0.03982
+      },
+      "kelly": 0.0,
+      "stake": 0.0,
+      "grade": "B",
+      "score": 0,
+      "suspect": false,
+      "flags": [],
+      "reference": {
+        "books": [
+          "pinnacle"
+        ],
+        "odds": {
+          "Houston Rockets": 1.5848,
+          "Memphis Grizzlies": 2.5
+        },
+        "margin": 0.03099,
+        "method": "power",
+        "age_s": 0
+      },
+      "other_books": [],
+      "first_seen": "2026-12-18T08:28:02Z",
+      "odds_updated_at": "2026-12-18T08:28:02Z"
+    },
+    {
+      "id": "a09d577a98fc",
+      "sport_key": "soccer_france_cup",
+      "sport_title": "France - Cup",
+      "sport_group": "Football",
+      "event_id": "pin_1641690777",
+      "home": "Nice",
+      "away": "Toulouse",
+      "commence_time": "2026-12-18T17:00:00Z",
+      "market": "h2h",
+      "market_label": "1N2",
+      "selection": "Draw",
+      "selection_label": "Match nul",
+      "point": null,
+      "bookmaker": "parionssport_fr",
+      "bookmaker_title": "Parions Sport",
+      "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
+      "odds": 3.6,
+      "fair_prob": 0.26664,
+      "fair_odds": 3.75,
+      "ev": -0.04009,
+      "robust": false,
+      "ev_by_method": {
+        "multiplicative": -0.03254,
+        "additive": -0.04103,
+        "power": -0.04009,
+        "shin": -0.03884
+      },
+      "kelly": 0.0,
+      "stake": 0.0,
+      "grade": "B",
+      "score": 0,
+      "suspect": false,
+      "flags": [],
+      "reference": {
+        "books": [
+          "pinnacle"
+        ],
+        "odds": {
+          "Draw": 3.59,
+          "Nice": 2.4,
+          "Toulouse": 2.93
+        },
+        "margin": 0.03652,
+        "method": "power",
+        "age_s": 0
+      },
+      "other_books": [],
+      "first_seen": "2026-12-18T08:28:02Z",
+      "odds_updated_at": "2026-12-18T08:19:36Z"
     },
     {
       "id": "86c586ce2053",
@@ -152,126 +253,109 @@
         "age_s": 0
       },
       "other_books": [],
-      "first_seen": "2026-12-18T02:07:52Z",
-      "odds_updated_at": "2026-12-18T02:02:29Z"
+      "first_seen": "2026-12-18T08:28:02Z",
+      "odds_updated_at": "2026-12-18T08:19:36Z"
     },
     {
-      "id": "648f8b18ff09",
-      "sport_key": "soccer_spain_la_liga",
-      "sport_title": "Spain - La Liga",
-      "sport_group": "Football",
-      "event_id": "pin_1641797940",
-      "home": "Getafe",
-      "away": "Levante",
-      "commence_time": "2026-12-20T17:30:00Z",
+      "id": "b2c93c46450f",
+      "sport_key": "basketball_nba",
+      "sport_title": "NBA",
+      "sport_group": "Basket",
+      "event_id": "pin_1642100573",
+      "home": "Brooklyn Nets",
+      "away": "Orlando Magic",
+      "commence_time": "2026-12-19T00:40:00Z",
       "market": "h2h",
-      "market_label": "1N2",
-      "selection": "Draw",
-      "selection_label": "Match nul",
-      "point": null,
-      "bookmaker": "parionssport_fr",
-      "bookmaker_title": "Parions Sport",
-      "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
-      "odds": 3.1,
-      "fair_prob": 0.30782,
-      "fair_odds": 3.249,
-      "ev": -0.04576,
-      "robust": false,
-      "ev_by_method": {
-        "multiplicative": -0.0436,
-        "additive": -0.04583,
-        "power": -0.04576,
-        "shin": -0.04526
-      },
-      "kelly": 0.0,
-      "stake": 0.0,
-      "grade": "B",
-      "score": 0,
-      "suspect": false,
-      "flags": [
-        "best_price"
-      ],
-      "reference": {
-        "books": [
-          "pinnacle"
-        ],
-        "odds": {
-          "Draw": 3.15,
-          "Getafe": 2.5,
-          "Levante": 3.21
-        },
-        "margin": 0.02899,
-        "method": "power",
-        "age_s": 0
-      },
-      "other_books": [
-        {
-          "book": "unibet_fr",
-          "title": "Unibet",
-          "odds": 3.1
-        }
-      ],
-      "first_seen": "2026-12-18T02:07:52Z",
-      "odds_updated_at": "2026-12-18T02:02:29Z"
-    },
-    {
-      "id": "a32969307ad9",
-      "sport_key": "soccer_spain_la_liga",
-      "sport_title": "Spain - La Liga",
-      "sport_group": "Football",
-      "event_id": "pin_1641797940",
-      "home": "Getafe",
-      "away": "Levante",
-      "commence_time": "2026-12-20T17:30:00Z",
-      "market": "h2h",
-      "market_label": "1N2",
-      "selection": "Draw",
-      "selection_label": "Match nul",
+      "market_label": "Vainqueur",
+      "selection": "Orlando Magic",
+      "selection_label": "Orlando Magic gagne",
       "point": null,
       "bookmaker": "unibet_fr",
       "bookmaker_title": "Unibet",
       "bookmaker_url": "https://www.unibet.fr/paris-football",
-      "odds": 3.1,
-      "fair_prob": 0.30782,
-      "fair_odds": 3.249,
-      "ev": -0.04576,
+      "odds": 1.62,
+      "fair_prob": 0.58918,
+      "fair_odds": 1.697,
+      "ev": -0.04552,
       "robust": false,
       "ev_by_method": {
-        "multiplicative": -0.0436,
-        "additive": -0.04583,
-        "power": -0.04576,
-        "shin": -0.04526
+        "multiplicative": -0.0518,
+        "additive": -0.04758,
+        "power": -0.04552,
+        "shin": -0.04758
       },
       "kelly": 0.0,
       "stake": 0.0,
       "grade": "B",
       "score": 0,
       "suspect": false,
-      "flags": [
-        "best_price"
-      ],
+      "flags": [],
       "reference": {
         "books": [
           "pinnacle"
         ],
         "odds": {
-          "Draw": 3.15,
-          "Getafe": 2.5,
-          "Levante": 3.21
+          "Brooklyn Nets": 2.34,
+          "Orlando Magic": 1.6579
         },
-        "margin": 0.02899,
+        "margin": 0.03052,
         "method": "power",
         "age_s": 0
       },
-      "other_books": [
-        {
-          "book": "parionssport_fr",
-          "title": "Parions Sport",
-          "odds": 3.1
-        }
-      ],
-      "first_seen": "2026-12-18T02:07:52Z",
-      "odds_updated_at": "2026-12-18T02:07:52Z"
+      "other_books": [],
+      "first_seen": "2026-12-18T08:28:02Z",
+      "odds_updated_at": "2026-12-18T08:28:02Z"
+    },
+    {
+      "id": "011e96579b6b",
+      "sport_key": "soccer_france_cup",
+      "sport_title": "France - Cup",
+      "sport_group": "Football",
+      "event_id": "pin_1641690777",
+      "home": "Nice",
+      "away": "Toulouse",
+      "commence_time": "2026-12-18T17:00:00Z",
+      "market": "h2h",
+      "market_label": "1N2",
+      "selection": "Toulouse",
+      "selection_label": "Toulouse gagne",
+      "point": null,
+      "bookmaker": "parionssport_fr",
+      "bookmaker_title": "Parions Sport",
+      "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
+      "odds": 2.9,
+      "fair_prob": 0.32898,
+      "fair_odds": 3.04,
+      "ev": -0.04596,
+      "robust": false,
+      "ev_by_method": {
+        "multiplicative": -0.04511,
+        "additive": -0.04554,
+        "power": -0.04596,
+        "shin": -0.04544
+      },
+      "kelly": 0.0,
+      "stake": 0.0,
+      "grade": "B",
+      "score": 0,
+      "suspect": false,
+      "flags": [],
+      "reference": {
+        "books": [
+          "pinnacle"
+        ],
+        "odds": {
+          "Draw": 3.59,
+          "Nice": 2.4,
+          "Toulouse": 2.93
+        },
+        "margin": 0.03652,
+        "method": "power",
+        "age_s": 0
+      },
+      "other_books": [],
+      "first_seen": "2026-12-18T08:28:02Z",
+      "odds_updated_at": "2026-12-18T08:19:36Z"
     },
     {
       "id": "b18ddc2ec043",
@@ -290,16 +374,16 @@
       "bookmaker": "parionssport_fr",
       "bookmaker_title": "Parions Sport",
       "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
-      "odds": 1.33,
-      "fair_prob": 0.71487,
-      "fair_odds": 1.399,
-      "ev": -0.04922,
+      "odds": 1.34,
+      "fair_prob": 0.70937,
+      "fair_odds": 1.41,
+      "ev": -0.04944,
       "robust": false,
       "ev_by_method": {
-        "multiplicative": -0.06813,
-        "additive": -0.05097,
-        "power": -0.04922,
-        "shin": -0.05533
+        "multiplicative": -0.06833,
+        "additive": -0.05116,
+        "power": -0.04944,
+        "shin": -0.05552
       },
       "kelly": 0.0,
       "stake": 0.0,
@@ -314,11 +398,11 @@
           "pinnacle"
         ],
         "odds": {
-          "Arsenal": 1.3788,
-          "Draw": 5.52,
-          "Manchester United": 7.77
+          "Arsenal": 1.3891,
+          "Draw": 5.5,
+          "Manchester United": 7.48
         },
-        "margin": 0.03513,
+        "margin": 0.0354,
         "method": "power",
         "age_s": 0
       },
@@ -326,11 +410,11 @@
         {
           "book": "unibet_fr",
           "title": "Unibet",
-          "odds": 1.33
+          "odds": 1.34
         }
       ],
-      "first_seen": "2026-12-18T02:07:52Z",
-      "odds_updated_at": "2026-12-18T02:02:29Z"
+      "first_seen": "2026-12-18T08:28:02Z",
+      "odds_updated_at": "2026-12-18T08:19:36Z"
     },
     {
       "id": "3bc9ad6684f7",
@@ -349,16 +433,16 @@
       "bookmaker": "unibet_fr",
       "bookmaker_title": "Unibet",
       "bookmaker_url": "https://www.unibet.fr/paris-football",
-      "odds": 1.33,
-      "fair_prob": 0.71487,
-      "fair_odds": 1.399,
-      "ev": -0.04922,
+      "odds": 1.34,
+      "fair_prob": 0.70937,
+      "fair_odds": 1.41,
+      "ev": -0.04944,
       "robust": false,
       "ev_by_method": {
-        "multiplicative": -0.06813,
-        "additive": -0.05097,
-        "power": -0.04922,
-        "shin": -0.05533
+        "multiplicative": -0.06833,
+        "additive": -0.05116,
+        "power": -0.04944,
+        "shin": -0.05552
       },
       "kelly": 0.0,
       "stake": 0.0,
@@ -373,11 +457,11 @@
           "pinnacle"
         ],
         "odds": {
-          "Arsenal": 1.3788,
-          "Draw": 5.52,
-          "Manchester United": 7.77
+          "Arsenal": 1.3891,
+          "Draw": 5.5,
+          "Manchester United": 7.48
         },
-        "margin": 0.03513,
+        "margin": 0.0354,
         "method": "power",
         "age_s": 0
       },
@@ -385,11 +469,61 @@
         {
           "book": "parionssport_fr",
           "title": "Parions Sport",
-          "odds": 1.33
+          "odds": 1.34
         }
       ],
-      "first_seen": "2026-12-18T02:07:52Z",
-      "odds_updated_at": "2026-12-18T02:07:52Z"
+      "first_seen": "2026-12-18T08:28:02Z",
+      "odds_updated_at": "2026-12-18T08:28:02Z"
+    },
+    {
+      "id": "cb80b530aeed",
+      "sport_key": "basketball_nba",
+      "sport_title": "NBA",
+      "sport_group": "Basket",
+      "event_id": "pin_1642095609",
+      "home": "Detroit Pistons",
+      "away": "Cleveland Cavaliers",
+      "commence_time": "2026-12-19T00:40:00Z",
+      "market": "h2h",
+      "market_label": "Vainqueur",
+      "selection": "Cleveland Cavaliers",
+      "selection_label": "Cleveland Cavaliers gagne",
+      "point": null,
+      "bookmaker": "unibet_fr",
+      "bookmaker_title": "Unibet",
+      "bookmaker_url": "https://www.unibet.fr/paris-football",
+      "odds": 1.91,
+      "fair_prob": 0.49761,
+      "fair_odds": 2.01,
+      "ev": -0.04956,
+      "robust": false,
+      "ev_by_method": {
+        "multiplicative": -0.04937,
+        "additive": -0.0495,
+        "power": -0.04956,
+        "shin": -0.0495
+      },
+      "kelly": 0.0,
+      "stake": 0.0,
+      "grade": "B",
+      "score": 0,
+      "suspect": false,
+      "flags": [],
+      "reference": {
+        "books": [
+          "pinnacle"
+        ],
+        "odds": {
+          "Cleveland Cavaliers": 1.9524,
+          "Detroit Pistons": 1.9346
+        },
+        "margin": 0.02909,
+        "method": "power",
+        "age_s": 0
+      },
+      "other_books": [],
+      "first_seen": "2026-12-18T08:28:02Z",
+      "odds_updated_at": "2026-12-18T08:28:02Z"
     },
     {
       "id": "12eb6b06da5c",
@@ -439,8 +573,8 @@
         "age_s": 0
       },
       "other_books": [],
-      "first_seen": "2026-12-18T02:07:52Z",
-      "odds_updated_at": "2026-12-18T02:02:29Z"
+      "first_seen": "2026-12-18T08:28:02Z",
+      "odds_updated_at": "2026-12-18T08:19:36Z"
     }
   ],
   "bookmakers": [
@@ -450,8 +584,8 @@
       "role": "target",
       "url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
       "color": "#0ea5e9",
-      "events": 226,
-      "avg_margin": 0.14432,
+      "events": 229,
+      "avg_margin": 0.14298,
       "opportunities": 0
     },
     {
@@ -460,8 +594,8 @@
       "role": "target",
       "url": "https://www.unibet.fr/paris-football",
       "color": "#14805e",
-      "events": 108,
-      "avg_margin": 0.13195,
+      "events": 111,
+      "avg_margin": 0.12775,
       "opportunities": 0
     },
     {
@@ -703,6 +837,11 @@
     },
     {
       "ts": "2026-12-18T02:07:52Z",
+      "count": 0,
+      "avg_ev": 0.0
+    },
+    {
+      "ts": "2026-12-18T08:28:02Z",
       "count": 0,
       "avg_ev": 0.0
     }
