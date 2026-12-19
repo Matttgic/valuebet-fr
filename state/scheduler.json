@@ -1,307 +1,338 @@
 {
  "opps_cache": {
   "americanfootball_nfl": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "basketball_aba_adriatic_league": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "basketball_australia_nbl": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "basketball_europe_bnxt_league": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "basketball_france_championnat_pro_a": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "basketball_germany_bundesliga": {
-   "scanned_at": "2026-12-19T08:41:33Z",
-   "opps": []
-  },
-  "basketball_greek_basket_league": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "basketball_italy_lega_a": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "basketball_italy_serie_a2": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "basketball_nba": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "basketball_spain_acb": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "basketball_spain_liga_feb": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "basketball_turkey_super_league": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "handball_germany_bundesliga": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "handball_spain_liga_asobal": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "icehockey_austria_ehl": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "icehockey_czech_republic_extraliga": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "icehockey_finland_sm_liiga": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "icehockey_france_ligue_magnus": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "icehockey_germany_del": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "icehockey_nhl": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "icehockey_norway_eliteserien": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "icehockey_slovakia_extraliga": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "icehockey_sweden_shl": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "icehockey_switzerland_nationalliga_a": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "icehockey_usa_american_hockey_league": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
-  "rugbyunion_gallagher_premiership": {
-   "scanned_at": "2026-12-19T08:41:33Z",
-   "opps": []
-  },
-  "rugbyunion_united_rugby_championship": {
-   "scanned_at": "2026-12-19T08:41:33Z",
-   "opps": []
-  },
-  "soccer_algeria_ligue_1": {
-   "scanned_at": "2026-12-19T08:41:33Z",
-   "opps": []
-  },
-  "soccer_australia_a_league": {
-   "scanned_at": "2026-12-19T08:41:33Z",
-   "opps": []
-  },
-  "soccer_azerbaijan_premier_league": {
-   "scanned_at": "2026-12-19T08:41:33Z",
-   "opps": []
-  },
-  "soccer_belgium_pro_league": {
-   "scanned_at": "2026-12-19T08:41:33Z",
-   "opps": []
-  },
-  "soccer_caf_champions_league": {
-   "scanned_at": "2026-12-19T08:41:33Z",
-   "opps": []
-  },
-  "soccer_croatia_hnl": {
-   "scanned_at": "2026-12-19T08:41:33Z",
-   "opps": []
-  },
-  "soccer_england_championship": {
-   "scanned_at": "2026-12-19T08:41:33Z",
-   "opps": []
-  },
-  "soccer_england_premier_league": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+  "rugbyunion_france_top_14": {
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": [
     {
-     "id": "d4f50ca8f972",
-     "sport_key": "soccer_england_premier_league",
-     "sport_title": "England - Premier League",
-     "sport_group": "Football",
-     "event_id": "pin_1641783671",
-     "home": "Liverpool",
-     "away": "Tottenham Hotspur",
-     "commence_time": "2026-12-19T17:30:00Z",
-     "market": "h2h",
-     "market_label": "1N2",
-     "selection": "Tottenham Hotspur",
-     "selection_label": "Tottenham Hotspur gagne",
-     "point": null,
+     "id": "156cddc5e50c",
+     "sport_key": "rugbyunion_france_top_14",
+     "sport_title": "France Top 14",
+     "sport_group": "Rugby",
+     "event_id": "pin_1642192905",
+     "home": "Stade Francais",
+     "away": "Toulouse",
+     "commence_time": "2026-12-19T20:00:00Z",
+     "market": "totals",
+     "market_label": "Plus/Moins 54,5",
+     "selection": "Over",
+     "selection_label": "Plus de 54,5",
+     "point": 54.5,
      "bookmaker": "parionssport_fr",
      "bookmaker_title": "Parions Sport",
      "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
-     "odds": 4.15,
-     "fair_prob": 0.24617,
-     "fair_odds": 4.062,
-     "ev": 0.02162,
+     "odds": 2.15,
+     "fair_prob": 0.4884,
+     "fair_odds": 2.048,
+     "ev": 0.05006,
      "robust": true,
      "ev_by_method": {
-      "multiplicative": 0.03046,
-      "additive": 0.02172,
-      "power": 0.02162,
-      "shin": 0.02393
+      "multiplicative": 0.05171,
+      "additive": 0.05062,
+      "power": 0.05006,
+      "shin": 0.05062
      },
-     "kelly": 0.00172,
-     "stake": 1.5,
-     "grade": "A",
-     "score": 46,
+     "kelly": 0.01088,
+     "stake": 10.5,
+     "grade": "B",
+     "score": 50,
      "suspect": false,
-     "flags": [
-      "high_odds"
-     ],
+     "flags": [],
      "reference": {
       "books": [
        "pinnacle"
       ],
       "odds": {
-       "Draw": 3.91,
-       "Liverpool": 1.9434,
-       "Tottenham Hotspur": 3.93
+       "Over": 1.9524,
+       "Under": 1.8696
       },
-      "margin": 0.02477,
+      "margin": 0.04706,
       "method": "power",
       "age_s": 0
      },
      "other_books": [],
-     "first_seen": "2026-12-19T08:41:33Z",
-     "odds_updated_at": "2026-12-19T08:36:27Z"
+     "first_seen": "2026-12-19T14:43:55Z",
+     "odds_updated_at": "2026-12-19T14:39:29Z"
+    },
+    {
+     "id": "868e26d41a4c",
+     "sport_key": "rugbyunion_france_top_14",
+     "sport_title": "France Top 14",
+     "sport_group": "Rugby",
+     "event_id": "pin_1642192905",
+     "home": "Stade Francais",
+     "away": "Toulouse",
+     "commence_time": "2026-12-19T20:00:00Z",
+     "market": "totals",
+     "market_label": "Plus/Moins 53,5",
+     "selection": "Over",
+     "selection_label": "Plus de 53,5",
+     "point": 53.5,
+     "bookmaker": "parionssport_fr",
+     "bookmaker_title": "Parions Sport",
+     "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
+     "odds": 2.0,
+     "fair_prob": 0.52091,
+     "fair_odds": 1.92,
+     "ev": 0.04181,
+     "robust": true,
+     "ev_by_method": {
+      "multiplicative": 0.03911,
+      "additive": 0.0409,
+      "power": 0.04181,
+      "shin": 0.0409
+     },
+     "kelly": 0.01045,
+     "stake": 10.0,
+     "grade": "B",
+     "score": 46,
+     "suspect": false,
+     "flags": [],
+     "reference": {
+      "books": [
+       "pinnacle"
+      ],
+      "odds": {
+       "Over": 1.8403,
+       "Under": 1.9901
+      },
+      "margin": 0.04588,
+      "method": "power",
+      "age_s": 0
+     },
+     "other_books": [],
+     "first_seen": "2026-12-19T14:43:55Z",
+     "odds_updated_at": "2026-12-19T14:39:29Z"
     }
    ]
   },
+  "rugbyunion_gallagher_premiership": {
+   "scanned_at": "2026-12-19T14:43:55Z",
+   "opps": []
+  },
+  "rugbyunion_japan_top_league": {
+   "scanned_at": "2026-12-19T14:43:55Z",
+   "opps": []
+  },
+  "rugbyunion_united_rugby_championship": {
+   "scanned_at": "2026-12-19T14:43:55Z",
+   "opps": []
+  },
+  "soccer_australia_a_league": {
+   "scanned_at": "2026-12-19T14:43:55Z",
+   "opps": []
+  },
+  "soccer_belgium_pro_league": {
+   "scanned_at": "2026-12-19T14:43:55Z",
+   "opps": []
+  },
+  "soccer_caf_champions_league": {
+   "scanned_at": "2026-12-19T14:43:55Z",
+   "opps": []
+  },
+  "soccer_croatia_hnl": {
+   "scanned_at": "2026-12-19T14:43:55Z",
+   "opps": []
+  },
+  "soccer_england_championship": {
+   "scanned_at": "2026-12-19T14:43:55Z",
+   "opps": []
+  },
+  "soccer_england_premier_league": {
+   "scanned_at": "2026-12-19T14:43:55Z",
+   "opps": []
+  },
   "soccer_france_cup": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "soccer_france_ligue_1": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "soccer_germany_bundesliga": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "soccer_germany_bundesliga_2": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "soccer_greece_super_league": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "soccer_hungary_nb_1": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "soccer_israel_premier_league": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "soccer_italy_serie_a": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "soccer_italy_serie_b": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "soccer_italy_super_cup": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "soccer_netherlands_eredivisie": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "soccer_northern_ireland_premiership": {
-   "scanned_at": "2026-12-19T08:41:33Z",
-   "opps": []
-  },
-  "soccer_portugal_liga_2": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "soccer_portugal_primeira_liga": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "soccer_romania_liga_1": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "soccer_saudi_arabia_pro_league": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "soccer_scotland_premiership": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "soccer_south_africa_psl": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "soccer_spain_la_liga": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "soccer_spain_segunda_division": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "soccer_switzerland_super_league": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "soccer_turkey_super_league": {
-   "scanned_at": "2026-12-19T08:41:33Z",
-   "opps": []
-  },
-  "soccer_turkey_u19_league": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "soccer_uefa_champions_league": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   },
   "soccer_uefa_europa_league": {
-   "scanned_at": "2026-12-19T08:41:33Z",
-   "opps": []
-  },
-  "soccer_wales_premier_league": {
-   "scanned_at": "2026-12-19T08:41:33Z",
+   "scanned_at": "2026-12-19T14:43:55Z",
    "opps": []
   }
  },
- "last_espn_settle": "2026-12-14T06:32:06Z"
+ "last_espn_settle": "2026-12-19T14:43:55Z"
 }

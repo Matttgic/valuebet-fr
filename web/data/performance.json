@@ -1,26 +1,26 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-19T08:41:33Z",
+  "generated_at": "2026-12-19T14:43:55Z",
   "summary": {
-    "n_alerts": 3,
+    "n_alerts": 5,
     "n_settled": 2,
-    "n_with_clv": 3,
-    "avg_clv": 0.0424,
+    "n_with_clv": 5,
+    "avg_clv": 0.04163,
     "pct_beat_close": 1.0,
     "flat_profit": 0,
     "flat_roi": null,
     "kelly_profit": 0,
     "expected_profit": 0,
     "hit_rate": null,
-    "avg_odds": 3.25,
+    "avg_odds": 2.78,
     "luck_sd": null
   },
   "by_bookmaker": [
     {
       "key": "parionssport_fr",
       "title": "Parions Sport",
-      "n": 2,
-      "avg_clv": 0.01729,
+      "n": 4,
+      "avg_clv": 0.02888,
       "roi": null
     },
     {
@@ -36,12 +36,57 @@
       "key": "Football",
       "title": "Football",
       "n": 3,
-      "avg_clv": 0.0424,
+      "avg_clv": 0.03877,
+      "roi": null
+    },
+    {
+      "key": "Rugby",
+      "title": "Rugby",
+      "n": 2,
+      "avg_clv": 0.04594,
       "roi": null
     }
   ],
   "equity": [],
   "bets": [
+    {
+      "id": "868e26d41a4c",
+      "alerted_at": "2026-12-19T14:43:55Z",
+      "commence_time": "2026-12-19T20:00:00Z",
+      "sport_group": "Rugby",
+      "sport_title": "France Top 14",
+      "event": "Stade Francais – Toulouse",
+      "market_label": "Plus/Moins 53,5",
+      "selection_label": "Plus de 53,5",
+      "bookmaker": "parionssport_fr",
+      "bookmaker_title": "Parions Sport",
+      "odds": 2.0,
+      "fair_odds": 1.92,
+      "ev": 0.04181,
+      "closing_fair_odds": 1.92,
+      "clv": 0.04181,
+      "result": "pending",
+      "profit": null
+    },
+    {
+      "id": "156cddc5e50c",
+      "alerted_at": "2026-12-19T14:43:55Z",
+      "commence_time": "2026-12-19T20:00:00Z",
+      "sport_group": "Rugby",
+      "sport_title": "France Top 14",
+      "event": "Stade Francais – Toulouse",
+      "market_label": "Plus/Moins 54,5",
+      "selection_label": "Plus de 54,5",
+      "bookmaker": "parionssport_fr",
+      "bookmaker_title": "Parions Sport",
+      "odds": 2.15,
+      "fair_odds": 2.048,
+      "ev": 0.05006,
+      "closing_fair_odds": 2.048,
+      "clv": 0.05006,
+      "result": "pending",
+      "profit": null
+    },
     {
       "id": "d4f50ca8f972",
       "alerted_at": "2026-12-19T08:41:33Z",
@@ -56,8 +101,8 @@
       "odds": 4.15,
       "fair_odds": 4.062,
       "ev": 0.02162,
-      "closing_fair_odds": 4.062,
-      "clv": 0.02162,
+      "closing_fair_odds": 4.106,
+      "clv": 0.01071,
       "result": "pending",
       "profit": null
     },
