@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T23:33:34Z",
+  "generated_at": "2026-12-19T02:37:46Z",
   "source": "direct",
-  "next_scan_at": "2026-12-18T23:48:34Z",
+  "next_scan_at": "2026-12-19T02:52:46Z",
   "quota": {
     "remaining": null,
     "used": 0,
@@ -40,29 +40,29 @@
     ]
   },
   "stats": {
-    "events_scanned": 319,
-    "markets_scanned": 5308,
+    "events_scanned": 323,
+    "markets_scanned": 5339,
     "opportunities": 0,
     "suspects": 0,
-    "sports_scanned": 57,
+    "sports_scanned": 58,
     "rejected": {
+      "no_reference": 481,
+      "ref_margin_too_high": 368,
       "outside_time_window": 77,
-      "ref_margin_too_high": 366,
-      "no_reference": 472,
-      "selection_mismatch": 40
+      "selection_mismatch": 56
     }
   },
   "opportunities": [],
   "closest": [
     {
-      "id": "49500908176e",
-      "sport_key": "soccer_england_premier_league",
-      "sport_title": "England - Premier League",
+      "id": "58a8b1258115",
+      "sport_key": "soccer_switzerland_super_league",
+      "sport_title": "Switzerland - Super League",
       "sport_group": "Football",
-      "event_id": "pin_1641783671",
-      "home": "Liverpool",
-      "away": "Tottenham Hotspur",
-      "commence_time": "2026-12-19T17:30:00Z",
+      "event_id": "pin_1642170301",
+      "home": "Basel",
+      "away": "FC Zurich",
+      "commence_time": "2026-12-19T19:30:00Z",
       "market": "h2h",
       "market_label": "1N2",
       "selection": "Draw",
@@ -72,20 +72,20 @@
       "bookmaker_title": "Parions Sport",
       "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
       "odds": 3.85,
-      "fair_prob": 0.25296,
-      "fair_odds": 3.953,
-      "ev": -0.0261,
-      "robust": false,
+      "fair_prob": 0.26013,
+      "fair_odds": 3.844,
+      "ev": 0.0015,
+      "robust": true,
       "ev_by_method": {
-        "multiplicative": -0.01582,
-        "additive": -0.02544,
-        "power": -0.0261,
-        "shin": -0.023
+        "multiplicative": 0.01049,
+        "additive": 0.00085,
+        "power": 0.0015,
+        "shin": 0.00333
       },
-      "kelly": 0.0,
+      "kelly": 0.00013,
       "stake": 0.0,
-      "grade": "B",
-      "score": 2,
+      "grade": "A",
+      "score": 36,
       "suspect": false,
       "flags": [],
       "reference": {
@@ -93,17 +93,17 @@
           "pinnacle"
         ],
         "odds": {
-          "Draw": 3.79,
-          "Liverpool": 1.9091,
-          "Tottenham Hotspur": 4.09
+          "Basel": 2.18,
+          "Draw": 3.68,
+          "FC Zurich": 3.28
         },
-        "margin": 0.03216,
+        "margin": 0.03533,
         "method": "power",
         "age_s": 0
       },
       "other_books": [],
-      "first_seen": "2026-12-18T23:33:34Z",
-      "odds_updated_at": "2026-12-18T23:29:48Z"
+      "first_seen": "2026-12-19T02:37:46Z",
+      "odds_updated_at": "2026-12-19T02:33:14Z"
     },
     {
       "id": "12eb6b06da5c",
@@ -153,8 +153,59 @@
         "age_s": 0
       },
       "other_books": [],
-      "first_seen": "2026-12-18T23:33:34Z",
-      "odds_updated_at": "2026-12-18T23:29:48Z"
+      "first_seen": "2026-12-19T02:37:46Z",
+      "odds_updated_at": "2026-12-19T02:33:14Z"
+    },
+    {
+      "id": "49500908176e",
+      "sport_key": "soccer_england_premier_league",
+      "sport_title": "England - Premier League",
+      "sport_group": "Football",
+      "event_id": "pin_1641783671",
+      "home": "Liverpool",
+      "away": "Tottenham Hotspur",
+      "commence_time": "2026-12-19T17:30:00Z",
+      "market": "h2h",
+      "market_label": "1N2",
+      "selection": "Draw",
+      "selection_label": "Match nul",
+      "point": null,
+      "bookmaker": "parionssport_fr",
+      "bookmaker_title": "Parions Sport",
+      "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
+      "odds": 3.85,
+      "fair_prob": 0.25213,
+      "fair_odds": 3.966,
+      "ev": -0.0293,
+      "robust": false,
+      "ev_by_method": {
+        "multiplicative": -0.01877,
+        "additive": -0.02859,
+        "power": -0.0293,
+        "shin": -0.0261
+      },
+      "kelly": 0.0,
+      "stake": 0.0,
+      "grade": "B",
+      "score": 0,
+      "suspect": false,
+      "flags": [],
+      "reference": {
+        "books": [
+          "pinnacle"
+        ],
+        "odds": {
+          "Draw": 3.8,
+          "Liverpool": 1.9009,
+          "Tottenham Hotspur": 4.11
+        },
+        "margin": 0.03253,
+        "method": "power",
+        "age_s": 0
+      },
+      "other_books": [],
+      "first_seen": "2026-12-19T02:37:46Z",
+      "odds_updated_at": "2026-12-19T02:33:14Z"
     },
     {
       "id": "d8e8c9236172",
@@ -174,15 +225,15 @@
       "bookmaker_title": "Parions Sport",
       "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
       "odds": 1.25,
-      "fair_prob": 0.76841,
-      "fair_odds": 1.301,
-      "ev": -0.03949,
+      "fair_prob": 0.76742,
+      "fair_odds": 1.303,
+      "ev": -0.04073,
       "robust": false,
       "ev_by_method": {
-        "multiplicative": -0.05953,
-        "additive": -0.0415,
-        "power": -0.03949,
-        "shin": -0.04609
+        "multiplicative": -0.06076,
+        "additive": -0.04274,
+        "power": -0.04073,
+        "shin": -0.04733
       },
       "kelly": 0.0,
       "stake": 0.0,
@@ -195,17 +246,17 @@
           "pinnacle"
         ],
         "odds": {
-          "Draw": 5.7,
-          "Eyupspor": 12.39,
-          "Konyaspor": 1.2849
+          "Draw": 5.69,
+          "Eyupspor": 12.28,
+          "Konyaspor": 1.2865
         },
-        "margin": 0.03442,
+        "margin": 0.03448,
         "method": "power",
         "age_s": 0
       },
       "other_books": [],
-      "first_seen": "2026-12-18T23:33:34Z",
-      "odds_updated_at": "2026-12-18T23:29:48Z"
+      "first_seen": "2026-12-19T02:37:46Z",
+      "odds_updated_at": "2026-12-19T02:33:14Z"
     },
     {
       "id": "86c586ce2053",
@@ -225,15 +276,15 @@
       "bookmaker_title": "Parions Sport",
       "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
       "odds": 1.35,
-      "fair_prob": 0.71125,
-      "fair_odds": 1.406,
-      "ev": -0.03981,
+      "fair_prob": 0.70904,
+      "fair_odds": 1.41,
+      "ev": -0.04279,
       "robust": false,
       "ev_by_method": {
-        "multiplicative": -0.06114,
-        "additive": -0.04731,
-        "power": -0.03981,
-        "shin": -0.04731
+        "multiplicative": -0.06384,
+        "additive": -0.05019,
+        "power": -0.04279,
+        "shin": -0.05019
       },
       "kelly": 0.0,
       "stake": 0.0,
@@ -246,66 +297,16 @@
           "pinnacle"
         ],
         "odds": {
-          "Over": 1.3663,
-          "Under": 3.12
+          "Over": 1.3704,
+          "Under": 3.1
         },
-        "margin": 0.05242,
+        "margin": 0.05229,
         "method": "power",
         "age_s": 0
       },
       "other_books": [],
-      "first_seen": "2026-12-18T23:33:34Z",
-      "odds_updated_at": "2026-12-18T23:29:48Z"
-    },
-    {
-      "id": "f050d4ad4ed2",
-      "sport_key": "soccer_england_premier_league",
-      "sport_title": "England - Premier League",
-      "sport_group": "Football",
-      "event_id": "pin_1641783674",
-      "home": "Manchester City",
-      "away": "Hull City",
-      "commence_time": "2026-12-19T15:00:00Z",
-      "market": "totals",
-      "market_label": "Plus/Moins 4,5",
-      "selection": "Under",
-      "selection_label": "Moins de 4,5",
-      "point": 4.5,
-      "bookmaker": "parionssport_fr",
-      "bookmaker_title": "Parions Sport",
-      "bookmaker_url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
-      "odds": 1.28,
-      "fair_prob": 0.74314,
-      "fair_odds": 1.346,
-      "ev": -0.04879,
-      "robust": false,
-      "ev_by_method": {
-        "multiplicative": -0.07239,
-        "additive": -0.05718,
-        "power": -0.04879,
-        "shin": -0.05718
-      },
-      "kelly": 0.0,
-      "stake": 0.0,
-      "grade": "B",
-      "score": 0,
-      "suspect": false,
-      "flags": [],
-      "reference": {
-        "books": [
-          "pinnacle"
-        ],
-        "odds": {
-          "Over": 3.45,
-          "Under": 1.3106
-        },
-        "margin": 0.05286,
-        "method": "power",
-        "age_s": 0
-      },
-      "other_books": [],
-      "first_seen": "2026-12-18T23:33:34Z",
-      "odds_updated_at": "2026-12-18T23:29:48Z"
+      "first_seen": "2026-12-19T02:37:46Z",
+      "odds_updated_at": "2026-12-19T02:33:14Z"
     }
   ],
   "bookmakers": [
@@ -315,8 +316,8 @@
       "role": "target",
       "url": "https://www.pointdevente.parionssport.fdj.fr/paris-ouverts",
       "color": "#0ea5e9",
-      "events": 231,
-      "avg_margin": 0.14385,
+      "events": 234,
+      "avg_margin": 0.14009,
       "opportunities": 0
     },
     {
@@ -325,8 +326,8 @@
       "role": "target",
       "url": "https://www.unibet.fr/paris-football",
       "color": "#14805e",
-      "events": 93,
-      "avg_margin": 0.14686,
+      "events": 96,
+      "avg_margin": 0.14708,
       "opportunities": 0
     },
     {
@@ -588,6 +589,11 @@
     },
     {
       "ts": "2026-12-18T23:33:34Z",
+      "count": 0,
+      "avg_ev": 0.0
+    },
+    {
+      "ts": "2026-12-19T02:37:46Z",
       "count": 0,
       "avg_ev": 0.0
     }
