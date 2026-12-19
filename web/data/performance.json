@@ -1,33 +1,33 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-19T02:37:46Z",
+  "generated_at": "2026-12-19T08:41:33Z",
   "summary": {
-    "n_alerts": 2,
+    "n_alerts": 3,
     "n_settled": 2,
-    "n_with_clv": 2,
-    "avg_clv": 0.0528,
+    "n_with_clv": 3,
+    "avg_clv": 0.0424,
     "pct_beat_close": 1.0,
     "flat_profit": 0,
     "flat_roi": null,
     "kelly_profit": 0,
     "expected_profit": 0,
     "hit_rate": null,
-    "avg_odds": 2.8,
+    "avg_odds": 3.25,
     "luck_sd": null
   },
   "by_bookmaker": [
+    {
+      "key": "parionssport_fr",
+      "title": "Parions Sport",
+      "n": 2,
+      "avg_clv": 0.01729,
+      "roi": null
+    },
     {
       "key": "netbet_fr",
       "title": "NetBet",
       "n": 1,
       "avg_clv": 0.09264,
-      "roi": null
-    },
-    {
-      "key": "parionssport_fr",
-      "title": "Parions Sport",
-      "n": 1,
-      "avg_clv": 0.01295,
       "roi": null
     }
   ],
@@ -35,13 +35,32 @@
     {
       "key": "Football",
       "title": "Football",
-      "n": 2,
-      "avg_clv": 0.0528,
+      "n": 3,
+      "avg_clv": 0.0424,
       "roi": null
     }
   ],
   "equity": [],
   "bets": [
+    {
+      "id": "d4f50ca8f972",
+      "alerted_at": "2026-12-19T08:41:33Z",
+      "commence_time": "2026-12-19T17:30:00Z",
+      "sport_group": "Football",
+      "sport_title": "England - Premier League",
+      "event": "Liverpool – Tottenham Hotspur",
+      "market_label": "1N2",
+      "selection_label": "Tottenham Hotspur gagne",
+      "bookmaker": "parionssport_fr",
+      "bookmaker_title": "Parions Sport",
+      "odds": 4.15,
+      "fair_odds": 4.062,
+      "ev": 0.02162,
+      "closing_fair_odds": 4.062,
+      "clv": 0.02162,
+      "result": "pending",
+      "profit": null
+    },
     {
       "id": "273aa3e03dca",
       "alerted_at": "2026-12-09T06:13:38Z",
